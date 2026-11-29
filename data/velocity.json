@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T17:30:35Z",
+  "generated_at": "2026-11-29T17:45:32Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-29T17:30:35Z",
-    "duration_ms": 28263,
+    "run_id": "2026-11-29T17:45:32Z",
+    "duration_ms": 30760,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 88,
-    "total_sets": 995,
+    "total_sets": 997,
     "first_judged_date": "2026-09-20",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1017,
+    "merge_commits": 1019,
     "bot_commits": 189,
-    "automated_commits": 322,
+    "automated_commits": 323,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -13274,7 +13274,7 @@
           "senior_high": 148.0,
           "judged": 3,
           "written": 3777,
-          "reworked": 58
+          "reworked": 63
         },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 3,
@@ -13400,7 +13400,7 @@
           "additions": 3500,
           "deletions": 340,
           "claude": 22,
-          "hours": 6.38,
+          "hours": 5.95,
           "prs": 9,
           "code": 3633,
           "docs": 207,
@@ -13413,6 +13413,25 @@
           "judged": 3,
           "written": 2814,
           "reworked": 208
+        },
+        "FG-CryptoLabs/fg-crypto-portfolio": {
+          "commits": 1,
+          "additions": 57,
+          "deletions": 6,
+          "claude": 1,
+          "hours": 0.43,
+          "prs": 2,
+          "code": 59,
+          "docs": 4,
+          "tests": 26,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 39,
+          "reworked": 0
         },
         "FG-PolyLabs/polyweather-bot": {
           "commits": 4,
@@ -13489,25 +13508,6 @@
           "judged": 1,
           "written": 97,
           "reworked": 1
-        },
-        "FG-CryptoLabs/fg-crypto-portfolio": {
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
-          "prs": 2,
-          "code": 0,
-          "docs": 0,
-          "tests": 0,
-          "sets": 0,
-          "unclassified": 0,
-          "senior": 0.0,
-          "senior_low": 0.0,
-          "senior_high": 0.0,
-          "judged": 0,
-          "written": 0,
-          "reworked": 0
         }
       }
     },
@@ -13902,7 +13902,7 @@
           "senior_high": 40.0,
           "judged": 1,
           "written": 790,
-          "reworked": 0
+          "reworked": 5
         },
         "FG-PolyLabs/polyedge": {
           "commits": 5,
@@ -13922,6 +13922,49 @@
           "judged": 1,
           "written": 243,
           "reworked": 1
+        }
+      }
+    },
+    {
+      "date": "2026-11-29",
+      "by_project": {
+        "FG-PolyLabs/polyresearch": {
+          "commits": 1,
+          "additions": 47,
+          "deletions": 6,
+          "claude": 1,
+          "hours": 0.5,
+          "prs": 1,
+          "code": 43,
+          "docs": 8,
+          "tests": 19,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 30,
+          "reworked": 0
+        },
+        "FG-CryptoLabs/fg-crypto-portfolio": {
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.0,
+          "prs": 1,
+          "code": 0,
+          "docs": 0,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
+          "reworked": 0
         }
       }
     }
