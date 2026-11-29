@@ -281,6 +281,18 @@ def over_budget(limits: dict | None, max_5h: float, max_7d: float) -> str:
 # ---------------------------------------------------------------------------------------------
 
 
+MAX_FAILURES = 2
+
+
+def load_failures(store: Path) -> dict[tuple[str, str], int]:
+    """{(change set id, signature): failures} under the current scoring guide."""
+    out: dict[tuple[str, str], int] = {}
+    for f in wt._read_jsonl(store / "judge_failures.jsonl"):
+        if f.get("prompt_version") == PROMPT_VERSION:
+            out[(f["id"], f["sig"])] = out.get((f["id"], f["sig"]), 0) + 1
+    return out
+
+
 def load_judgments(store: Path) -> list[dict]:
     return wt._read_jsonl(store / "judgments.jsonl")
 
@@ -300,6 +312,13 @@ def cmd_run(cfg: wt.Config, args: argparse.Namespace) -> int:
     path = inp.store / "judgments.jsonl"
     done = current(load_judgments(inp.store), inp.by_id)
     todo = [s for s in reversed(inp.sets) if s["id"] not in done and s["complete"] and (not args.since or s["date"] >= args.since)]
+    # A set that has already failed MAX_FAILURES times under this scoring guide is skipped (an error, not a limit):
+    # retrying it every hour only burns usage. `run --ids <id>` still forces it.
+    fails = load_failures(inp.store)
+    skipped = [s["id"] for s in todo if fails.get((s["id"], signature(s)), 0) >= MAX_FAILURES]
+    todo = [s for s in todo if fails.get((s["id"], signature(s)), 0) < MAX_FAILURES]
+    if skipped:
+        log.info("judge: skipping %d set(s) that failed %d times: %s", len(skipped), MAX_FAILURES, ", ".join(skipped[:5]))
     if args.ids:
         todo = [inp.by_id[i] for i in args.ids if i in inp.by_id]
     # A small, stable random share is judged twice to measure how consistent the judge is.
@@ -351,6 +370,9 @@ def cmd_run(cfg: wt.Config, args: argparse.Namespace) -> int:
                     break
                 except Exception as e:  # noqa: BLE001 - one bad set shouldn't stop the run
                     log.warning("judge: %s failed: %s", cs["id"], str(e)[:300])
+                    with (inp.store / "judge_failures.jsonl").open("a") as ff:
+                        ff.write(json.dumps({"id": cs["id"], "sig": signature(cs), "prompt_version": PROMPT_VERSION,
+                                             "at": wt.iso(wt.now_utc()), "error": str(e)[:300]}) + "\n")
                     continue
                 out.write(json.dumps(row) + "\n")
                 out.flush()
