@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T23:00:37Z",
+  "generated_at": "2026-11-29T23:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-29T23:00:37Z",
-    "duration_ms": 6135,
+    "run_id": "2026-11-29T23:15:38Z",
+    "duration_ms": 6094,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-11-29T23:00:31+00:00",
+      "scanned_at": "2026-11-29T23:15:32+00:00",
       "files": 17
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-11-29T23:00:37+00:00",
+      "scanned_at": "2026-11-29T23:15:38+00:00",
       "files": 26042
     }
   ],
@@ -3081,34 +3081,34 @@
       "interactive": {
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 10,
-          "attention_h": 0.5,
+          "prompts": 4,
+          "responses": 11,
+          "attention_h": 0.54,
           "busy_h": 0.04,
-          "tokens_in": 972347,
-          "cache_read": 3074985,
-          "tokens_out": 7126
+          "tokens_in": 972424,
+          "cache_read": 3585969,
+          "tokens_out": 7692
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 6,
-          "responses": 54,
-          "attention_h": 0.77,
-          "busy_h": 0.67,
-          "tokens_in": 2058703,
-          "cache_read": 32641529,
-          "tokens_out": 70503
+          "prompts": 7,
+          "responses": 64,
+          "attention_h": 0.82,
+          "busy_h": 0.82,
+          "tokens_in": 2085760,
+          "cache_read": 39988903,
+          "tokens_out": 90906
         }
       },
       "automated": {},
-      "attention_h": 1.07,
+      "attention_h": 1.17,
       "parallel": {
-        "any_busy_h": 0.63,
-        "agent_busy_h": 0.66,
+        "any_busy_h": 0.73,
+        "agent_busy_h": 0.77,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 60
+        "claude-opus-5-5": 71
       }
     }
   ]
