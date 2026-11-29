@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T22:45:36Z",
+  "generated_at": "2026-11-29T23:00:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-29T22:45:36Z",
+    "run_id": "2026-11-29T23:00:37Z",
     "duration_ms": 6135,
     "mock": false
   },
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-11-29T22:45:30+00:00",
+      "scanned_at": "2026-11-29T23:00:31+00:00",
       "files": 17
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-11-29T22:45:36+00:00",
+      "scanned_at": "2026-11-29T23:00:37+00:00",
       "files": 26042
     }
   ],
@@ -3081,34 +3081,34 @@
       "interactive": {
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 8,
-          "attention_h": 0.33,
-          "busy_h": 0.03,
-          "tokens_in": 485124,
-          "cache_read": 2541792,
-          "tokens_out": 6188
+          "prompts": 3,
+          "responses": 10,
+          "attention_h": 0.5,
+          "busy_h": 0.04,
+          "tokens_in": 972347,
+          "cache_read": 3074985,
+          "tokens_out": 7126
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 5,
-          "responses": 51,
-          "attention_h": 0.6,
-          "busy_h": 0.63,
-          "tokens_in": 1365222,
-          "cache_read": 31198957,
-          "tokens_out": 61324
+          "prompts": 6,
+          "responses": 54,
+          "attention_h": 0.77,
+          "busy_h": 0.67,
+          "tokens_in": 2058703,
+          "cache_read": 32641529,
+          "tokens_out": 70503
         }
       },
       "automated": {},
-      "attention_h": 0.9,
+      "attention_h": 1.07,
       "parallel": {
-        "any_busy_h": 0.6,
-        "agent_busy_h": 0.63,
+        "any_busy_h": 0.63,
+        "agent_busy_h": 0.66,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 55
+        "claude-opus-5-5": 60
       }
     }
   ]
