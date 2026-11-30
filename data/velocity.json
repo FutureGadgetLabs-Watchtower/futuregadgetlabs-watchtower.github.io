@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-30T14:30:37Z",
+  "generated_at": "2026-11-30T14:45:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-30T14:30:37Z",
-    "duration_ms": 34936,
+    "run_id": "2026-11-30T14:45:38Z",
+    "duration_ms": 36623,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 181,
-    "total_sets": 999,
+    "total_sets": 1002,
     "first_judged_date": "2026-09-20",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -43,7 +43,7 @@
   "excluded": {
     "merge_commits": 1025,
     "bot_commits": 189,
-    "automated_commits": 406,
+    "automated_commits": 407,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -703,6 +703,27 @@
       "id": "FG-PolyLabs/polyresearch",
       "org": "FG-PolyLabs",
       "name": "polyresearch",
+      "private": true,
+      "archived": false
+    },
+    {
+      "id": "FG-PolyLabs/polycompute-data",
+      "org": "FG-PolyLabs",
+      "name": "polycompute-data",
+      "private": true,
+      "archived": false
+    },
+    {
+      "id": "FG-PolyLabs/polyposts-data",
+      "org": "FG-PolyLabs",
+      "name": "polyposts-data",
+      "private": true,
+      "archived": false
+    },
+    {
+      "id": "FG-PolyLabs/polynews-data",
+      "org": "FG-PolyLabs",
+      "name": "polynews-data",
       "private": true,
       "archived": false
     },
@@ -14002,6 +14023,68 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 0,
+          "reworked": 0
+        }
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "by_project": {
+        "FG-PolyLabs/polycompute-data": {
+          "commits": 1,
+          "additions": 222,
+          "deletions": 0,
+          "claude": 1,
+          "hours": 0.17,
+          "prs": 0,
+          "code": 31,
+          "docs": 191,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 27,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyposts-data": {
+          "commits": 1,
+          "additions": 178,
+          "deletions": 0,
+          "claude": 1,
+          "hours": 0.17,
+          "prs": 0,
+          "code": 26,
+          "docs": 152,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 22,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polynews-data": {
+          "commits": 1,
+          "additions": 134,
+          "deletions": 0,
+          "claude": 1,
+          "hours": 0.17,
+          "prs": 0,
+          "code": 26,
+          "docs": 108,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 22,
           "reworked": 0
         }
       }
