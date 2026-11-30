@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T23:27:26Z",
+  "generated_at": "2026-11-30T23:34:49Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-30T23:27:26Z",
-    "duration_ms": 711032,
+    "run_id": "2026-11-30T23:34:49Z",
+    "duration_ms": 252183,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-11-30T23:15:35+00:00",
+      "scanned_at": "2026-11-30T23:30:37+00:00",
       "files": 21
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-11-30T23:27:26+00:00",
+      "scanned_at": "2026-11-30T23:34:49+00:00",
       "files": 26042
     }
   ],
@@ -3137,12 +3137,12 @@
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
           "prompts": 13,
-          "responses": 104,
+          "responses": 125,
           "attention_h": 1.05,
-          "busy_h": 0.64,
-          "tokens_in": 278022,
-          "cache_read": 12668692,
-          "tokens_out": 77459
+          "busy_h": 0.88,
+          "tokens_in": 310988,
+          "cache_read": 16904777,
+          "tokens_out": 102242
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
@@ -3156,24 +3156,24 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 18,
-          "responses": 234,
-          "attention_h": 1.91,
-          "busy_h": 1.53,
-          "tokens_in": 972746,
-          "cache_read": 45061155,
-          "tokens_out": 206508
+          "prompts": 20,
+          "responses": 236,
+          "attention_h": 2.04,
+          "busy_h": 1.54,
+          "tokens_in": 1258054,
+          "cache_read": 45091450,
+          "tokens_out": 207088
         }
       },
       "automated": {},
-      "attention_h": 3.46,
+      "attention_h": 3.59,
       "parallel": {
-        "any_busy_h": 3.03,
-        "agent_busy_h": 4.54,
+        "any_busy_h": 3.28,
+        "agent_busy_h": 4.79,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 826
+        "claude-opus-5-5": 847
       }
     }
   ]
