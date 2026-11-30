@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T20:45:46Z",
+  "generated_at": "2026-11-30T21:09:00Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-30T20:45:46Z",
-    "duration_ms": 900418,
+    "run_id": "2026-11-30T21:09:00Z",
+    "duration_ms": 497747,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-11-30T20:30:46+00:00",
-      "files": 19
+      "scanned_at": "2026-11-30T21:00:42+00:00",
+      "files": 20
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-11-30T20:15:42+00:00",
+      "scanned_at": "2026-11-30T21:09:00+00:00",
       "files": 26042
     }
   ],
@@ -3116,13 +3116,13 @@
       "interactive": {
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 9,
-          "responses": 131,
-          "attention_h": 0.89,
-          "busy_h": 0.77,
-          "tokens_in": 858965,
-          "cache_read": 22677057,
-          "tokens_out": 119541
+          "prompts": 10,
+          "responses": 181,
+          "attention_h": 1.06,
+          "busy_h": 1.11,
+          "tokens_in": 1021928,
+          "cache_read": 29210001,
+          "tokens_out": 188786
         },
         "local:phil": {
           "sessions": 2,
@@ -3134,26 +3134,36 @@
           "cache_read": 28145579,
           "tokens_out": 190087
         },
+        "FG-PolyLabs/polyesports-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 4,
+          "attention_h": 0.0,
+          "busy_h": 0.01,
+          "tokens_in": 27634,
+          "cache_read": 131063,
+          "tokens_out": 2271
+        },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 72,
-          "attention_h": 0.58,
-          "busy_h": 0.37,
-          "tokens_in": 530016,
-          "cache_read": 15302259,
-          "tokens_out": 65703
+          "prompts": 9,
+          "responses": 122,
+          "attention_h": 1.0,
+          "busy_h": 0.94,
+          "tokens_in": 670607,
+          "cache_read": 20234789,
+          "tokens_out": 106589
         }
       },
       "automated": {},
-      "attention_h": 1.61,
+      "attention_h": 1.92,
       "parallel": {
-        "any_busy_h": 1.42,
-        "agent_busy_h": 1.79,
+        "any_busy_h": 1.74,
+        "agent_busy_h": 2.34,
         "peak": 3
       },
       "models": {
-        "claude-opus-5-5": 369
+        "claude-opus-5-5": 473
       }
     }
   ]
