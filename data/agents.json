@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T19:15:45Z",
+  "generated_at": "2026-11-30T19:35:54Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-11-30T19:15:45Z",
-    "duration_ms": 6244,
+    "run_id": "2026-11-30T19:35:54Z",
+    "duration_ms": 313503,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-11-30T19:15:39+00:00",
-      "files": 18
+      "scanned_at": "2026-11-30T19:30:40+00:00",
+      "files": 19
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-11-30T19:15:45+00:00",
+      "scanned_at": "2026-11-30T19:35:54+00:00",
       "files": 26042
     }
   ],
@@ -3116,44 +3116,44 @@
       "interactive": {
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 7,
-          "responses": 120,
-          "attention_h": 0.73,
-          "busy_h": 0.56,
-          "tokens_in": 818654,
-          "cache_read": 20909157,
-          "tokens_out": 113584
+          "prompts": 8,
+          "responses": 125,
+          "attention_h": 0.89,
+          "busy_h": 0.58,
+          "tokens_in": 822752,
+          "cache_read": 22355495,
+          "tokens_out": 117647
         },
         "local:phil": {
-          "sessions": 1,
-          "prompts": 7,
-          "responses": 34,
+          "sessions": 2,
+          "prompts": 8,
+          "responses": 85,
           "attention_h": 0.6,
-          "busy_h": 0.16,
-          "tokens_in": 91976,
-          "cache_read": 2125406,
-          "tokens_out": 21858
+          "busy_h": 0.42,
+          "tokens_in": 288251,
+          "cache_read": 8064214,
+          "tokens_out": 76178
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 69,
-          "attention_h": 0.42,
-          "busy_h": 0.36,
-          "tokens_in": 524782,
-          "cache_read": 14475169,
-          "tokens_out": 63892
+          "prompts": 4,
+          "responses": 72,
+          "attention_h": 0.58,
+          "busy_h": 0.37,
+          "tokens_in": 530016,
+          "cache_read": 15302259,
+          "tokens_out": 65703
         }
       },
       "automated": {},
-      "attention_h": 1.24,
+      "attention_h": 1.3,
       "parallel": {
-        "any_busy_h": 0.61,
-        "agent_busy_h": 0.72,
-        "peak": 2
+        "any_busy_h": 0.73,
+        "agent_busy_h": 1.05,
+        "peak": 3
       },
       "models": {
-        "claude-opus-5-5": 219
+        "claude-opus-5-5": 278
       }
     }
   ]
