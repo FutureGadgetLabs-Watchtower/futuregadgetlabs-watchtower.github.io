@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T13:00:39Z",
+  "generated_at": "2026-12-01T13:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-01T13:00:39Z",
-    "duration_ms": 37174,
+    "run_id": "2026-12-01T13:15:38Z",
+    "duration_ms": 36615,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 342,
-    "total_sets": 1012,
+    "total_sets": 1014,
     "first_judged_date": "2026-09-20",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1063,
+    "merge_commits": 1065,
     "bot_commits": 190,
-    "automated_commits": 494,
+    "automated_commits": 495,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -14226,22 +14226,41 @@
       "date": "2026-12-01",
       "by_project": {
         "FG-CollectLabs/market-tracker-backend": {
-          "commits": 0,
-          "additions": 0,
+          "commits": 1,
+          "additions": 461,
           "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
-          "prs": 1,
-          "code": 0,
+          "claude": 1,
+          "hours": 0.27,
+          "prs": 2,
+          "code": 461,
           "docs": 0,
-          "tests": 0,
-          "sets": 0,
+          "tests": 24,
+          "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 0,
+          "written": 346,
+          "reworked": 0
+        },
+        "FG-CollectLabs/market-tracker-frontend": {
+          "commits": 1,
+          "additions": 187,
+          "deletions": 0,
+          "claude": 1,
+          "hours": 0.27,
+          "prs": 1,
+          "code": 187,
+          "docs": 0,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 160,
           "reworked": 0
         }
       }
