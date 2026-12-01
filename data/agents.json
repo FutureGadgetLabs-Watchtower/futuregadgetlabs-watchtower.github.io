@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T14:45:46Z",
+  "generated_at": "2026-12-01T15:01:12Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-01T14:45:46Z",
-    "duration_ms": 6386,
+    "run_id": "2026-12-01T15:01:12Z",
+    "duration_ms": 6423,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-01T14:45:40+00:00",
+      "scanned_at": "2026-12-01T15:01:05+00:00",
       "files": 21
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-01T14:45:46+00:00",
+      "scanned_at": "2026-12-01T15:01:12+00:00",
       "files": 26042
     }
   ],
@@ -3179,26 +3179,36 @@
     {
       "date": "2026-12-01",
       "interactive": {
+        "FG-PolyLabs/polyesports-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 2,
+          "attention_h": 0.17,
+          "busy_h": 0.0,
+          "tokens_in": 215409,
+          "cache_read": 254323,
+          "tokens_out": 765
+        },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 18,
-          "attention_h": 0.33,
-          "busy_h": 0.31,
-          "tokens_in": 653518,
-          "cache_read": 5549007,
-          "tokens_out": 27861
+          "prompts": 3,
+          "responses": 21,
+          "attention_h": 0.5,
+          "busy_h": 0.32,
+          "tokens_in": 985148,
+          "cache_read": 6301821,
+          "tokens_out": 28558
         }
       },
       "automated": {},
-      "attention_h": 0.33,
+      "attention_h": 0.52,
       "parallel": {
-        "any_busy_h": 0.25,
-        "agent_busy_h": 0.25,
+        "any_busy_h": 0.31,
+        "agent_busy_h": 0.31,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 18
+        "claude-opus-5-5": 23
       }
     }
   ]
