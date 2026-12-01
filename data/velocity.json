@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-01T15:15:47Z",
+  "generated_at": "2026-12-01T15:30:53Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-01T15:15:47Z",
-    "duration_ms": 45081,
+    "run_id": "2026-12-01T15:30:53Z",
+    "duration_ms": 51266,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 341,
-    "total_sets": 1014,
+    "judged_sets": 342,
+    "total_sets": 1017,
     "first_judged_date": "2026-09-20",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1068,
+    "merge_commits": 1070,
     "bot_commits": 190,
-    "automated_commits": 503,
+    "automated_commits": 504,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -11986,7 +11986,7 @@
           "senior_high": 95.5,
           "judged": 2,
           "written": 2165,
-          "reworked": 75
+          "reworked": 76
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 11,
@@ -13433,7 +13433,7 @@
           "senior_high": 138.0,
           "judged": 3,
           "written": 2814,
-          "reworked": 209
+          "reworked": 220
         },
         "FG-CryptoLabs/fg-crypto-portfolio": {
           "commits": 1,
@@ -13942,7 +13942,7 @@
           "senior_high": 18.0,
           "judged": 1,
           "written": 243,
-          "reworked": 1
+          "reworked": 2
         }
       }
     },
@@ -14047,7 +14047,7 @@
           "senior_high": 6.5,
           "judged": 1,
           "written": 5460,
-          "reworked": 93
+          "reworked": 277
         },
         "FG-PolyLabs/polyposts-data": {
           "commits": 1,
@@ -14142,7 +14142,7 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 548,
-          "reworked": 3
+          "reworked": 12
         },
         "FG-CollectLabs/market-tracker-backend": {
           "commits": 7,
@@ -14237,10 +14237,10 @@
           "tests": 24,
           "sets": 1,
           "unclassified": 0,
-          "senior": 0.0,
-          "senior_low": 0.0,
-          "senior_high": 0.0,
-          "judged": 0,
+          "senior": 8.0,
+          "senior_low": 5.0,
+          "senior_high": 12.0,
+          "judged": 1,
           "written": 346,
           "reworked": 0
         },
@@ -14263,23 +14263,61 @@
           "written": 160,
           "reworked": 0
         },
-        "FG-PolyLabs/polyesports-data": {
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
+        "FG-PolyLabs/polycompute-data": {
+          "commits": 2,
+          "additions": 2733,
+          "deletions": 235,
+          "claude": 2,
+          "hours": 0.26,
           "prs": 2,
-          "code": 0,
-          "docs": 0,
-          "tests": 0,
-          "sets": 0,
+          "code": 1046,
+          "docs": 163,
+          "tests": 105,
+          "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 0,
+          "written": 689,
+          "reworked": 1
+        },
+        "FG-PolyLabs/polyesports-data": {
+          "commits": 1,
+          "additions": 39,
+          "deletions": 16,
+          "claude": 1,
+          "hours": 0.13,
+          "prs": 3,
+          "code": 31,
+          "docs": 14,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 19,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyedge": {
+          "commits": 2,
+          "additions": 82,
+          "deletions": 17,
+          "claude": 2,
+          "hours": 0.26,
+          "prs": 0,
+          "code": 92,
+          "docs": 7,
+          "tests": 56,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 66,
           "reworked": 0
         },
         "FG-PolyLabs/polyresearch": {
