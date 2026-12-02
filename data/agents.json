@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T07:30:36Z",
+  "generated_at": "2026-12-02T07:45:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T07:30:36Z",
-    "duration_ms": 6443,
+    "run_id": "2026-12-02T07:45:38Z",
+    "duration_ms": 6480,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T07:30:30+00:00",
+      "scanned_at": "2026-12-02T07:45:32+00:00",
       "files": 29
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T07:30:36+00:00",
+      "scanned_at": "2026-12-02T07:45:38+00:00",
       "files": 26042
     }
   ],
@@ -3267,13 +3267,13 @@
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 73,
-          "attention_h": 0.0,
-          "busy_h": 0.44,
-          "tokens_in": 340634,
-          "cache_read": 8968012,
-          "tokens_out": 92608
+          "prompts": 2,
+          "responses": 80,
+          "attention_h": 0.17,
+          "busy_h": 0.58,
+          "tokens_in": 354383,
+          "cache_read": 10522320,
+          "tokens_out": 97823
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
@@ -3287,14 +3287,14 @@
         }
       },
       "automated": {},
-      "attention_h": 0.61,
+      "attention_h": 0.78,
       "parallel": {
-        "any_busy_h": 0.18,
-        "agent_busy_h": 0.19,
+        "any_busy_h": 0.6,
+        "agent_busy_h": 0.6,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 170,
+        "claude-opus-5-5": 177,
         "claude-haiku-5-5": 8
       }
     }
