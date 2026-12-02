@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T21:15:56Z",
+  "generated_at": "2026-12-02T21:30:50Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T21:15:56Z",
-    "duration_ms": 6711,
+    "run_id": "2026-12-02T21:30:50Z",
+    "duration_ms": 7507,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T21:15:49+00:00",
+      "scanned_at": "2026-12-02T21:30:43+00:00",
       "files": 30
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T21:15:55+00:00",
+      "scanned_at": "2026-12-02T21:30:50+00:00",
       "files": 26042
     }
   ],
@@ -3237,33 +3237,33 @@
       "interactive": {
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 16,
-          "responses": 218,
-          "attention_h": 1.61,
-          "busy_h": 1.38,
-          "tokens_in": 1052549,
-          "cache_read": 35908283,
-          "tokens_out": 229046
+          "prompts": 17,
+          "responses": 221,
+          "attention_h": 1.65,
+          "busy_h": 1.55,
+          "tokens_in": 1054335,
+          "cache_read": 36523880,
+          "tokens_out": 230176
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
-          "prompts": 13,
-          "responses": 92,
-          "attention_h": 1.33,
-          "busy_h": 0.98,
-          "tokens_in": 1790877,
-          "cache_read": 39715508,
-          "tokens_out": 138930
+          "prompts": 14,
+          "responses": 97,
+          "attention_h": 1.41,
+          "busy_h": 1.18,
+          "tokens_in": 1796595,
+          "cache_read": 42446730,
+          "tokens_out": 143165
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
           "prompts": 9,
-          "responses": 74,
+          "responses": 75,
           "attention_h": 1.14,
-          "busy_h": 0.62,
-          "tokens_in": 2646875,
-          "cache_read": 47460716,
-          "tokens_out": 124477
+          "busy_h": 0.63,
+          "tokens_in": 2646919,
+          "cache_read": 48216636,
+          "tokens_out": 126036
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
@@ -3297,14 +3297,14 @@
         }
       },
       "automated": {},
-      "attention_h": 3.38,
+      "attention_h": 3.51,
       "parallel": {
-        "any_busy_h": 3.71,
-        "agent_busy_h": 5.47,
+        "any_busy_h": 3.9,
+        "agent_busy_h": 5.83,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 634,
+        "claude-opus-5-5": 643,
         "claude-haiku-5-5": 10
       }
     }
