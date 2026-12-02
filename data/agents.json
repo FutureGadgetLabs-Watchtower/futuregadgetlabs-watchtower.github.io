@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T15:46:43Z",
+  "generated_at": "2026-12-02T16:05:06Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T15:46:43Z",
-    "duration_ms": 49958,
+    "run_id": "2026-12-02T16:05:06Z",
+    "duration_ms": 229822,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T15:45:53+00:00",
+      "scanned_at": "2026-12-02T16:01:16+00:00",
       "files": 29
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T15:46:43+00:00",
+      "scanned_at": "2026-12-02T16:05:06+00:00",
       "files": 26042
     }
   ],
@@ -3237,33 +3237,33 @@
       "interactive": {
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 8,
-          "responses": 76,
-          "attention_h": 0.83,
-          "busy_h": 0.45,
-          "tokens_in": 420428,
-          "cache_read": 11914466,
-          "tokens_out": 81211
+          "prompts": 9,
+          "responses": 79,
+          "attention_h": 0.99,
+          "busy_h": 0.46,
+          "tokens_in": 655775,
+          "cache_read": 12449363,
+          "tokens_out": 84419
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
-          "prompts": 5,
-          "responses": 21,
-          "attention_h": 0.44,
-          "busy_h": 0.14,
-          "tokens_in": 785302,
-          "cache_read": 7501883,
-          "tokens_out": 39356
+          "prompts": 6,
+          "responses": 23,
+          "attention_h": 0.6,
+          "busy_h": 0.15,
+          "tokens_in": 1192276,
+          "cache_read": 7947003,
+          "tokens_out": 43478
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 18,
-          "attention_h": 0.33,
-          "busy_h": 0.16,
-          "tokens_in": 1231506,
-          "cache_read": 9894048,
-          "tokens_out": 36410
+          "prompts": 3,
+          "responses": 19,
+          "attention_h": 0.5,
+          "busy_h": 0.17,
+          "tokens_in": 1858258,
+          "cache_read": 9913822,
+          "tokens_out": 38237
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
@@ -3297,14 +3297,14 @@
         }
       },
       "automated": {},
-      "attention_h": 1.6,
+      "attention_h": 1.98,
       "parallel": {
         "any_busy_h": 2.31,
         "agent_busy_h": 2.82,
         "peak": 3
       },
       "models": {
-        "claude-opus-5-5": 282,
+        "claude-opus-5-5": 288,
         "claude-haiku-5-5": 8
       }
     }
