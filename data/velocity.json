@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T14:00:55Z",
+  "generated_at": "2026-12-02T14:15:43Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T14:00:55Z",
-    "duration_ms": 53763,
+    "run_id": "2026-12-02T14:15:43Z",
+    "duration_ms": 42501,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 573,
-    "total_sets": 1027,
+    "total_sets": 1030,
     "first_judged_date": "2026-09-20",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1089,
+    "merge_commits": 1091,
     "bot_commits": 191,
-    "automated_commits": 592,
+    "automated_commits": 593,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -12964,7 +12964,7 @@
           "senior_high": 68.0,
           "judged": 2,
           "written": 2191,
-          "reworked": 25
+          "reworked": 40
         },
         "FG-CryptoLabs/fg-crypto-portfolio": {
           "commits": 0,
@@ -13007,7 +13007,7 @@
           "senior_high": 48.0,
           "judged": 1,
           "written": 1553,
-          "reworked": 5
+          "reworked": 54
         },
         "FG-InvestmentLabs/infra": {
           "commits": 6,
@@ -14446,17 +14446,36 @@
           "written": 714,
           "reworked": 0
         },
+        "FG-InvestmentLabs/backtester": {
+          "commits": 3,
+          "additions": 1215,
+          "deletions": 77,
+          "claude": 3,
+          "hours": 0.54,
+          "prs": 2,
+          "code": 1203,
+          "docs": 83,
+          "tests": 542,
+          "sets": 2,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 897,
+          "reworked": 0
+        },
         "FG-InvestmentLabs/infra": {
-          "commits": 1,
-          "additions": 78,
-          "deletions": 0,
-          "claude": 1,
-          "hours": 0.5,
+          "commits": 3,
+          "additions": 103,
+          "deletions": 13,
+          "claude": 3,
+          "hours": 0.54,
           "prs": 0,
           "code": 0,
-          "docs": 78,
+          "docs": 116,
           "tests": 0,
-          "sets": 1,
+          "sets": 2,
           "unclassified": 0,
           "senior": 4.0,
           "senior_low": 2.0,
