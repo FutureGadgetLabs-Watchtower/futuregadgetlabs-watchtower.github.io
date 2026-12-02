@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T18:31:58Z",
+  "generated_at": "2026-12-02T18:50:15Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T18:31:58Z",
-    "duration_ms": 18877,
+    "run_id": "2026-12-02T18:50:15Z",
+    "duration_ms": 229180,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T18:31:39+00:00",
+      "scanned_at": "2026-12-02T18:46:26+00:00",
       "files": 29
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T18:31:58+00:00",
+      "scanned_at": "2026-12-02T18:50:15+00:00",
       "files": 26042
     }
   ],
@@ -3288,12 +3288,12 @@
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
           "prompts": 4,
-          "responses": 44,
+          "responses": 54,
           "attention_h": 0.44,
-          "busy_h": 0.47,
-          "tokens_in": 2306837,
-          "cache_read": 29107842,
-          "tokens_out": 72090
+          "busy_h": 0.57,
+          "tokens_in": 2321628,
+          "cache_read": 37162339,
+          "tokens_out": 80364
         }
       },
       "automated": {},
@@ -3304,7 +3304,7 @@
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 461,
+        "claude-opus-5-5": 471,
         "claude-haiku-5-5": 8
       }
     }
