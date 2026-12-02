@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T08:00:40Z",
+  "generated_at": "2026-12-02T08:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T08:00:40Z",
-    "duration_ms": 6400,
+    "run_id": "2026-12-02T08:15:38Z",
+    "duration_ms": 6402,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T08:00:34+00:00",
+      "scanned_at": "2026-12-02T08:15:32+00:00",
       "files": 29
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T08:00:40+00:00",
+      "scanned_at": "2026-12-02T08:15:38+00:00",
       "files": 26042
     }
   ],
@@ -3268,12 +3268,12 @@
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
           "prompts": 2,
-          "responses": 85,
+          "responses": 90,
           "attention_h": 0.17,
-          "busy_h": 0.84,
-          "tokens_in": 362697,
-          "cache_read": 11694738,
-          "tokens_out": 101550
+          "busy_h": 1.15,
+          "tokens_in": 368167,
+          "cache_read": 12896430,
+          "tokens_out": 104103
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
@@ -3294,7 +3294,7 @@
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 182,
+        "claude-opus-5-5": 187,
         "claude-haiku-5-5": 8
       }
     }
