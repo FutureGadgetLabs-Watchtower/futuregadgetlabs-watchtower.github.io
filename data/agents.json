@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T17:01:06Z",
+  "generated_at": "2026-12-02T17:15:46Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T17:01:06Z",
-    "duration_ms": 7308,
+    "run_id": "2026-12-02T17:15:46Z",
+    "duration_ms": 7106,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T17:00:59+00:00",
+      "scanned_at": "2026-12-02T17:15:39+00:00",
       "files": 29
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T17:01:06+00:00",
+      "scanned_at": "2026-12-02T17:15:46+00:00",
       "files": 26042
     }
   ],
@@ -3238,9 +3238,9 @@
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
           "prompts": 12,
-          "responses": 160,
+          "responses": 161,
           "attention_h": 1.34,
-          "busy_h": 1.03,
+          "busy_h": 1.05,
           "tokens_in": 860529,
           "cache_read": 27137995,
           "tokens_out": 179262
@@ -3248,9 +3248,9 @@
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
           "prompts": 8,
-          "responses": 64,
+          "responses": 65,
           "attention_h": 0.94,
-          "busy_h": 0.62,
+          "busy_h": 0.69,
           "tokens_in": 1261818,
           "cache_read": 27197342,
           "tokens_out": 99481
@@ -3258,22 +3258,22 @@
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
           "prompts": 4,
-          "responses": 42,
+          "responses": 44,
           "attention_h": 0.67,
-          "busy_h": 0.37,
-          "tokens_in": 1912114,
-          "cache_read": 25451040,
-          "tokens_out": 84915
+          "busy_h": 0.38,
+          "tokens_in": 1912877,
+          "cache_read": 26152381,
+          "tokens_out": 88788
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
           "prompts": 9,
-          "responses": 142,
+          "responses": 144,
           "attention_h": 1.13,
-          "busy_h": 1.85,
-          "tokens_in": 1008744,
-          "cache_read": 28010776,
-          "tokens_out": 169006
+          "busy_h": 1.87,
+          "tokens_in": 1012970,
+          "cache_read": 28357490,
+          "tokens_out": 173646
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
@@ -3304,7 +3304,7 @@
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 458,
+        "claude-opus-5-5": 460,
         "claude-haiku-5-5": 8
       }
     }
