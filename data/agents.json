@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T13:46:27Z",
+  "generated_at": "2026-12-02T14:02:01Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T13:46:27Z",
-    "duration_ms": 52142,
+    "run_id": "2026-12-02T14:02:01Z",
+    "duration_ms": 65764,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-02T13:45:35+00:00",
+      "scanned_at": "2026-12-02T14:00:55+00:00",
       "files": 29
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T13:46:27+00:00",
+      "scanned_at": "2026-12-02T14:02:01+00:00",
       "files": 26042
     }
   ],
@@ -3267,9 +3267,9 @@
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
-          "prompts": 3,
+          "prompts": 4,
           "responses": 117,
-          "attention_h": 0.33,
+          "attention_h": 0.5,
           "busy_h": 1.56,
           "tokens_in": 687334,
           "cache_read": 20067675,
@@ -3287,9 +3287,9 @@
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 7,
-          "attention_h": 0.17,
+          "prompts": 2,
+          "responses": 8,
+          "attention_h": 0.22,
           "busy_h": 0.07,
           "tokens_in": 718462,
           "cache_read": 4266630,
@@ -3297,7 +3297,7 @@
         }
       },
       "automated": {},
-      "attention_h": 1.22,
+      "attention_h": 1.44,
       "parallel": {
         "any_busy_h": 1.93,
         "agent_busy_h": 2.36,
