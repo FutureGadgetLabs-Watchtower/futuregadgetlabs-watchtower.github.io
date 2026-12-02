@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-02T21:30:43Z",
+  "generated_at": "2026-12-02T21:45:43Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-02T21:30:43Z",
-    "duration_ms": 39847,
+    "run_id": "2026-12-02T21:45:43Z",
+    "duration_ms": 41339,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 622,
-    "total_sets": 1040,
+    "total_sets": 1042,
     "first_judged_date": "2026-08-29",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1106,
+    "merge_commits": 1110,
     "bot_commits": 191,
-    "automated_commits": 621,
+    "automated_commits": 622,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -731,6 +731,20 @@
       "id": "FG-PolyLabs/polycrypto-data",
       "org": "FG-PolyLabs",
       "name": "polycrypto-data",
+      "private": true,
+      "archived": false
+    },
+    {
+      "id": "FG-PolyLabs/polyedge-chile-bot",
+      "org": "FG-PolyLabs",
+      "name": "polyedge-chile-bot",
+      "private": true,
+      "archived": false
+    },
+    {
+      "id": "FG-PolyLabs/polyedge-us-bot",
+      "org": "FG-PolyLabs",
+      "name": "polyedge-us-bot",
       "private": true,
       "archived": false
     },
@@ -14371,30 +14385,30 @@
       "date": "2026-12-02",
       "by_project": {
         "FG-PolyLabs/polyesports-data": {
-          "commits": 3,
-          "additions": 2156,
-          "deletions": 31,
-          "claude": 3,
-          "hours": 0.74,
-          "prs": 5,
-          "code": 1241,
-          "docs": 119,
-          "tests": 175,
+          "commits": 5,
+          "additions": 2240,
+          "deletions": 53,
+          "claude": 5,
+          "hours": 0.91,
+          "prs": 6,
+          "code": 1325,
+          "docs": 137,
+          "tests": 195,
           "sets": 3,
           "unclassified": 0,
           "senior": 16.0,
           "senior_low": 9.5,
           "senior_high": 25.0,
           "judged": 2,
-          "written": 1061,
-          "reworked": 10
+          "written": 1114,
+          "reworked": 17
         },
         "FG-PolyLabs/polycrypto-data": {
           "commits": 8,
           "additions": 9264,
           "deletions": 60,
           "claude": 8,
-          "hours": 2.25,
+          "hours": 2.23,
           "prs": 3,
           "code": 7835,
           "docs": 1315,
@@ -14413,7 +14427,7 @@
           "additions": 2721,
           "deletions": 678,
           "claude": 9,
-          "hours": 1.98,
+          "hours": 1.89,
           "prs": 5,
           "code": 2921,
           "docs": 461,
@@ -14432,7 +14446,7 @@
           "additions": 2617,
           "deletions": 61,
           "claude": 5,
-          "hours": 1.12,
+          "hours": 1.07,
           "prs": 4,
           "code": 2077,
           "docs": 585,
@@ -14520,6 +14534,44 @@
           "senior_high": 3.0,
           "judged": 1,
           "written": 20,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyedge-chile-bot": {
+          "commits": 2,
+          "additions": 688,
+          "deletions": 0,
+          "claude": 2,
+          "hours": 0.19,
+          "prs": 1,
+          "code": 117,
+          "docs": 157,
+          "tests": 33,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 91,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyedge-us-bot": {
+          "commits": 2,
+          "additions": 688,
+          "deletions": 0,
+          "claude": 2,
+          "hours": 0.19,
+          "prs": 1,
+          "code": 117,
+          "docs": 157,
+          "tests": 33,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 91,
           "reworked": 0
         }
       }
