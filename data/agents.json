@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T22:30:39Z",
+  "generated_at": "2026-12-03T22:45:46Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-03T22:30:39Z",
-    "duration_ms": 6661,
+    "run_id": "2026-12-03T22:45:46Z",
+    "duration_ms": 7606,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-03T22:30:33+00:00",
+      "scanned_at": "2026-12-03T22:45:38+00:00",
       "files": 31
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-03T22:30:39+00:00",
+      "scanned_at": "2026-12-03T22:45:46+00:00",
       "files": 26042
     }
   ],
@@ -3323,34 +3323,34 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 2,
-          "prompts": 29,
-          "responses": 282,
-          "attention_h": 1.83,
-          "busy_h": 1.64,
-          "tokens_in": 1765525,
-          "cache_read": 62236713,
-          "tokens_out": 276485
+          "prompts": 31,
+          "responses": 293,
+          "attention_h": 2.01,
+          "busy_h": 1.68,
+          "tokens_in": 1791567,
+          "cache_read": 64107877,
+          "tokens_out": 291762
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 17,
-          "attention_h": 0.18,
-          "busy_h": 0.04,
-          "tokens_in": 232198,
-          "cache_read": 3773555,
-          "tokens_out": 10348
+          "prompts": 3,
+          "responses": 23,
+          "attention_h": 0.35,
+          "busy_h": 0.06,
+          "tokens_in": 244858,
+          "cache_read": 5377184,
+          "tokens_out": 19044
         }
       },
       "automated": {},
-      "attention_h": 1.91,
+      "attention_h": 2.14,
       "parallel": {
-        "any_busy_h": 1.53,
-        "agent_busy_h": 1.53,
-        "peak": 1
+        "any_busy_h": 1.67,
+        "agent_busy_h": 1.71,
+        "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 298
+        "claude-opus-5-5": 315
       }
     }
   ]
