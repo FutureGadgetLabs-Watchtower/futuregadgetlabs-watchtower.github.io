@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T00:30:33Z",
+  "generated_at": "2026-12-03T00:58:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-03T00:30:33Z",
-    "duration_ms": 900178,
+    "run_id": "2026-12-03T00:58:38Z",
+    "duration_ms": 780592,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-03T00:15:33+00:00",
+      "scanned_at": "2026-12-03T00:45:38+00:00",
       "files": 30
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-02T23:35:16+00:00",
+      "scanned_at": "2026-12-03T00:58:38+00:00",
       "files": 26042
     }
   ],
@@ -3277,34 +3277,34 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 50,
-          "attention_h": 0.67,
-          "busy_h": 0.17,
-          "tokens_in": 263283,
-          "cache_read": 5975728,
-          "tokens_out": 41099
+          "prompts": 7,
+          "responses": 74,
+          "attention_h": 0.93,
+          "busy_h": 0.29,
+          "tokens_in": 315372,
+          "cache_read": 10682635,
+          "tokens_out": 68193
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 7,
-          "responses": 81,
-          "attention_h": 0.79,
-          "busy_h": 0.97,
-          "tokens_in": 3997897,
-          "cache_read": 57602746,
-          "tokens_out": 121048
+          "prompts": 10,
+          "responses": 116,
+          "attention_h": 1.13,
+          "busy_h": 1.4,
+          "tokens_in": 4061397,
+          "cache_read": 88141226,
+          "tokens_out": 169214
         }
       },
       "automated": {},
-      "attention_h": 4.06,
+      "attention_h": 4.58,
       "parallel": {
-        "any_busy_h": 4.18,
-        "agent_busy_h": 6.38,
+        "any_busy_h": 4.66,
+        "agent_busy_h": 6.97,
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 712,
+        "claude-opus-5-5": 770,
         "claude-haiku-5-5": 10
       }
     }
