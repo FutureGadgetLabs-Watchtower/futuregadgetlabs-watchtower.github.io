@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T04:01:05Z",
+  "generated_at": "2026-12-04T04:16:00Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T04:01:05Z",
-    "duration_ms": 33105,
+    "run_id": "2026-12-04T04:16:00Z",
+    "duration_ms": 21300,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T04:00:32+00:00",
+      "scanned_at": "2026-12-04T04:15:39+00:00",
       "files": 34
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T04:01:05+00:00",
+      "scanned_at": "2026-12-04T04:16:00+00:00",
       "files": 26042
     }
   ],
@@ -3323,13 +3323,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 2,
-          "prompts": 43,
-          "responses": 405,
-          "attention_h": 3.19,
-          "busy_h": 2.43,
-          "tokens_in": 2367010,
-          "cache_read": 82047797,
-          "tokens_out": 393969
+          "prompts": 44,
+          "responses": 418,
+          "attention_h": 3.36,
+          "busy_h": 2.47,
+          "tokens_in": 2393916,
+          "cache_read": 84324437,
+          "tokens_out": 403369
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
@@ -3413,14 +3413,14 @@
         }
       },
       "automated": {},
-      "attention_h": 4.59,
+      "attention_h": 4.75,
       "parallel": {
-        "any_busy_h": 3.9,
-        "agent_busy_h": 6.23,
+        "any_busy_h": 3.91,
+        "agent_busy_h": 6.24,
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 859,
+        "claude-opus-5-5": 872,
         "claude-haiku-5-5": 2
       }
     }
