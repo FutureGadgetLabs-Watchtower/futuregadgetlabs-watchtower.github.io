@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T19:30:42Z",
+  "generated_at": "2026-12-04T19:54:58Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T19:30:42Z",
-    "duration_ms": 6688,
+    "run_id": "2026-12-04T19:54:58Z",
+    "duration_ms": 564964,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T19:30:35+00:00",
+      "scanned_at": "2026-12-04T19:45:33+00:00",
       "files": 35
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T19:30:42+00:00",
+      "scanned_at": "2026-12-04T19:54:58+00:00",
       "files": 26042
     }
   ],
@@ -3499,34 +3499,34 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 1,
-          "attention_h": 0.17,
-          "busy_h": 0.0,
-          "tokens_in": 0,
-          "cache_read": 0,
-          "tokens_out": 0
+          "prompts": 2,
+          "responses": 22,
+          "attention_h": 0.33,
+          "busy_h": 0.08,
+          "tokens_in": 82332,
+          "cache_read": 1666089,
+          "tokens_out": 12093
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 10,
-          "attention_h": 0.5,
-          "busy_h": 0.02,
-          "tokens_in": 12192,
-          "cache_read": 1917069,
-          "tokens_out": 5240
+          "prompts": 4,
+          "responses": 35,
+          "attention_h": 0.67,
+          "busy_h": 0.21,
+          "tokens_in": 295453,
+          "cache_read": 8562231,
+          "tokens_out": 45787
         }
       },
       "automated": {},
-      "attention_h": 1.39,
+      "attention_h": 1.56,
       "parallel": {
         "any_busy_h": 0.82,
-        "agent_busy_h": 2.06,
+        "agent_busy_h": 2.07,
         "peak": 6
       },
       "models": {
-        "claude-opus-5-5": 385,
+        "claude-opus-5-5": 431,
         "claude-haiku-5-5": 5
       }
     }
