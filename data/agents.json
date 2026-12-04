@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T04:46:40Z",
+  "generated_at": "2026-12-04T05:02:05Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T04:46:40Z",
-    "duration_ms": 71239,
+    "run_id": "2026-12-04T05:02:05Z",
+    "duration_ms": 86690,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T04:45:28+00:00",
+      "scanned_at": "2026-12-04T05:00:39+00:00",
       "files": 34
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T04:46:40+00:00",
+      "scanned_at": "2026-12-04T05:02:05+00:00",
       "files": 26042
     }
   ],
@@ -3323,43 +3323,43 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 2,
-          "prompts": 45,
-          "responses": 421,
-          "attention_h": 3.41,
-          "busy_h": 2.55,
-          "tokens_in": 2395869,
-          "cache_read": 84887562,
-          "tokens_out": 404565
+          "prompts": 46,
+          "responses": 432,
+          "attention_h": 3.58,
+          "busy_h": 2.58,
+          "tokens_in": 2592928,
+          "cache_read": 86851238,
+          "tokens_out": 408784
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
           "prompts": 10,
-          "responses": 175,
+          "responses": 187,
           "attention_h": 0.89,
-          "busy_h": 1.18,
-          "tokens_in": 1244139,
-          "cache_read": 35973542,
-          "tokens_out": 180399
+          "busy_h": 1.27,
+          "tokens_in": 1258851,
+          "cache_read": 38950724,
+          "tokens_out": 190874
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
-          "prompts": 10,
-          "responses": 52,
-          "attention_h": 1.06,
-          "busy_h": 0.9,
-          "tokens_in": 2598276,
-          "cache_read": 31087429,
-          "tokens_out": 90079
+          "prompts": 11,
+          "responses": 55,
+          "attention_h": 1.22,
+          "busy_h": 0.94,
+          "tokens_in": 2609820,
+          "cache_read": 33242875,
+          "tokens_out": 93117
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
           "prompts": 8,
-          "responses": 46,
+          "responses": 92,
           "attention_h": 0.94,
-          "busy_h": 0.62,
-          "tokens_in": 1668566,
-          "cache_read": 15301621,
-          "tokens_out": 30843
+          "busy_h": 0.86,
+          "tokens_in": 1761808,
+          "cache_read": 23240114,
+          "tokens_out": 95537
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
@@ -3384,12 +3384,12 @@
         "FG-PolyLabs/polyequities-data": {
           "sessions": 1,
           "prompts": 6,
-          "responses": 75,
+          "responses": 80,
           "attention_h": 0.53,
-          "busy_h": 0.3,
-          "tokens_in": 465642,
-          "cache_read": 10521065,
-          "tokens_out": 89417
+          "busy_h": 0.32,
+          "tokens_in": 473235,
+          "cache_read": 10854050,
+          "tokens_out": 95092
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
@@ -3413,15 +3413,60 @@
         }
       },
       "automated": {},
-      "attention_h": 5.07,
+      "attention_h": 5.27,
       "parallel": {
-        "any_busy_h": 4.03,
-        "agent_busy_h": 6.62,
+        "any_busy_h": 4.23,
+        "agent_busy_h": 6.86,
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 941,
+        "claude-opus-5-5": 1018,
         "claude-haiku-5-5": 2
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "interactive": {
+        "FG-CollectShop/fg-collect-storefront": {
+          "sessions": 1,
+          "prompts": 0,
+          "responses": 2,
+          "attention_h": 0.0,
+          "busy_h": 0.0,
+          "tokens_in": 3465,
+          "cache_read": 417888,
+          "tokens_out": 1074
+        },
+        "FG-PolyLabs/polyesports-data": {
+          "sessions": 1,
+          "prompts": 0,
+          "responses": 1,
+          "attention_h": 0.0,
+          "busy_h": 0.0,
+          "tokens_in": 113,
+          "cache_read": 729617,
+          "tokens_out": 1843
+        },
+        "FG-PolyLabs/polyequities-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 2,
+          "attention_h": 0.17,
+          "busy_h": 0.0,
+          "tokens_in": 1535,
+          "cache_read": 141449,
+          "tokens_out": 909
+        }
+      },
+      "automated": {},
+      "attention_h": 0.0,
+      "parallel": {
+        "any_busy_h": 0,
+        "agent_busy_h": 0,
+        "peak": 0
+      },
+      "models": {
+        "claude-opus-5-5": 5
       }
     }
   ]
