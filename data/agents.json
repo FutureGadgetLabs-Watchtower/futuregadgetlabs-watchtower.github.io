@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T00:45:43Z",
+  "generated_at": "2026-12-04T01:00:48Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T00:45:43Z",
-    "duration_ms": 10407,
+    "run_id": "2026-12-04T01:00:48Z",
+    "duration_ms": 7934,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T00:45:33+00:00",
+      "scanned_at": "2026-12-04T01:00:40+00:00",
       "files": 32
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T00:45:43+00:00",
+      "scanned_at": "2026-12-04T01:00:48+00:00",
       "files": 26042
     }
   ],
@@ -3331,6 +3331,46 @@
           "cache_read": 76393222,
           "tokens_out": 347089
         },
+        "FG-PolyLabs/polyweather": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 9,
+          "attention_h": 0.17,
+          "busy_h": 0.09,
+          "tokens_in": 437851,
+          "cache_read": 1374839,
+          "tokens_out": 6184
+        },
+        "FG-PolyLabs/polyesports-data": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 10,
+          "attention_h": 0.23,
+          "busy_h": 0.11,
+          "tokens_in": 1206079,
+          "cache_read": 4396581,
+          "tokens_out": 18561
+        },
+        "FG-PolyLabs/polycompute-data": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 6,
+          "attention_h": 0.23,
+          "busy_h": 0.06,
+          "tokens_in": 1505374,
+          "cache_read": 2361718,
+          "tokens_out": 14322
+        },
+        "FG-PolyLabs/polycrypto-data": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 8,
+          "attention_h": 0.17,
+          "busy_h": 0.09,
+          "tokens_in": 291610,
+          "cache_read": 803540,
+          "tokens_out": 6286
+        },
         "FG-CollectLabs/infra": {
           "sessions": 1,
           "prompts": 8,
@@ -3343,14 +3383,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.9,
+      "attention_h": 3.14,
       "parallel": {
-        "any_busy_h": 2.29,
-        "agent_busy_h": 2.56,
-        "peak": 2
+        "any_busy_h": 2.38,
+        "agent_busy_h": 2.77,
+        "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 436,
+        "claude-opus-5-5": 465,
         "claude-haiku-5-5": 2
       }
     }
