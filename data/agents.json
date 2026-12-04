@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T15:58:12Z",
+  "generated_at": "2026-12-04T16:00:55Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T15:58:12Z",
-    "duration_ms": 753496,
+    "run_id": "2026-12-04T16:00:55Z",
+    "duration_ms": 6717,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T15:45:39+00:00",
+      "scanned_at": "2026-12-04T16:00:48+00:00",
       "files": 34
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T15:58:12+00:00",
+      "scanned_at": "2026-12-04T16:00:55+00:00",
       "files": 26042
     }
   ],
@@ -3459,33 +3459,33 @@
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 5,
-          "attention_h": 0.17,
-          "busy_h": 0.02,
-          "tokens_in": 1484,
-          "cache_read": 1086577,
-          "tokens_out": 1709
-        },
-        "FG-PolyLabs/polycrypto-data": {
-          "sessions": 1,
           "prompts": 2,
           "responses": 6,
           "attention_h": 0.33,
-          "busy_h": 0.02,
-          "tokens_in": 9382,
-          "cache_read": 1601485,
-          "tokens_out": 3367
+          "busy_h": 0.03,
+          "tokens_in": 210101,
+          "cache_read": 1097463,
+          "tokens_out": 3322
+        },
+        "FG-PolyLabs/polycrypto-data": {
+          "sessions": 1,
+          "prompts": 3,
+          "responses": 12,
+          "attention_h": 0.5,
+          "busy_h": 0.06,
+          "tokens_in": 277411,
+          "cache_read": 2992643,
+          "tokens_out": 6295
         },
         "FG-PolyLabs/polyequities-data": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 44,
-          "attention_h": 0.17,
-          "busy_h": 0.25,
-          "tokens_in": 136053,
-          "cache_read": 6544635,
-          "tokens_out": 73221
+          "prompts": 2,
+          "responses": 53,
+          "attention_h": 0.33,
+          "busy_h": 0.35,
+          "tokens_in": 340444,
+          "cache_read": 8273183,
+          "tokens_out": 80882
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
@@ -3499,14 +3499,14 @@
         }
       },
       "automated": {},
-      "attention_h": 0.33,
+      "attention_h": 0.59,
       "parallel": {
         "any_busy_h": 0.3,
         "agent_busy_h": 1.05,
         "peak": 6
       },
       "models": {
-        "claude-opus-5-5": 147
+        "claude-opus-5-5": 163
       }
     }
   ]
