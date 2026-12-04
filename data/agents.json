@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T03:40:13Z",
+  "generated_at": "2026-12-04T03:46:12Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T03:40:13Z",
-    "duration_ms": 558481,
+    "run_id": "2026-12-04T03:46:12Z",
+    "duration_ms": 40080,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T03:30:55+00:00",
+      "scanned_at": "2026-12-04T03:45:32+00:00",
       "files": 34
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T03:40:13+00:00",
+      "scanned_at": "2026-12-04T03:46:12+00:00",
       "files": 26042
     }
   ],
@@ -3334,22 +3334,22 @@
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
           "prompts": 8,
-          "responses": 91,
+          "responses": 138,
           "attention_h": 0.71,
-          "busy_h": 0.66,
-          "tokens_in": 893087,
-          "cache_read": 23347477,
-          "tokens_out": 90579
+          "busy_h": 0.83,
+          "tokens_in": 1007896,
+          "cache_read": 28869404,
+          "tokens_out": 144791
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
           "prompts": 8,
-          "responses": 41,
+          "responses": 42,
           "attention_h": 0.72,
-          "busy_h": 0.79,
-          "tokens_in": 1900328,
-          "cache_read": 24030559,
-          "tokens_out": 69457
+          "busy_h": 0.81,
+          "tokens_in": 1901793,
+          "cache_read": 24724132,
+          "tokens_out": 70321
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
@@ -3364,12 +3364,12 @@
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
           "prompts": 4,
-          "responses": 57,
+          "responses": 58,
           "attention_h": 0.5,
-          "busy_h": 0.73,
-          "tokens_in": 574986,
-          "cache_read": 10244607,
-          "tokens_out": 59517
+          "busy_h": 0.74,
+          "tokens_in": 576756,
+          "cache_read": 10478102,
+          "tokens_out": 62115
         },
         "local:phil": {
           "sessions": 1,
@@ -3420,7 +3420,7 @@
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 786,
+        "claude-opus-5-5": 835,
         "claude-haiku-5-5": 2
       }
     }
