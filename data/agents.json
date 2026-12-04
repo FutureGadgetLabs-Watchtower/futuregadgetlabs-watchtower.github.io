@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T16:15:56Z",
+  "generated_at": "2026-12-04T16:30:55Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T16:15:56Z",
-    "duration_ms": 7116,
+    "run_id": "2026-12-04T16:30:55Z",
+    "duration_ms": 6776,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T16:15:49+00:00",
+      "scanned_at": "2026-12-04T16:30:49+00:00",
       "files": 34
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T16:15:56+00:00",
+      "scanned_at": "2026-12-04T16:30:55+00:00",
       "files": 26042
     }
   ],
@@ -3449,13 +3449,13 @@
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 41,
-          "attention_h": 0.39,
-          "busy_h": 0.31,
-          "tokens_in": 704718,
-          "cache_read": 11052634,
-          "tokens_out": 50189
+          "prompts": 5,
+          "responses": 61,
+          "attention_h": 0.56,
+          "busy_h": 0.4,
+          "tokens_in": 759377,
+          "cache_read": 16249824,
+          "tokens_out": 63128
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
@@ -3489,13 +3489,13 @@
         },
         "FG-PolyLabs/polyequities-data": {
           "sessions": 1,
-          "prompts": 5,
-          "responses": 80,
-          "attention_h": 0.5,
-          "busy_h": 0.46,
-          "tokens_in": 581912,
-          "cache_read": 14415689,
-          "tokens_out": 101270
+          "prompts": 6,
+          "responses": 83,
+          "attention_h": 0.58,
+          "busy_h": 0.47,
+          "tokens_in": 583466,
+          "cache_read": 15194002,
+          "tokens_out": 103046
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
@@ -3509,14 +3509,14 @@
         }
       },
       "automated": {},
-      "attention_h": 0.85,
+      "attention_h": 0.99,
       "parallel": {
-        "any_busy_h": 0.65,
-        "agent_busy_h": 1.5,
+        "any_busy_h": 0.72,
+        "agent_busy_h": 1.63,
         "peak": 6
       },
       "models": {
-        "claude-opus-5-5": 286
+        "claude-opus-5-5": 309
       }
     }
   ]
