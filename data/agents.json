@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T05:02:05Z",
+  "generated_at": "2026-12-04T05:16:18Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-04T05:02:05Z",
-    "duration_ms": 86690,
+    "run_id": "2026-12-04T05:16:18Z",
+    "duration_ms": 37960,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-04T05:00:39+00:00",
+      "scanned_at": "2026-12-04T05:15:41+00:00",
       "files": 34
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-04T05:02:05+00:00",
+      "scanned_at": "2026-12-04T05:16:18+00:00",
       "files": 26042
     }
   ],
@@ -3356,7 +3356,7 @@
           "prompts": 8,
           "responses": 92,
           "attention_h": 0.94,
-          "busy_h": 0.86,
+          "busy_h": 0.89,
           "tokens_in": 1761808,
           "cache_read": 23240114,
           "tokens_out": 95537
@@ -3413,10 +3413,10 @@
         }
       },
       "automated": {},
-      "attention_h": 5.27,
+      "attention_h": 5.3,
       "parallel": {
-        "any_busy_h": 4.23,
-        "agent_busy_h": 6.86,
+        "any_busy_h": 4.43,
+        "agent_busy_h": 7.38,
         "peak": 5
       },
       "models": {
@@ -3429,44 +3429,84 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 0,
-          "responses": 2,
-          "attention_h": 0.0,
-          "busy_h": 0.0,
-          "tokens_in": 3465,
-          "cache_read": 417888,
-          "tokens_out": 1074
+          "prompts": 1,
+          "responses": 32,
+          "attention_h": 0.05,
+          "busy_h": 0.18,
+          "tokens_in": 58011,
+          "cache_read": 7752619,
+          "tokens_out": 30780
+        },
+        "FG-PolyLabs/polyweather": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 27,
+          "attention_h": 0.17,
+          "busy_h": 0.24,
+          "tokens_in": 59158,
+          "cache_read": 7353659,
+          "tokens_out": 35097
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
           "prompts": 0,
-          "responses": 1,
+          "responses": 26,
           "attention_h": 0.0,
-          "busy_h": 0.0,
-          "tokens_in": 113,
-          "cache_read": 729617,
-          "tokens_out": 1843
+          "busy_h": 0.24,
+          "tokens_in": 57079,
+          "cache_read": 19802937,
+          "tokens_out": 48125
+        },
+        "FG-PolyLabs/polycompute-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 5,
+          "attention_h": 0.17,
+          "busy_h": 0.02,
+          "tokens_in": 1484,
+          "cache_read": 1086577,
+          "tokens_out": 1709
+        },
+        "FG-PolyLabs/polycrypto-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 6,
+          "attention_h": 0.17,
+          "busy_h": 0.02,
+          "tokens_in": 9382,
+          "cache_read": 1601485,
+          "tokens_out": 3367
         },
         "FG-PolyLabs/polyequities-data": {
           "sessions": 1,
           "prompts": 1,
-          "responses": 2,
+          "responses": 44,
           "attention_h": 0.17,
-          "busy_h": 0.0,
-          "tokens_in": 1535,
-          "cache_read": 141449,
-          "tokens_out": 909
+          "busy_h": 0.25,
+          "tokens_in": 136053,
+          "cache_read": 6544635,
+          "tokens_out": 73221
+        },
+        "FG-InvestmentLabs/infra": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 8,
+          "attention_h": 0.17,
+          "busy_h": 0.02,
+          "tokens_in": 12192,
+          "cache_read": 1917069,
+          "tokens_out": 5240
         }
       },
       "automated": {},
-      "attention_h": 0.0,
+      "attention_h": 0.17,
       "parallel": {
-        "any_busy_h": 0,
-        "agent_busy_h": 0,
-        "peak": 0
+        "any_busy_h": 0.17,
+        "agent_busy_h": 0.19,
+        "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 5
+        "claude-opus-5-5": 147
       }
     }
   ]
