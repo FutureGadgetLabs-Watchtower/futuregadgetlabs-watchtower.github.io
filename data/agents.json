@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T19:15:37Z",
+  "generated_at": "2026-12-05T19:39:14Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T19:15:37Z",
-    "duration_ms": 6659,
+    "run_id": "2026-12-05T19:39:14Z",
+    "duration_ms": 516677,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-05T19:15:30+00:00",
+      "scanned_at": "2026-12-05T19:30:38+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-05T19:15:36+00:00",
+      "scanned_at": "2026-12-05T19:39:14+00:00",
       "files": 26045
     }
   ],
@@ -3555,43 +3555,43 @@
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 15,
-          "responses": 136,
-          "attention_h": 1.31,
-          "busy_h": 1.29,
-          "tokens_in": 704588,
-          "cache_read": 43394202,
-          "tokens_out": 126563
+          "prompts": 17,
+          "responses": 148,
+          "attention_h": 1.48,
+          "busy_h": 1.43,
+          "tokens_in": 742331,
+          "cache_read": 43937340,
+          "tokens_out": 129851
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
-          "prompts": 19,
-          "responses": 215,
-          "attention_h": 2.0,
-          "busy_h": 1.33,
-          "tokens_in": 1105409,
-          "cache_read": 42475839,
-          "tokens_out": 152048
+          "prompts": 25,
+          "responses": 236,
+          "attention_h": 2.48,
+          "busy_h": 1.45,
+          "tokens_in": 1471974,
+          "cache_read": 45131740,
+          "tokens_out": 160200
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 76,
-          "attention_h": 0.29,
-          "busy_h": 1.27,
-          "tokens_in": 1699365,
-          "cache_read": 61239450,
-          "tokens_out": 147321
+          "prompts": 8,
+          "responses": 97,
+          "attention_h": 0.51,
+          "busy_h": 1.44,
+          "tokens_in": 1762139,
+          "cache_read": 62572598,
+          "tokens_out": 154084
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 30,
-          "attention_h": 0.35,
-          "busy_h": 0.63,
-          "tokens_in": 324192,
-          "cache_read": 9571152,
-          "tokens_out": 25431
+          "prompts": 5,
+          "responses": 64,
+          "attention_h": 0.52,
+          "busy_h": 0.82,
+          "tokens_in": 467733,
+          "cache_read": 13272951,
+          "tokens_out": 82237
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
@@ -3605,14 +3605,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.37,
+      "attention_h": 2.74,
       "parallel": {
-        "any_busy_h": 2.06,
-        "agent_busy_h": 4.97,
+        "any_busy_h": 2.3,
+        "agent_busy_h": 5.23,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 560
+        "claude-opus-5-5": 647
       }
     }
   ]
