@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T20:00:40Z",
+  "generated_at": "2026-12-05T20:15:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T20:00:40Z",
-    "duration_ms": 7816,
+    "run_id": "2026-12-05T20:15:37Z",
+    "duration_ms": 7372,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-05T20:00:32+00:00",
+      "scanned_at": "2026-12-05T20:15:30+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-05T20:00:40+00:00",
+      "scanned_at": "2026-12-05T20:15:37+00:00",
       "files": 26045
     }
   ],
@@ -3535,13 +3535,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 8,
-          "attention_h": 0.19,
-          "busy_h": 0.05,
-          "tokens_in": 2120,
-          "cache_read": 1098900,
-          "tokens_out": 2093
+          "prompts": 4,
+          "responses": 24,
+          "attention_h": 0.35,
+          "busy_h": 0.09,
+          "tokens_in": 161654,
+          "cache_read": 3459177,
+          "tokens_out": 15458
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -3605,14 +3605,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.82,
+      "attention_h": 2.98,
       "parallel": {
         "any_busy_h": 2.68,
         "agent_busy_h": 5.68,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 712
+        "claude-opus-5-5": 728
       }
     }
   ]
