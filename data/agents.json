@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T01:15:39Z",
+  "generated_at": "2026-12-05T01:30:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T01:15:39Z",
-    "duration_ms": 6860,
+    "run_id": "2026-12-05T01:30:41Z",
+    "duration_ms": 6738,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-05T01:15:32+00:00",
+      "scanned_at": "2026-12-05T01:30:34+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-05T01:15:39+00:00",
+      "scanned_at": "2026-12-05T01:30:41+00:00",
       "files": 26042
     }
   ],
@@ -3499,13 +3499,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 32,
-          "responses": 201,
-          "attention_h": 2.76,
-          "busy_h": 1.05,
-          "tokens_in": 590016,
-          "cache_read": 40936243,
-          "tokens_out": 126634
+          "prompts": 34,
+          "responses": 208,
+          "attention_h": 2.87,
+          "busy_h": 1.06,
+          "tokens_in": 595449,
+          "cache_read": 43265555,
+          "tokens_out": 129943
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
@@ -3519,14 +3519,14 @@
         }
       },
       "automated": {},
-      "attention_h": 4.41,
+      "attention_h": 4.53,
       "parallel": {
-        "any_busy_h": 2.51,
-        "agent_busy_h": 4.13,
+        "any_busy_h": 2.52,
+        "agent_busy_h": 4.15,
         "peak": 6
       },
       "models": {
-        "claude-opus-5-5": 675,
+        "claude-opus-5-5": 682,
         "claude-haiku-5-5": 5
       }
     }
