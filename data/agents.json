@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T15:30:38Z",
+  "generated_at": "2026-12-05T15:45:42Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T15:30:38Z",
-    "duration_ms": 6952,
+    "run_id": "2026-12-05T15:45:42Z",
+    "duration_ms": 6581,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-05T15:30:32+00:00",
+      "scanned_at": "2026-12-05T15:45:35+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-05T15:30:38+00:00",
+      "scanned_at": "2026-12-05T15:45:42+00:00",
       "files": 26043
     }
   ],
@@ -3545,34 +3545,34 @@
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 8,
-          "attention_h": 0.24,
-          "busy_h": 0.02,
-          "tokens_in": 209122,
-          "cache_read": 1530245,
-          "tokens_out": 4773
+          "prompts": 3,
+          "responses": 13,
+          "attention_h": 0.41,
+          "busy_h": 0.05,
+          "tokens_in": 213355,
+          "cache_read": 2654939,
+          "tokens_out": 11072
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 46,
-          "attention_h": 0.35,
-          "busy_h": 0.18,
-          "tokens_in": 277871,
-          "cache_read": 7294970,
-          "tokens_out": 48660
+          "prompts": 4,
+          "responses": 48,
+          "attention_h": 0.52,
+          "busy_h": 0.19,
+          "tokens_in": 280323,
+          "cache_read": 7587571,
+          "tokens_out": 49601
         }
       },
       "automated": {},
-      "attention_h": 0.3,
+      "attention_h": 0.51,
       "parallel": {
-        "any_busy_h": 0.19,
-        "agent_busy_h": 0.22,
+        "any_busy_h": 0.21,
+        "agent_busy_h": 0.25,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 62
+        "claude-opus-5-5": 69
       }
     }
   ]
