@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T16:15:31Z",
+  "generated_at": "2026-12-05T16:30:33Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T16:15:31Z",
-    "duration_ms": 29888,
+    "run_id": "2026-12-05T16:30:33Z",
+    "duration_ms": 31464,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1061,
-    "total_sets": 1084,
+    "judged_sets": 1062,
+    "total_sets": 1088,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1201,
+    "merge_commits": 1206,
     "bot_commits": 193,
-    "automated_commits": 878,
+    "automated_commits": 879,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -13832,7 +13832,7 @@
           "senior_high": 174.0,
           "judged": 3,
           "written": 4618,
-          "reworked": 383
+          "reworked": 385
         },
         "FG-PolyLabs/polyweather-bot": {
           "commits": 13,
@@ -13875,7 +13875,7 @@
           "senior_high": 160.0,
           "judged": 1,
           "written": 3166,
-          "reworked": 538
+          "reworked": 539
         },
         "FG-PolyLabs/polyweather-bot": {
           "commits": 4,
@@ -14465,7 +14465,7 @@
           "senior_high": 72.0,
           "judged": 3,
           "written": 1623,
-          "reworked": 21
+          "reworked": 49
         },
         "FG-InvestmentLabs/backtester": {
           "commits": 11,
@@ -14869,7 +14869,7 @@
           "senior_high": 45.0,
           "judged": 1,
           "written": 1288,
-          "reworked": 63
+          "reworked": 68
         },
         "FG-PolyLabs/polyequities-data": {
           "commits": 3,
@@ -14919,7 +14919,7 @@
           "additions": 73,
           "deletions": 12,
           "claude": 2,
-          "hours": 0.5,
+          "hours": 0.48,
           "prs": 0,
           "code": 0,
           "docs": 85,
@@ -14991,23 +14991,23 @@
           "reworked": 0
         },
         "FG-PolyLabs/polyweather": {
-          "commits": 4,
-          "additions": 1943,
-          "deletions": 73,
-          "claude": 4,
-          "hours": 0.94,
+          "commits": 5,
+          "additions": 2209,
+          "deletions": 77,
+          "claude": 5,
+          "hours": 1.23,
           "prs": 2,
-          "code": 1651,
-          "docs": 123,
-          "tests": 305,
+          "code": 1900,
+          "docs": 142,
+          "tests": 348,
           "sets": 2,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 1225,
-          "reworked": 6
+          "written": 1421,
+          "reworked": 8
         },
         "FG-PolyLabs/polycrypto-data": {
           "commits": 2,
@@ -15052,7 +15052,7 @@
           "additions": 141,
           "deletions": 22,
           "claude": 4,
-          "hours": 1.19,
+          "hours": 1.12,
           "prs": 1,
           "code": 144,
           "docs": 19,
@@ -15071,7 +15071,7 @@
           "additions": 524,
           "deletions": 75,
           "claude": 2,
-          "hours": 0.72,
+          "hours": 0.68,
           "prs": 2,
           "code": 534,
           "docs": 61,
@@ -15090,7 +15090,7 @@
           "additions": 242,
           "deletions": 6,
           "claude": 2,
-          "hours": 0.7,
+          "hours": 0.68,
           "prs": 1,
           "code": 248,
           "docs": 0,
@@ -15109,7 +15109,7 @@
           "additions": 90,
           "deletions": 4,
           "claude": 2,
-          "hours": 0.7,
+          "hours": 0.68,
           "prs": 1,
           "code": 94,
           "docs": 0,
@@ -15128,7 +15128,7 @@
           "additions": 894,
           "deletions": 34,
           "claude": 3,
-          "hours": 1.08,
+          "hours": 1.01,
           "prs": 3,
           "code": 928,
           "docs": 0,
@@ -15147,7 +15147,7 @@
           "additions": 785,
           "deletions": 91,
           "claude": 4,
-          "hours": 1.4,
+          "hours": 1.36,
           "prs": 2,
           "code": 876,
           "docs": 0,
@@ -15159,7 +15159,7 @@
           "senior_high": 16.0,
           "judged": 1,
           "written": 668,
-          "reworked": 0
+          "reworked": 5
         },
         "FG-PolyLabs/polyesports-data": {
           "commits": 0,
@@ -15224,35 +15224,73 @@
           "reworked": 0
         },
         "FG-CollectLabs/market-tracker-backend": {
-          "commits": 1,
-          "additions": 749,
-          "deletions": 22,
-          "claude": 1,
-          "hours": 0.34,
-          "prs": 3,
-          "code": 771,
+          "commits": 2,
+          "additions": 770,
+          "deletions": 24,
+          "claude": 2,
+          "hours": 0.52,
+          "prs": 4,
+          "code": 794,
           "docs": 0,
           "tests": 229,
+          "sets": 2,
+          "unclassified": 0,
+          "senior": 12.0,
+          "senior_low": 8.0,
+          "senior_high": 18.0,
+          "judged": 1,
+          "written": 574,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyweather": {
+          "commits": 3,
+          "additions": 314,
+          "deletions": 40,
+          "claude": 3,
+          "hours": 0.53,
+          "prs": 5,
+          "code": 241,
+          "docs": 109,
+          "tests": 7,
           "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 558,
-          "reworked": 0
+          "written": 175,
+          "reworked": 2
         },
-        "FG-CollectLabs/grading-predictor-backend": {
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
-          "prs": 2,
-          "code": 0,
+        "FG-CollectLabs/market-tracker-frontend": {
+          "commits": 1,
+          "additions": 26,
+          "deletions": 6,
+          "claude": 1,
+          "hours": 0.18,
+          "prs": 3,
+          "code": 32,
           "docs": 0,
           "tests": 0,
-          "sets": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 25,
+          "reworked": 0
+        },
+        "FG-Kitchen/infra": {
+          "commits": 1,
+          "additions": 8,
+          "deletions": 2,
+          "claude": 1,
+          "hours": 0.18,
+          "prs": 0,
+          "code": 0,
+          "docs": 10,
+          "tests": 0,
+          "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
@@ -15261,7 +15299,7 @@
           "written": 0,
           "reworked": 0
         },
-        "FG-CollectLabs/market-tracker-frontend": {
+        "FG-CollectLabs/grading-predictor-backend": {
           "commits": 0,
           "additions": 0,
           "deletions": 0,
@@ -15287,25 +15325,6 @@
           "claude": 0,
           "hours": 0.0,
           "prs": 1,
-          "code": 0,
-          "docs": 0,
-          "tests": 0,
-          "sets": 0,
-          "unclassified": 0,
-          "senior": 0.0,
-          "senior_low": 0.0,
-          "senior_high": 0.0,
-          "judged": 0,
-          "written": 0,
-          "reworked": 0
-        },
-        "FG-PolyLabs/polyweather": {
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
-          "prs": 2,
           "code": 0,
           "docs": 0,
           "tests": 0,
