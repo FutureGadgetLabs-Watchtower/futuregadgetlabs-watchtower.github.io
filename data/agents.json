@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T22:15:38Z",
+  "generated_at": "2026-12-05T22:30:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T22:15:38Z",
-    "duration_ms": 7920,
+    "run_id": "2026-12-05T22:30:38Z",
+    "duration_ms": 6587,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-05T22:15:30+00:00",
+      "scanned_at": "2026-12-05T22:30:31+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-05T22:15:38+00:00",
+      "scanned_at": "2026-12-05T22:30:38+00:00",
       "files": 26045
     }
   ],
@@ -3565,13 +3565,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
-          "prompts": 34,
-          "responses": 296,
-          "attention_h": 2.98,
-          "busy_h": 1.68,
-          "tokens_in": 1921624,
-          "cache_read": 55117781,
-          "tokens_out": 196458
+          "prompts": 35,
+          "responses": 305,
+          "attention_h": 3.15,
+          "busy_h": 1.77,
+          "tokens_in": 1936073,
+          "cache_read": 58292128,
+          "tokens_out": 205057
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3605,14 +3605,14 @@
         }
       },
       "automated": {},
-      "attention_h": 3.7,
+      "attention_h": 3.87,
       "parallel": {
-        "any_busy_h": 3.01,
-        "agent_busy_h": 6.48,
+        "any_busy_h": 3.13,
+        "agent_busy_h": 6.6,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 794
+        "claude-opus-5-5": 803
       }
     }
   ]
