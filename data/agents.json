@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T16:45:33Z",
+  "generated_at": "2026-12-05T17:15:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T16:45:33Z",
-    "duration_ms": 900174,
+    "run_id": "2026-12-05T17:15:39Z",
+    "duration_ms": 900160,
     "mock": false
   },
   "method": {
@@ -19,7 +19,7 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-05T16:30:33+00:00",
+      "scanned_at": "2026-12-05T17:00:39+00:00",
       "files": 36
     },
     {
@@ -3543,15 +3543,25 @@
           "cache_read": 1098900,
           "tokens_out": 2093
         },
+        "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
+          "sessions": 1,
+          "prompts": 3,
+          "responses": 20,
+          "attention_h": 0.27,
+          "busy_h": 0.15,
+          "tokens_in": 539426,
+          "cache_read": 10420352,
+          "tokens_out": 30323
+        },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 10,
-          "responses": 62,
-          "attention_h": 0.71,
-          "busy_h": 0.48,
-          "tokens_in": 272475,
-          "cache_read": 15820029,
-          "tokens_out": 44992
+          "prompts": 11,
+          "responses": 90,
+          "attention_h": 0.78,
+          "busy_h": 0.86,
+          "tokens_in": 646048,
+          "cache_read": 24801194,
+          "tokens_out": 92543
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
@@ -3575,14 +3585,14 @@
         }
       },
       "automated": {},
-      "attention_h": 0.98,
+      "attention_h": 1.25,
       "parallel": {
-        "any_busy_h": 0.74,
-        "agent_busy_h": 0.89,
+        "any_busy_h": 0.91,
+        "agent_busy_h": 1.06,
         "peak": 3
       },
       "models": {
-        "claude-opus-5-5": 206
+        "claude-opus-5-5": 253
       }
     }
   ]
