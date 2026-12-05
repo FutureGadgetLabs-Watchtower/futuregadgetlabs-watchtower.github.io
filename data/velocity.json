@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-05T18:15:34Z",
+  "generated_at": "2026-12-05T18:30:33Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-05T18:15:34Z",
-    "duration_ms": 32378,
+    "run_id": "2026-12-05T18:30:33Z",
+    "duration_ms": 31405,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1062,
-    "total_sets": 1091,
+    "judged_sets": 1063,
+    "total_sets": 1092,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1213,
+    "merge_commits": 1214,
     "bot_commits": 194,
-    "automated_commits": 883,
+    "automated_commits": 884,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -14812,7 +14812,7 @@
           "senior_high": 5.0,
           "judged": 1,
           "written": 58,
-          "reworked": 0
+          "reworked": 2
         },
         "FG-PolyLabs/polycrypto-data": {
           "commits": 2,
@@ -15247,7 +15247,7 @@
           "additions": 801,
           "deletions": 32,
           "claude": 3,
-          "hours": 0.61,
+          "hours": 0.67,
           "prs": 5,
           "code": 833,
           "docs": 0,
@@ -15266,7 +15266,7 @@
           "additions": 1350,
           "deletions": 53,
           "claude": 5,
-          "hours": 0.68,
+          "hours": 0.83,
           "prs": 7,
           "code": 1085,
           "docs": 310,
@@ -15285,7 +15285,7 @@
           "additions": 35,
           "deletions": 10,
           "claude": 2,
-          "hours": 0.27,
+          "hours": 0.33,
           "prs": 4,
           "code": 45,
           "docs": 0,
@@ -15304,7 +15304,7 @@
           "additions": 67,
           "deletions": 5,
           "claude": 3,
-          "hours": 0.41,
+          "hours": 0.5,
           "prs": 0,
           "code": 0,
           "docs": 72,
@@ -15323,7 +15323,7 @@
           "additions": 663,
           "deletions": 17,
           "claude": 2,
-          "hours": 0.27,
+          "hours": 0.33,
           "prs": 3,
           "code": 652,
           "docs": 16,
@@ -15342,18 +15342,37 @@
           "additions": 3,
           "deletions": 3,
           "claude": 3,
-          "hours": 0.41,
+          "hours": 0.5,
           "prs": 0,
           "code": 0,
           "docs": 6,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
+          "senior": 0.1,
+          "senior_low": 0.05,
+          "senior_high": 0.2,
+          "judged": 1,
+          "written": 0,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyresearch": {
+          "commits": 1,
+          "additions": 255,
+          "deletions": 3,
+          "claude": 1,
+          "hours": 0.17,
+          "prs": 1,
+          "code": 242,
+          "docs": 14,
+          "tests": 43,
+          "sets": 1,
+          "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 0,
+          "written": 186,
           "reworked": 0
         },
         "FG-CollectLabs/grading-predictor-backend": {
