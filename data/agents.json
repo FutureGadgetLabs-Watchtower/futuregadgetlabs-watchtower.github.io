@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T20:00:48Z",
+  "generated_at": "2026-12-06T20:30:35Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T20:00:48Z",
-    "duration_ms": 9595,
+    "run_id": "2026-12-06T20:30:35Z",
+    "duration_ms": 900186,
     "mock": false
   },
   "method": {
@@ -19,7 +19,7 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T20:00:38+00:00",
+      "scanned_at": "2026-12-06T20:15:35+00:00",
       "files": 38
     },
     {
@@ -3650,23 +3650,23 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 47,
-          "attention_h": 0.33,
-          "busy_h": 0.34,
-          "tokens_in": 848794,
-          "cache_read": 5483180,
-          "tokens_out": 73335
+          "prompts": 4,
+          "responses": 51,
+          "attention_h": 0.5,
+          "busy_h": 0.42,
+          "tokens_in": 852318,
+          "cache_read": 6271185,
+          "tokens_out": 74724
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
           "prompts": 9,
-          "responses": 169,
+          "responses": 176,
           "attention_h": 0.86,
-          "busy_h": 0.82,
-          "tokens_in": 1077396,
-          "cache_read": 24073323,
-          "tokens_out": 107246
+          "busy_h": 0.96,
+          "tokens_in": 1085839,
+          "cache_read": 25761739,
+          "tokens_out": 113883
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -3740,14 +3740,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.35,
+      "attention_h": 2.5,
       "parallel": {
-        "any_busy_h": 1.59,
-        "agent_busy_h": 2.99,
+        "any_busy_h": 1.74,
+        "agent_busy_h": 3.24,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 745,
+        "claude-opus-5-5": 756,
         "claude-haiku-5-5": 3
       }
     }
