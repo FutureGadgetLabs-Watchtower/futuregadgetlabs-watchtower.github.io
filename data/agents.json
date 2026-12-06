@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T03:30:42Z",
+  "generated_at": "2026-12-06T03:45:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T03:30:42Z",
-    "duration_ms": 6455,
+    "run_id": "2026-12-06T03:45:38Z",
+    "duration_ms": 6469,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T03:30:36+00:00",
+      "scanned_at": "2026-12-06T03:45:32+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-06T03:30:42+00:00",
+      "scanned_at": "2026-12-06T03:45:38+00:00",
       "files": 26045
     }
   ],
@@ -3535,13 +3535,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 16,
-          "responses": 130,
-          "attention_h": 1.29,
-          "busy_h": 0.94,
-          "tokens_in": 1041181,
-          "cache_read": 29492465,
-          "tokens_out": 103812
+          "prompts": 18,
+          "responses": 139,
+          "attention_h": 1.32,
+          "busy_h": 1.18,
+          "tokens_in": 1047442,
+          "cache_read": 32065066,
+          "tokens_out": 108877
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -3615,13 +3615,13 @@
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 21,
-          "responses": 166,
-          "attention_h": 1.6,
-          "busy_h": 1.46,
-          "tokens_in": 1062289,
-          "cache_read": 35979767,
-          "tokens_out": 171297
+          "prompts": 24,
+          "responses": 170,
+          "attention_h": 1.79,
+          "busy_h": 1.47,
+          "tokens_in": 1066578,
+          "cache_read": 37253110,
+          "tokens_out": 174137
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
@@ -3635,14 +3635,14 @@
         }
       },
       "automated": {},
-      "attention_h": 6.05,
+      "attention_h": 6.26,
       "parallel": {
-        "any_busy_h": 4.85,
-        "agent_busy_h": 9.47,
+        "any_busy_h": 5.07,
+        "agent_busy_h": 9.7,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 1266
+        "claude-opus-5-5": 1278
       }
     }
   ]
