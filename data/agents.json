@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T03:00:42Z",
+  "generated_at": "2026-12-06T03:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T03:00:42Z",
-    "duration_ms": 6918,
+    "run_id": "2026-12-06T03:15:38Z",
+    "duration_ms": 6541,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T03:00:35+00:00",
+      "scanned_at": "2026-12-06T03:15:32+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-06T03:00:42+00:00",
+      "scanned_at": "2026-12-06T03:15:38+00:00",
       "files": 26045
     }
   ],
@@ -3555,9 +3555,9 @@
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 21,
-          "responses": 210,
-          "attention_h": 1.75,
+          "prompts": 22,
+          "responses": 211,
+          "attention_h": 1.92,
           "busy_h": 1.96,
           "tokens_in": 950593,
           "cache_read": 50304632,
@@ -3565,13 +3565,33 @@
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 13,
-          "attention_h": 0.22,
+          "prompts": 5,
+          "responses": 15,
+          "attention_h": 0.38,
           "busy_h": 0.07,
           "tokens_in": 824308,
           "cache_read": 10091974,
           "tokens_out": 9290
+        },
+        "FG-PolyLabs/polycompute-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 1,
+          "attention_h": 0.17,
+          "busy_h": 0.0,
+          "tokens_in": 0,
+          "cache_read": 0,
+          "tokens_out": 0
+        },
+        "FG-PolyLabs/polyequities-data": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 2,
+          "attention_h": 0.17,
+          "busy_h": 0.0,
+          "tokens_in": 251143,
+          "cache_read": 16846,
+          "tokens_out": 633
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
@@ -3595,13 +3615,13 @@
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 18,
-          "responses": 155,
-          "attention_h": 1.24,
-          "busy_h": 1.4,
-          "tokens_in": 1035998,
-          "cache_read": 32639948,
-          "tokens_out": 158461
+          "prompts": 19,
+          "responses": 161,
+          "attention_h": 1.41,
+          "busy_h": 1.44,
+          "tokens_in": 1052538,
+          "cache_read": 34418036,
+          "tokens_out": 167008
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
@@ -3615,14 +3635,14 @@
         }
       },
       "automated": {},
-      "attention_h": 5.55,
+      "attention_h": 5.81,
       "parallel": {
-        "any_busy_h": 4.64,
-        "agent_busy_h": 9.23,
+        "any_busy_h": 4.67,
+        "agent_busy_h": 9.26,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 1237
+        "claude-opus-5-5": 1244
       }
     }
   ]
