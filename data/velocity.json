@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T17:15:30Z",
+  "generated_at": "2026-12-06T17:30:34Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T17:15:30Z",
-    "duration_ms": 28509,
+    "run_id": "2026-12-06T17:30:34Z",
+    "duration_ms": 32702,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 1084,
-    "total_sets": 1106,
+    "total_sets": 1108,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1245,
+    "merge_commits": 1246,
     "bot_commits": 195,
-    "automated_commits": 974,
+    "automated_commits": 975,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -15335,7 +15335,7 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 2267,
-          "reworked": 33
+          "reworked": 39
         },
         "FG-InvestmentLabs/infra": {
           "commits": 10,
@@ -15411,7 +15411,7 @@
           "senior_high": 52.0,
           "judged": 1,
           "written": 2997,
-          "reworked": 2
+          "reworked": 15
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 4,
@@ -15556,7 +15556,7 @@
           "additions": 104,
           "deletions": 1,
           "claude": 1,
-          "hours": 0.16,
+          "hours": 0.32,
           "prs": 0,
           "code": 105,
           "docs": 0,
@@ -15575,10 +15575,29 @@
           "additions": 28,
           "deletions": 14,
           "claude": 1,
-          "hours": 0.16,
+          "hours": 0.32,
           "prs": 0,
           "code": 0,
           "docs": 42,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.75,
+          "senior_low": 0.4,
+          "senior_high": 1.5,
+          "judged": 1,
+          "written": 0,
+          "reworked": 0
+        },
+        "FG-Kitchen/infra": {
+          "commits": 3,
+          "additions": 72,
+          "deletions": 1,
+          "claude": 3,
+          "hours": 0.96,
+          "prs": 0,
+          "code": 0,
+          "docs": 73,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
@@ -15589,23 +15608,42 @@
           "written": 0,
           "reworked": 0
         },
-        "FG-Kitchen/infra": {
-          "commits": 2,
-          "additions": 71,
-          "deletions": 0,
-          "claude": 2,
+        "FG-InvestmentLabs/backtester": {
+          "commits": 1,
+          "additions": 101,
+          "deletions": 6,
+          "claude": 1,
           "hours": 0.32,
-          "prs": 0,
-          "code": 0,
-          "docs": 71,
-          "tests": 0,
+          "prs": 2,
+          "code": 100,
+          "docs": 7,
+          "tests": 41,
           "sets": 1,
           "unclassified": 0,
-          "senior": 2.0,
-          "senior_low": 1.0,
-          "senior_high": 3.5,
-          "judged": 1,
-          "written": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 76,
+          "reworked": 0
+        },
+        "FG-Kitchen/kitchen": {
+          "commits": 1,
+          "additions": 201,
+          "deletions": 20,
+          "claude": 1,
+          "hours": 0.32,
+          "prs": 1,
+          "code": 182,
+          "docs": 0,
+          "tests": 61,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 131,
           "reworked": 0
         },
         "FG-CollectLabs/market-tracker-frontend": {
@@ -15684,7 +15722,7 @@
           "written": 0,
           "reworked": 0
         },
-        "FG-InvestmentLabs/backtester": {
+        "FG-PolyLabs/polyweather": {
           "commits": 0,
           "additions": 0,
           "deletions": 0,
