@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T02:30:39Z",
+  "generated_at": "2026-12-06T02:46:02Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T02:30:39Z",
-    "duration_ms": 8948,
+    "run_id": "2026-12-06T02:46:02Z",
+    "duration_ms": 29029,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T02:30:30+00:00",
+      "scanned_at": "2026-12-06T02:45:34+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-06T02:30:39+00:00",
+      "scanned_at": "2026-12-06T02:46:02+00:00",
       "files": 26045
     }
   ],
@@ -3535,13 +3535,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 13,
-          "responses": 117,
-          "attention_h": 0.94,
-          "busy_h": 0.81,
-          "tokens_in": 723594,
-          "cache_read": 25723206,
-          "tokens_out": 95379
+          "prompts": 15,
+          "responses": 123,
+          "attention_h": 1.12,
+          "busy_h": 0.86,
+          "tokens_in": 728760,
+          "cache_read": 27582997,
+          "tokens_out": 101438
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -3555,8 +3555,8 @@
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
-          "prompts": 20,
-          "responses": 209,
+          "prompts": 21,
+          "responses": 210,
           "attention_h": 1.75,
           "busy_h": 1.96,
           "tokens_in": 950593,
@@ -3615,14 +3615,14 @@
         }
       },
       "automated": {},
-      "attention_h": 5.12,
+      "attention_h": 5.3,
       "parallel": {
-        "any_busy_h": 4.39,
-        "agent_busy_h": 8.74,
+        "any_busy_h": 4.61,
+        "agent_busy_h": 9.21,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 1210
+        "claude-opus-5-5": 1216
       }
     }
   ]
