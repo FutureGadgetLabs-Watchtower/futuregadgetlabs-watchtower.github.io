@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T04:30:36Z",
+  "generated_at": "2026-12-06T04:45:49Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T04:30:36Z",
-    "duration_ms": 6809,
+    "run_id": "2026-12-06T04:45:49Z",
+    "duration_ms": 15003,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T04:30:29+00:00",
+      "scanned_at": "2026-12-06T04:45:34+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-06T04:30:36+00:00",
+      "scanned_at": "2026-12-06T04:45:49+00:00",
       "files": 26045
     }
   ],
@@ -3595,13 +3595,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
-          "prompts": 48,
-          "responses": 448,
-          "attention_h": 4.77,
-          "busy_h": 2.57,
-          "tokens_in": 3314367,
-          "cache_read": 81858068,
-          "tokens_out": 328222
+          "prompts": 50,
+          "responses": 505,
+          "attention_h": 5.1,
+          "busy_h": 2.72,
+          "tokens_in": 3667016,
+          "cache_read": 97401539,
+          "tokens_out": 369491
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3615,13 +3615,13 @@
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
-          "prompts": 24,
-          "responses": 170,
-          "attention_h": 1.79,
-          "busy_h": 1.47,
-          "tokens_in": 1066578,
-          "cache_read": 37253110,
-          "tokens_out": 174137
+          "prompts": 25,
+          "responses": 182,
+          "attention_h": 1.96,
+          "busy_h": 1.54,
+          "tokens_in": 1387570,
+          "cache_read": 40890792,
+          "tokens_out": 186230
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
@@ -3635,14 +3635,14 @@
         }
       },
       "automated": {},
-      "attention_h": 6.59,
+      "attention_h": 6.79,
       "parallel": {
-        "any_busy_h": 5.1,
+        "any_busy_h": 5.11,
         "agent_busy_h": 9.74,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 1282
+        "claude-opus-5-5": 1351
       }
     }
   ]
