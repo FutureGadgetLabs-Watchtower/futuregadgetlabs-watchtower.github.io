@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T01:15:30Z",
+  "generated_at": "2026-12-06T01:30:32Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T01:15:30Z",
-    "duration_ms": 28284,
+    "run_id": "2026-12-06T01:30:32Z",
+    "duration_ms": 30590,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1079,
-    "total_sets": 1100,
+    "judged_sets": 1080,
+    "total_sets": 1101,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1232,
+    "merge_commits": 1233,
     "bot_commits": 194,
-    "automated_commits": 910,
+    "automated_commits": 911,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -14850,7 +14850,7 @@
           "senior_high": 46.0,
           "judged": 1,
           "written": 1410,
-          "reworked": 10
+          "reworked": 11
         },
         "FG-PolyLabs/polyweather": {
           "commits": 7,
@@ -14919,7 +14919,7 @@
           "additions": 73,
           "deletions": 12,
           "claude": 2,
-          "hours": 0.44,
+          "hours": 0.42,
           "prs": 0,
           "code": 0,
           "docs": 85,
@@ -14995,7 +14995,7 @@
           "additions": 2209,
           "deletions": 77,
           "claude": 5,
-          "hours": 1.12,
+          "hours": 1.07,
           "prs": 2,
           "code": 1900,
           "docs": 142,
@@ -15052,7 +15052,7 @@
           "additions": 239,
           "deletions": 27,
           "claude": 5,
-          "hours": 1.31,
+          "hours": 1.25,
           "prs": 1,
           "code": 239,
           "docs": 27,
@@ -15071,7 +15071,7 @@
           "additions": 524,
           "deletions": 75,
           "claude": 2,
-          "hours": 0.6,
+          "hours": 0.57,
           "prs": 2,
           "code": 534,
           "docs": 61,
@@ -15085,12 +15085,31 @@
           "written": 382,
           "reworked": 2
         },
+        "FG-PolyLabs/polyesports-data": {
+          "commits": 1,
+          "additions": 466,
+          "deletions": 2,
+          "claude": 1,
+          "hours": 0.28,
+          "prs": 1,
+          "code": 420,
+          "docs": 46,
+          "tests": 68,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 333,
+          "reworked": 0
+        },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 2,
           "additions": 242,
           "deletions": 6,
           "claude": 2,
-          "hours": 0.64,
+          "hours": 0.62,
           "prs": 1,
           "code": 248,
           "docs": 0,
@@ -15109,7 +15128,7 @@
           "additions": 90,
           "deletions": 4,
           "claude": 2,
-          "hours": 0.64,
+          "hours": 0.62,
           "prs": 1,
           "code": 94,
           "docs": 0,
@@ -15128,7 +15147,7 @@
           "additions": 1432,
           "deletions": 28,
           "claude": 1,
-          "hours": 0.3,
+          "hours": 0.28,
           "prs": 0,
           "code": 1295,
           "docs": 159,
@@ -15147,7 +15166,7 @@
           "additions": 894,
           "deletions": 34,
           "claude": 3,
-          "hours": 0.9,
+          "hours": 0.85,
           "prs": 3,
           "code": 928,
           "docs": 0,
@@ -15166,7 +15185,7 @@
           "additions": 785,
           "deletions": 91,
           "claude": 4,
-          "hours": 1.28,
+          "hours": 1.25,
           "prs": 2,
           "code": 876,
           "docs": 0,
@@ -15179,25 +15198,6 @@
           "judged": 2,
           "written": 668,
           "reworked": 14
-        },
-        "FG-PolyLabs/polyesports-data": {
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
-          "prs": 1,
-          "code": 0,
-          "docs": 0,
-          "tests": 0,
-          "sets": 0,
-          "unclassified": 0,
-          "senior": 0.0,
-          "senior_low": 0.0,
-          "senior_high": 0.0,
-          "judged": 0,
-          "written": 0,
-          "reworked": 0
         }
       }
     },
@@ -15368,10 +15368,10 @@
           "tests": 292,
           "sets": 1,
           "unclassified": 0,
-          "senior": 0.0,
-          "senior_low": 0.0,
-          "senior_high": 0.0,
-          "judged": 0,
+          "senior": 34.0,
+          "senior_low": 24.0,
+          "senior_high": 48.0,
+          "judged": 1,
           "written": 1084,
           "reworked": 4
         },
@@ -15487,6 +15487,25 @@
           "senior_high": 1.0,
           "judged": 1,
           "written": 2,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyesports-data": {
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.0,
+          "prs": 1,
+          "code": 0,
+          "docs": 0,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
           "reworked": 0
         }
       }
