@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T18:03:37Z",
+  "generated_at": "2026-12-06T18:15:49Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T18:03:37Z",
-    "duration_ms": 176118,
+    "run_id": "2026-12-06T18:15:49Z",
+    "duration_ms": 14990,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T18:00:41+00:00",
+      "scanned_at": "2026-12-06T18:15:34+00:00",
       "files": 37
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-06T18:03:37+00:00",
+      "scanned_at": "2026-12-06T18:15:49+00:00",
       "files": 26045
     }
   ],
@@ -3661,22 +3661,22 @@
         "local:FG-CryptoLabs": {
           "sessions": 1,
           "prompts": 7,
-          "responses": 33,
+          "responses": 46,
           "attention_h": 0.53,
-          "busy_h": 0.32,
-          "tokens_in": 790159,
-          "cache_read": 3788866,
-          "tokens_out": 18689
+          "busy_h": 0.42,
+          "tokens_in": 801167,
+          "cache_read": 4803878,
+          "tokens_out": 26121
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
           "prompts": 3,
-          "responses": 4,
+          "responses": 12,
           "attention_h": 0.35,
-          "busy_h": 0.02,
-          "tokens_in": 549697,
-          "cache_read": 1733796,
-          "tokens_out": 3946
+          "busy_h": 0.08,
+          "tokens_in": 560458,
+          "cache_read": 6349299,
+          "tokens_out": 11999
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 2,
@@ -3701,12 +3701,12 @@
         "FG-Kitchen/infra": {
           "sessions": 1,
           "prompts": 5,
-          "responses": 125,
+          "responses": 150,
           "attention_h": 0.49,
-          "busy_h": 0.44,
-          "tokens_in": 582502,
-          "cache_read": 21633776,
-          "tokens_out": 135317
+          "busy_h": 0.52,
+          "tokens_in": 622340,
+          "cache_read": 28795014,
+          "tokens_out": 164283
         },
         "FG-InvestmentLabs/infra": {
           "sessions": 1,
@@ -3732,12 +3732,12 @@
       "automated": {},
       "attention_h": 1.5,
       "parallel": {
-        "any_busy_h": 0.7,
-        "agent_busy_h": 1.1,
+        "any_busy_h": 0.71,
+        "agent_busy_h": 1.11,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 312
+        "claude-opus-5-5": 358
       }
     }
   ]
