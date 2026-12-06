@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T01:35:32Z",
+  "generated_at": "2026-12-06T01:45:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T01:35:32Z",
-    "duration_ms": 300297,
+    "run_id": "2026-12-06T01:45:38Z",
+    "duration_ms": 6717,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T01:30:32+00:00",
+      "scanned_at": "2026-12-06T01:45:31+00:00",
       "files": 36
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-06T01:35:32+00:00",
+      "scanned_at": "2026-12-06T01:45:38+00:00",
       "files": 26045
     }
   ],
@@ -3535,13 +3535,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 10,
-          "responses": 90,
-          "attention_h": 0.75,
-          "busy_h": 0.52,
-          "tokens_in": 427609,
-          "cache_read": 18034907,
-          "tokens_out": 78078
+          "prompts": 11,
+          "responses": 108,
+          "attention_h": 0.92,
+          "busy_h": 0.67,
+          "tokens_in": 720312,
+          "cache_read": 22970285,
+          "tokens_out": 91866
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -3556,22 +3556,22 @@
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
           "prompts": 20,
-          "responses": 208,
+          "responses": 209,
           "attention_h": 1.75,
-          "busy_h": 1.87,
-          "tokens_in": 950252,
-          "cache_read": 50153526,
-          "tokens_out": 174382
+          "busy_h": 1.96,
+          "tokens_in": 950593,
+          "cache_read": 50304632,
+          "tokens_out": 174664
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 7,
-          "attention_h": 0.17,
-          "busy_h": 0.02,
-          "tokens_in": 820733,
-          "cache_read": 5031748,
-          "tokens_out": 5823
+          "prompts": 4,
+          "responses": 13,
+          "attention_h": 0.22,
+          "busy_h": 0.07,
+          "tokens_in": 824308,
+          "cache_read": 10091974,
+          "tokens_out": 9290
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
@@ -3615,14 +3615,14 @@
         }
       },
       "automated": {},
-      "attention_h": 4.98,
+      "attention_h": 5.1,
       "parallel": {
-        "any_busy_h": 4.03,
-        "agent_busy_h": 8.36,
+        "any_busy_h": 4.12,
+        "agent_busy_h": 8.48,
         "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 1176
+        "claude-opus-5-5": 1201
       }
     }
   ]
