@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-06T20:30:35Z",
+  "generated_at": "2026-12-06T20:56:55Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T20:30:35Z",
-    "duration_ms": 900186,
+    "run_id": "2026-12-06T20:56:55Z",
+    "duration_ms": 677053,
     "mock": false
   },
   "method": {
@@ -19,7 +19,7 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-06T20:15:35+00:00",
+      "scanned_at": "2026-12-06T20:45:38+00:00",
       "files": 38
     },
     {
@@ -3650,23 +3650,23 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 51,
-          "attention_h": 0.5,
-          "busy_h": 0.42,
-          "tokens_in": 852318,
-          "cache_read": 6271185,
-          "tokens_out": 74724
+          "prompts": 6,
+          "responses": 60,
+          "attention_h": 0.75,
+          "busy_h": 0.54,
+          "tokens_in": 867314,
+          "cache_read": 8106616,
+          "tokens_out": 89672
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
-          "prompts": 9,
-          "responses": 176,
-          "attention_h": 0.86,
-          "busy_h": 0.96,
-          "tokens_in": 1085839,
-          "cache_read": 25761739,
-          "tokens_out": 113883
+          "prompts": 10,
+          "responses": 201,
+          "attention_h": 1.03,
+          "busy_h": 1.17,
+          "tokens_in": 1136112,
+          "cache_read": 32419977,
+          "tokens_out": 148035
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -3740,14 +3740,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.5,
+      "attention_h": 2.77,
       "parallel": {
-        "any_busy_h": 1.74,
-        "agent_busy_h": 3.24,
+        "any_busy_h": 2.04,
+        "agent_busy_h": 3.68,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 756,
+        "claude-opus-5-5": 790,
         "claude-haiku-5-5": 3
       }
     }
