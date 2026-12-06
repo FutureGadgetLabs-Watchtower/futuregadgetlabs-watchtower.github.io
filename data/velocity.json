@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-06T17:45:39Z",
+  "generated_at": "2026-12-06T18:00:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-06T17:45:39Z",
-    "duration_ms": 37127,
+    "run_id": "2026-12-06T18:00:41Z",
+    "duration_ms": 39283,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1083,
-    "total_sets": 1111,
+    "judged_sets": 1082,
+    "total_sets": 1112,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1249,
+    "merge_commits": 1253,
     "bot_commits": 195,
-    "automated_commits": 976,
+    "automated_commits": 977,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -13813,7 +13813,7 @@
           "senior_high": 46.5,
           "judged": 2,
           "written": 1369,
-          "reworked": 109
+          "reworked": 118
         },
         "FG-PolyLabs/polyweather": {
           "commits": 16,
@@ -14484,7 +14484,7 @@
           "senior_high": 188.0,
           "judged": 3,
           "written": 5879,
-          "reworked": 127
+          "reworked": 173
         },
         "FG-InvestmentLabs/infra": {
           "commits": 11,
@@ -14541,7 +14541,7 @@
           "senior_high": 23.0,
           "judged": 2,
           "written": 317,
-          "reworked": 65
+          "reworked": 66
         },
         "FG-PolyLabs/polyedge-chile-bot": {
           "commits": 2,
@@ -15159,7 +15159,7 @@
           "senior_high": 28.0,
           "judged": 1,
           "written": 983,
-          "reworked": 7
+          "reworked": 257
         },
         "FG-CollectLabs/market-tracker-backend": {
           "commits": 3,
@@ -15335,7 +15335,7 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 2267,
-          "reworked": 39
+          "reworked": 49
         },
         "FG-InvestmentLabs/infra": {
           "commits": 10,
@@ -15468,7 +15468,7 @@
           "senior_high": 1.5,
           "judged": 1,
           "written": 4,
-          "reworked": 2
+          "reworked": 4
         },
         "FG-PolyLabs/polyedge-chile-bot": {
           "commits": 2,
@@ -15506,7 +15506,7 @@
           "senior_high": 95.0,
           "judged": 1,
           "written": 2523,
-          "reworked": 24
+          "reworked": 45
         },
         "FG-Liquidator/infra": {
           "commits": 1,
@@ -15552,14 +15552,33 @@
       "date": "2026-12-06",
       "by_project": {
         "FG-Liquidator/lot-eval": {
-          "commits": 3,
-          "additions": 136,
-          "deletions": 25,
-          "claude": 3,
-          "hours": 0.47,
+          "commits": 4,
+          "additions": 392,
+          "deletions": 49,
+          "claude": 4,
+          "hours": 0.41,
           "prs": 0,
-          "code": 161,
+          "code": 441,
           "docs": 0,
+          "tests": 103,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 341,
+          "reworked": 0
+        },
+        "FG-Liquidator/infra": {
+          "commits": 2,
+          "additions": 84,
+          "deletions": 30,
+          "claude": 2,
+          "hours": 0.2,
+          "prs": 0,
+          "code": 0,
+          "docs": 114,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
@@ -15567,37 +15586,18 @@
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 126,
-          "reworked": 0
-        },
-        "FG-Liquidator/infra": {
-          "commits": 1,
-          "additions": 28,
-          "deletions": 14,
-          "claude": 1,
-          "hours": 0.16,
-          "prs": 0,
-          "code": 0,
-          "docs": 42,
-          "tests": 0,
-          "sets": 1,
-          "unclassified": 0,
-          "senior": 0.75,
-          "senior_low": 0.4,
-          "senior_high": 1.5,
-          "judged": 1,
           "written": 0,
           "reworked": 0
         },
         "FG-Kitchen/infra": {
-          "commits": 6,
-          "additions": 275,
+          "commits": 7,
+          "additions": 276,
           "deletions": 3,
-          "claude": 6,
-          "hours": 0.94,
+          "claude": 7,
+          "hours": 0.72,
           "prs": 0,
           "code": 60,
-          "docs": 218,
+          "docs": 219,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
@@ -15609,49 +15609,49 @@
           "reworked": 0
         },
         "FG-InvestmentLabs/backtester": {
-          "commits": 1,
-          "additions": 101,
-          "deletions": 6,
-          "claude": 1,
-          "hours": 0.16,
-          "prs": 2,
-          "code": 100,
-          "docs": 7,
-          "tests": 41,
+          "commits": 4,
+          "additions": 779,
+          "deletions": 406,
+          "claude": 4,
+          "hours": 0.41,
+          "prs": 3,
+          "code": 1094,
+          "docs": 72,
+          "tests": 196,
           "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 76,
-          "reworked": 0
+          "written": 536,
+          "reworked": 5
         },
         "FG-PolyLabs/polyedge": {
-          "commits": 2,
-          "additions": 81,
-          "deletions": 5,
-          "claude": 2,
+          "commits": 3,
+          "additions": 1809,
+          "deletions": 20,
+          "claude": 3,
           "hours": 0.31,
-          "prs": 1,
-          "code": 77,
-          "docs": 9,
-          "tests": 42,
+          "prs": 2,
+          "code": 161,
+          "docs": 15,
+          "tests": 69,
           "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 65,
-          "reworked": 0
+          "written": 126,
+          "reworked": 1
         },
         "FG-PolyLabs/polyedge-chile-bot": {
           "commits": 1,
           "additions": 10,
           "deletions": 3,
           "claude": 1,
-          "hours": 0.16,
+          "hours": 0.1,
           "prs": 1,
           "code": 4,
           "docs": 7,
@@ -15670,7 +15670,7 @@
           "additions": 201,
           "deletions": 20,
           "claude": 1,
-          "hours": 0.16,
+          "hours": 0.1,
           "prs": 1,
           "code": 182,
           "docs": 0,
@@ -15685,14 +15685,14 @@
           "reworked": 0
         },
         "FG-InvestmentLabs/infra": {
-          "commits": 1,
-          "additions": 20,
-          "deletions": 2,
-          "claude": 1,
-          "hours": 0.16,
+          "commits": 3,
+          "additions": 22,
+          "deletions": 4,
+          "claude": 3,
+          "hours": 0.31,
           "prs": 0,
           "code": 0,
-          "docs": 22,
+          "docs": 26,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
@@ -15701,6 +15701,25 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 0,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyedge-us-bot": {
+          "commits": 1,
+          "additions": 9,
+          "deletions": 3,
+          "claude": 1,
+          "hours": 0.1,
+          "prs": 1,
+          "code": 4,
+          "docs": 6,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 2,
           "reworked": 0
         },
         "FG-CollectLabs/market-tracker-frontend": {
