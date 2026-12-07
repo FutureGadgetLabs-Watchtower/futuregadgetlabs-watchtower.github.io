@@ -177,6 +177,11 @@ def scan_file(path: Path, st: FileState, tz: ZoneInfo, idle: float, cap: float, 
                 u = msg.get("usage") or {}
                 # Which subscription paid: the host's login at scan time (scans run every 15 min, so new lines are
                 # attributed to whoever is logged in now). Fingerprint only.
+                # Branch, for joining spend to shipped work later (kept in the host's scan state; not published yet).
+                branch = (d.get("gitBranch") or "").strip()
+                if branch and len(branch) <= 100:
+                    bump(st, day, f"branch:{branch}", (u.get("input_tokens") or 0) + (u.get("output_tokens") or 0)
+                         + (u.get("cache_creation_input_tokens") or 0))
                 if fp:
                     bump(st, day, f"acct:{fp}:in", u.get("input_tokens") or 0)
                     bump(st, day, f"acct:{fp}:out", u.get("output_tokens") or 0)

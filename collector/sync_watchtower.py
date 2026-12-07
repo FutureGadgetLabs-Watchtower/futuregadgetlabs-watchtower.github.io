@@ -1603,7 +1603,11 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
     for (day, account, project, category, source, purpose), u in usage.items():
         if not any(u.values()):
             continue
-        days[day].append({"account": account, "project": project, "category": category, "source": source, "purpose": purpose,
+        # Cost centre: runtime = the apps running (their own jobs, except automated engineering); R&D = building and
+        # maintaining (coding sessions, development jobs, Watchtower's judge). Runtime never enters productivity ratios.
+        cost_center = "runtime" if source in ("worker jobs", "jobs (transcripts)") and category != "development" else "rnd"
+        days[day].append({"account": account, "project": project, "category": category, "cost_center": cost_center,
+                          "source": source, "purpose": purpose,
                           **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in u.items()}})
 
     meter_cut = iso(now - dt.timedelta(days=scfg["meter_days"]))
@@ -1622,6 +1626,11 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
                        "2026 didn't record the split, so their input counts as cache reads."),
             "categories": ("development = building (coding sessions, automated engineering); workflow = running (the apps' own "
                            "AI jobs); maintenance = keeping things healthy (infra repos, data repair, monitoring, the judge)."),
+            "cost_centers": ("R&D = building and maintaining the projects: coding sessions, development jobs and Watchtower's "
+                             "judge. Runtime = the apps doing their job: worker jobs in the workflow and maintenance categories. "
+                             "Runtime is an operating cost and never enters the productivity ratios."),
+            "cache_hit": ("Cache hit rate = cache reads / (cache reads + fresh input + cache writes): the share of input "
+                          "served from the prompt cache. High rates are why raw token totals look so large."),
         },
         "accounts": [{"label": a["label"], "role": a.get("role", ""), "probe_host": a.get("probe_host", "")} for a in scfg["accounts"]],
         "meter": [{k: x.get(k) for k in ("t", "account", "five_hour", "seven_day", "status", "five_hour_resets", "seven_day_resets")}

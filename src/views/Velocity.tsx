@@ -213,10 +213,13 @@ export function Velocity() {
         <Stat label="Change sets" value={num(cur.sets)} delta={delta(cur.sets, prev?.sets)} sub={prev ? 'vs prior period' : rangeLabel} />
         <Stat label="Commits" value={num(cur.commits)} delta={delta(cur.commits, prev?.commits)} sub={prev ? 'vs prior period' : rangeLabel} />
         <Stat
-          label="Code lines"
-          value={compact(cur.code)}
-          delta={delta(cur.code, prev?.code)}
-          sub={velocity.file_coverage < 1 ? `${Math.round(velocity.file_coverage * 100)}% of commits classified` : `+ ${compact(cur.docs)} docs`}
+          label="Code survival"
+          value={cur.written ? pct(1 - cur.reworked / cur.written) : '—'}
+          sub={
+            cur.written
+              ? `kept past ${velocity.method.rework_window_days ?? 21} days · ${compact(cur.code)} code lines changed`
+              : `no code older than ${velocity.method.rework_window_days ?? 21} days in range`
+          }
         />
         <Stat label="PRs merged" value={num(cur.prs)} delta={delta(cur.prs, prev?.prs)} sub={prev ? 'vs prior period' : rangeLabel} />
         <Stat label="Claude co-authored" value={cur.commits ? `${Math.round((cur.claude / cur.commits) * 100)}%` : '—'} sub="of commits" />
