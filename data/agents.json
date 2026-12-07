@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T23:15:55Z",
+  "generated_at": "2026-12-07T23:30:46Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T23:15:55Z",
-    "duration_ms": 20426,
+    "run_id": "2026-12-07T23:30:46Z",
+    "duration_ms": 6739,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-07T23:15:35+00:00",
+      "scanned_at": "2026-12-07T23:30:39+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-07T23:15:55+00:00",
+      "scanned_at": "2026-12-07T23:30:46+00:00",
       "files": 26045
     }
   ],
@@ -3806,13 +3806,13 @@
         },
         "FG-PolyLabs/polyesports-data": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 19,
-          "attention_h": 0.35,
-          "busy_h": 0.2,
-          "tokens_in": 2546880,
-          "cache_read": 10411156,
-          "tokens_out": 18125
+          "prompts": 4,
+          "responses": 21,
+          "attention_h": 0.51,
+          "busy_h": 0.23,
+          "tokens_in": 3413753,
+          "cache_read": 11314669,
+          "tokens_out": 21995
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
@@ -3847,12 +3847,12 @@
         "FG-CollectLabs/infra": {
           "sessions": 2,
           "prompts": 30,
-          "responses": 313,
+          "responses": 355,
           "attention_h": 3.17,
-          "busy_h": 2.03,
-          "tokens_in": 1915415,
-          "cache_read": 58425339,
-          "tokens_out": 279991
+          "busy_h": 2.2,
+          "tokens_in": 1973292,
+          "cache_read": 70889112,
+          "tokens_out": 310735
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3886,14 +3886,14 @@
         }
       },
       "automated": {},
-      "attention_h": 5.13,
+      "attention_h": 5.18,
       "parallel": {
-        "any_busy_h": 3.05,
-        "agent_busy_h": 6.02,
+        "any_busy_h": 3.12,
+        "agent_busy_h": 6.1,
         "peak": 10
       },
       "models": {
-        "claude-opus-5-5": 972,
+        "claude-opus-5-5": 1015,
         "claude-haiku-5-5": 2
       }
     }
