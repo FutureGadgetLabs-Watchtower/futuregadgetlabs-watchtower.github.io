@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T05:15:46Z",
+  "generated_at": "2026-12-07T05:33:32Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T05:15:54Z",
-    "duration_ms": 7736,
+    "run_id": "2026-12-07T05:33:33Z",
+    "duration_ms": 842,
     "mock": false
   },
   "method": {
@@ -4206,13 +4206,27 @@
           "category": "maintenance",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 44,
-          "tokens_out": 24924,
-          "cache_read": 3863116,
-          "cache_write": 41591,
+          "tokens_in": 78,
+          "tokens_out": 44897,
+          "cache_read": 7454936,
+          "cache_write": 67663,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
+        },
+        {
+          "account": "B",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 23466,
+          "tokens_out": 1657,
+          "cache_read": 39181,
+          "cache_write": 30228,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.1687
         }
       ]
     }
