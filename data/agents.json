@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T18:15:54Z",
+  "generated_at": "2026-12-07T18:30:55Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T18:15:54Z",
-    "duration_ms": 11107,
+    "run_id": "2026-12-07T18:30:55Z",
+    "duration_ms": 7607,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-07T18:15:43+00:00",
+      "scanned_at": "2026-12-07T18:30:48+00:00",
       "files": 38
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-07T18:15:54+00:00",
+      "scanned_at": "2026-12-07T18:30:55+00:00",
       "files": 26045
     }
   ],
@@ -3766,13 +3766,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 46,
-          "attention_h": 0.55,
-          "busy_h": 0.47,
-          "tokens_in": 2187562,
-          "cache_read": 30291417,
-          "tokens_out": 45595
+          "prompts": 5,
+          "responses": 53,
+          "attention_h": 0.71,
+          "busy_h": 0.59,
+          "tokens_in": 2956768,
+          "cache_read": 34957643,
+          "tokens_out": 53676
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
@@ -3786,13 +3786,13 @@
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 22,
-          "responses": 81,
-          "attention_h": 1.46,
-          "busy_h": 0.51,
-          "tokens_in": 3614904,
-          "cache_read": 54725905,
-          "tokens_out": 101959
+          "prompts": 25,
+          "responses": 89,
+          "attention_h": 1.55,
+          "busy_h": 0.53,
+          "tokens_in": 3621533,
+          "cache_read": 61344307,
+          "tokens_out": 109472
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
@@ -3846,13 +3846,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 23,
-          "responses": 248,
-          "attention_h": 2.23,
-          "busy_h": 1.62,
-          "tokens_in": 1425622,
-          "cache_read": 46390516,
-          "tokens_out": 237387
+          "prompts": 26,
+          "responses": 255,
+          "attention_h": 2.51,
+          "busy_h": 1.64,
+          "tokens_in": 1434997,
+          "cache_read": 48161501,
+          "tokens_out": 243194
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3886,14 +3886,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.56,
+      "attention_h": 2.78,
       "parallel": {
-        "any_busy_h": 1.57,
-        "agent_busy_h": 3.32,
+        "any_busy_h": 1.61,
+        "agent_busy_h": 3.53,
         "peak": 10
       },
       "models": {
-        "claude-opus-5-5": 702
+        "claude-opus-5-5": 724
       }
     }
   ]
