@@ -1387,6 +1387,250 @@ def collect_agents(cfg: Config, started: float) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
+# Subscriptions: how much of each Claude subscription is used, and by which project for what
+# ---------------------------------------------------------------------------------------------
+
+SUBS_DEFAULTS: dict[str, Any] = {
+    # One entry per subscription. probe_host: a host logged into that account only (a worker container), used to
+    # read the account's own usage meter. role is free text shown on the site.
+    "accounts": [],
+    "ledger_hosts": [],          # hosts whose ~/.local/state/fgl-ai-jobs/*.jsonl the collector reads (worker containers)
+    "probe_minutes": 55,         # probe an account's meter when no sample is newer than this
+    "meter_days": 30,            # meter history published
+    "maintenance_projects": r"(^|/)([\w.-]*infra[\w.-]*|homelab|ops)$",  # coding sessions in these repos count as maintenance
+    "source_projects": {},       # worker source name -> project, for ledger lines that leave project out
+}
+CATEGORIES = ("development", "workflow", "maintenance")
+
+# Runs on a worker container: reads its account's usage meter with one tiny Haiku call. Returns the account's
+# fingerprint (never the email) and the meter. About 4k tokens, mostly cached.
+PROBE_SCRIPT = r"""
+import json, os, subprocess, hashlib
+p = os.path.expanduser("~/.claude.json")
+email = ((json.load(open(p)).get("oauthAccount") or {}).get("emailAddress") or "") if os.path.exists(p) else ""
+fp = hashlib.sha256(email.encode()).hexdigest()[:10] if email else ""
+cmd = [os.path.expanduser("~/.local/bin/claude"), "-p", "--output-format", "stream-json", "--verbose", "--model", "haiku",
+       "--tools", "", "--no-session-persistence", "--strict-mcp-config", "Reply with exactly: OK"]
+out = subprocess.run(cmd, capture_output=True, text=True, timeout=120, cwd="/tmp").stdout
+meter = None
+for line in out.splitlines():
+    try:
+        d = json.loads(line)
+    except ValueError:
+        continue
+    if d.get("type") == "rate_limit_event":
+        info = d.get("rate_limit_info") or {}
+        w = info.get("unifiedWindows") or {}
+        meter = {"status": info.get("status"), "five_hour": (w.get("five_hour") or {}).get("utilization"),
+                 "seven_day": (w.get("seven_day") or {}).get("utilization"),
+                 "five_hour_resets": (w.get("five_hour") or {}).get("resetsAt"),
+                 "seven_day_resets": (w.get("seven_day") or {}).get("resetsAt")}
+print(json.dumps({"fp": fp, "meter": meter}))
+"""
+
+# Runs on a worker container: returns ledger lines past the given byte offsets (argv[1] = JSON {file: offset}).
+LEDGER_SCRIPT = r"""
+import json, os, sys, glob
+offsets = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {}
+out, new = [], {}
+for f in sorted(glob.glob(os.path.expanduser("~/.local/state/fgl-ai-jobs/*.jsonl"))):
+    name = os.path.basename(f)
+    off = offsets.get(name, 0)
+    size = os.path.getsize(f)
+    if size < off:
+        off = 0
+    with open(f, "rb") as fh:
+        fh.seek(off)
+        data = fh.read()
+    cut = data.rfind(b"\n") + 1
+    out += [l for l in data[:cut].decode(errors="replace").splitlines() if l.strip()]
+    new[name] = off + cut
+print(json.dumps({"lines": out, "offsets": new}))
+"""
+
+
+def _ssh_python(host: str, script: str, *args: str, timeout: int = 180) -> dict:
+    p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", host, "python3", "-", *args],
+                       input=script, capture_output=True, text=True, timeout=timeout)
+    if p.returncode != 0:
+        raise RuntimeError(p.stderr.strip()[-300:])
+    return json.loads(p.stdout)
+
+
+def _norm_util(u: Any) -> float | None:
+    if u is None:
+        return None
+    u = float(u)
+    return round(u / 100 if u > 1.5 else u, 4)
+
+
+def collect_subscriptions(cfg: Config, started: float) -> dict:
+    scfg = {**SUBS_DEFAULTS, **cfg.targets.get("subscriptions", {})}
+    vcfg = {**VELOCITY_DEFAULTS, **cfg.targets.get("velocity", {})}
+    tz = ZoneInfo(vcfg["timezone"])
+    store = cfg.state_dir / "subscriptions"
+    store.mkdir(parents=True, exist_ok=True)
+    fp_label: dict[str, str] = read_json(store / "accounts.json", {}) or {}  # fingerprint -> label, learned from probes
+    meter_path, ledger_path = store / "meter.jsonl", store / "ledger.jsonl"
+    samples = _read_jsonl(meter_path)
+    now = now_utc()
+
+    # 1. Job ledgers from the worker containers (new lines only), which also carry meter samples.
+    offsets = read_json(store / "ledger_offsets.json", {}) or {}
+    new_lines = []
+    for host in scfg["ledger_hosts"]:
+        try:
+            res = _ssh_python(host, LEDGER_SCRIPT, json.dumps(offsets.get(host, {})))
+        except Exception as e:  # noqa: BLE001
+            log.warning("subscriptions: ledger on %s unreadable: %s", host, e)
+            continue
+        offsets[host] = res["offsets"]
+        for line in res["lines"]:
+            try:
+                r = json.loads(line)
+            except ValueError:
+                continue
+            # Keep only the fields we publish from; nothing else from the line is stored.
+            keep = {k: r.get(k) for k in ("ts", "account", "source", "project", "category", "purpose", "model", "provider",
+                                          "tokens", "cost_usd", "duration_s", "status")}
+            keep["host"] = host
+            new_lines.append(keep)
+            m = r.get("meter") or {}
+            if r.get("account") and m.get("five_hour") is not None:
+                samples.append({"t": r.get("ts"), "account": r["account"], "five_hour": _norm_util(m.get("five_hour")),
+                                "seven_day": _norm_util(m.get("seven_day")), "src": "ledger"})
+    if new_lines:
+        with ledger_path.open("a") as fh:
+            fh.write("".join(json.dumps(x, separators=(",", ":")) + "\n" for x in new_lines))
+    write_json_atomic(store / "ledger_offsets.json", offsets)
+
+    # 2. Probe each account whose newest meter sample is stale.
+    latest: dict[str, str] = {}
+    for smp in samples:
+        latest[smp["account"]] = max(latest.get(smp["account"], ""), smp.get("t") or "")
+    for acct in scfg["accounts"]:
+        label, host = acct["label"], acct.get("probe_host")
+        if not host:
+            continue
+        last = latest.get(label)
+        if last and (now - parse_iso(last)).total_seconds() < scfg["probe_minutes"] * 60:
+            continue
+        try:
+            res = _ssh_python(host, PROBE_SCRIPT)
+        except Exception as e:  # noqa: BLE001
+            log.warning("subscriptions: probe on %s failed: %s", host, e)
+            continue
+        if res.get("fp"):
+            fp_label[res["fp"]] = label
+        m = res.get("meter") or {}
+        if m.get("five_hour") is not None or m.get("seven_day") is not None:
+            samples.append({"t": iso(now), "account": label, "five_hour": _norm_util(m.get("five_hour")),
+                            "seven_day": _norm_util(m.get("seven_day")), "status": m.get("status"),
+                            "five_hour_resets": m.get("five_hour_resets"), "seven_day_resets": m.get("seven_day_resets"),
+                            "src": "probe"})
+    write_json_atomic(store / "accounts.json", fp_label)
+    cutoff = iso(now - dt.timedelta(days=max(scfg["meter_days"], 35)))
+    samples = sorted((x for x in samples if (x.get("t") or "") >= cutoff), key=lambda x: x["t"])
+    _write_jsonl(meter_path, samples)
+
+    # 3. Usage by day x account x project x category x source.
+    maint = re.compile(scfg["maintenance_projects"], re.I)
+    usage: dict[tuple, dict] = defaultdict(lambda: {"tokens_in": 0, "tokens_out": 0, "cache_read": 0, "cache_write": 0,
+                                                    "jobs": 0, "sessions": 0, "cost_usd": 0.0})
+
+    def add(day: str, account: str, project: str, category: str, source: str, purpose: str, **v: float) -> None:
+        u = usage[(day, account, project, category, source, purpose)]
+        for k, x in v.items():
+            u[k] += x or 0
+
+    # Coding sessions (interactive) and app runs that kept transcripts (automated), from the agents scans.
+    for h in ({**AGENTS_DEFAULTS, **cfg.targets.get("agents", {})})["hosts"]:
+        res = read_json(cfg.state_dir / "agents" / f"{h['name']}.json", {}) or {}
+        alias = ({**AGENTS_DEFAULTS, **cfg.targets.get("agents", {})})["project_aliases"]
+        for day, modes in res.get("days", {}).items():
+            for mode, by in modes.items():
+                for proj, m in by.items():
+                    proj = alias.get(proj, proj)
+                    if mode == "automated":
+                        cat, src, purpose = "workflow", "jobs (transcripts)", proj.split(":", 1)[-1]
+                        proj = proj.split(":", 1)[0]
+                    else:
+                        cat = "maintenance" if maint.search(proj) else "development"
+                        src, purpose = "coding sessions", "coding"
+                    fps = {k.split(":")[1] for k in m if k.startswith("acct:")}
+                    if not fps:
+                        add(day, "?", proj, cat, src, purpose, tokens_in=m.get("tokens_in", 0), tokens_out=m.get("tokens_out", 0),
+                            cache_read=m.get("cache_read", 0), sessions=m.get("sessions", 0))
+                    for i, fp in enumerate(sorted(fps)):
+                        add(day, fp_label.get(fp, "?"), proj, cat, src, purpose,
+                            tokens_in=m.get(f"acct:{fp}:in", 0), tokens_out=m.get(f"acct:{fp}:out", 0),
+                            cache_read=m.get(f"acct:{fp}:cache_read", 0), cache_write=m.get(f"acct:{fp}:cache_write", 0),
+                            sessions=m.get("sessions", 0) if i == 0 else 0)
+
+    # Worker jobs, from the ledger.
+    for r in _read_jsonl(ledger_path):
+        try:
+            day = parse_iso(r["ts"]).astimezone(tz).date().isoformat()
+        except (KeyError, ValueError, TypeError):
+            continue
+        t = r.get("tokens") or {}
+        proj = r.get("project") or scfg["source_projects"].get(r.get("source") or "", r.get("source") or "?")
+        cat = r.get("category") if r.get("category") in CATEGORIES else "workflow"
+        add(day, r.get("account") or "?", proj, cat, "worker jobs", r.get("purpose") or "job",
+            tokens_in=t.get("input", 0), tokens_out=t.get("output", 0), cache_read=t.get("cache_read", 0),
+            cache_write=t.get("cache_write", 0), jobs=1, cost_usd=r.get("cost_usd") or 0)
+
+    # Watchtower's own judge: maintenance for Watchtower, on whichever account its host was logged into.
+    host_fp = {h["name"]: (read_json(cfg.state_dir / "agents" / f"{h['name']}.json", {}) or {}).get("account_fp", "")
+               for h in ({**AGENTS_DEFAULTS, **cfg.targets.get("agents", {})})["hosts"]}
+    for j in _read_jsonl(cfg.state_dir / "velocity" / "judgments.jsonl"):
+        try:
+            day = parse_iso(j["judged_at"]).astimezone(tz).date().isoformat()
+        except (KeyError, ValueError, TypeError):
+            continue
+        # Only judgments run on a named host map to an account (that host's login, as last scanned); the earliest ones
+        # ran locally under a login that has since changed, so they stay unattributed rather than guessed.
+        acct = fp_label.get(host_fp.get(j.get("host") or "", ""), "?") if j.get("host") not in (None, "local") else "?"
+        t = j.get("tokens")
+        split = ({"tokens_in": t.get("input", 0), "tokens_out": t.get("output", 0), "cache_read": t.get("cache_read", 0),
+                  "cache_write": t.get("cache_write", 0)} if t else
+                 # Older judgments lumped cache traffic into tokens_in; count it as cache reads, which most of it was.
+                 {"tokens_out": j.get("tokens_out", 0), "cache_read": j.get("tokens_in", 0)})
+        add(day, acct, "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io", "maintenance", "watchtower judge",
+            "engineering_hours_judge", jobs=1, cost_usd=j.get("cost_usd") or 0, **split)
+
+    days: dict[str, list] = defaultdict(list)
+    for (day, account, project, category, source, purpose), u in usage.items():
+        if not any(u.values()):
+            continue
+        days[day].append({"account": account, "project": project, "category": category, "source": source, "purpose": purpose,
+                          **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in u.items()}})
+
+    meter_cut = iso(now - dt.timedelta(days=scfg["meter_days"]))
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": iso(now),
+        "collector": collector_meta(cfg, started),
+        "method": {
+            "timezone": vcfg["timezone"],
+            "meter": ("Utilization is each subscription's own usage meter: the share of its 5-hour and 7-day limits used, "
+                      "read from Claude after every worker job, or by a tiny hourly probe from the account's worker "
+                      "container. It counts all use of that account, including chat and anything Watchtower can't see."),
+            "tokens": ("Token breakdowns come from what Watchtower can see: coding-session transcripts on the agent hosts "
+                       "(attributed to the host's login at scan time), worker-job ledgers, and Watchtower's own judge. "
+                       "Fresh tokens = input + output + cache writes; cache reads are shown apart. Judgments before Dec 7, "
+                       "2026 didn't record the split, so their input counts as cache reads."),
+            "categories": ("development = building (coding sessions, automated engineering); workflow = running (the apps' own "
+                           "AI jobs); maintenance = keeping things healthy (infra repos, data repair, monitoring, the judge)."),
+        },
+        "accounts": [{"label": a["label"], "role": a.get("role", ""), "probe_host": a.get("probe_host", "")} for a in scfg["accounts"]],
+        "meter": [{k: x.get(k) for k in ("t", "account", "five_hour", "seven_day", "status", "five_hour_resets", "seven_day_resets")}
+                  for x in samples if x["t"] >= meter_cut],
+        "days": [{"date": d, "rows": days[d]} for d in sorted(days)],
+    }
+
+
+# ---------------------------------------------------------------------------------------------
 # Git publish
 # ---------------------------------------------------------------------------------------------
 
@@ -1465,6 +1709,7 @@ MODULES: dict[str, tuple[str, Callable[[Config, float], dict]]] = {
     "roadmap": ("roadmap.json", collect_roadmap),
     "ai": ("ai_usage.json", collect_ai_usage),
     "agents": ("agents.json", collect_agents),
+    "subscriptions": ("subscriptions.json", collect_subscriptions),
 }
 
 
@@ -1482,6 +1727,10 @@ def main(argv: list[str] | None = None) -> int:
 
     cfg = Config()
     wanted = args.only.split(",") if args.only else list(MODULES)
+    # subscriptions builds on the agents scan, so it runs right after it whenever subscriptions are configured
+    # (the cron line names only velocity,agents).
+    if "agents" in wanted and "subscriptions" not in wanted and cfg.targets.get("subscriptions", {}).get("accounts"):
+        wanted.insert(wanted.index("agents") + 1, "subscriptions")
     changed, significant, failures = [], False, []
     for name in wanted:
         if name not in MODULES:

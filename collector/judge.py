@@ -254,6 +254,11 @@ def ask_claude(prompt: str, model: str, effort: str, ssh_host: str = "", timeout
         "tokens_in": sum((u.get("inputTokens") or 0) + (u.get("cacheReadInputTokens") or 0) + (u.get("cacheCreationInputTokens") or 0)
                          for u in usage.values()),
         "tokens_out": sum(u.get("outputTokens") or 0 for u in usage.values()),
+        # The split, for the subscriptions view (tokens_in above lumps cache traffic in).
+        "tokens": {"input": sum(u.get("inputTokens") or 0 for u in usage.values()),
+                   "output": sum(u.get("outputTokens") or 0 for u in usage.values()),
+                   "cache_read": sum(u.get("cacheReadInputTokens") or 0 for u in usage.values()),
+                   "cache_write": sum(u.get("cacheCreationInputTokens") or 0 for u in usage.values())},
         "cost_usd": data.get("total_cost_usd"),  # API-equivalent; $0 marginal on a subscription
         "duration_s": round(time.monotonic() - started, 1),
         "host": ssh_host or "local",

@@ -22,6 +22,7 @@ const files = {
   'roadmap.json': ['orgs', 'milestones', 'items'],
   'ai_usage.json': ['period', 'production', 'engineering'],
   'agents.json': ['method', 'hosts', 'days'],
+  'subscriptions.json': ['method', 'accounts', 'meter', 'days'],
 }
 const SCHEMA = { 'velocity.json': 2 }
 for (const [f, keys] of Object.entries(files)) {

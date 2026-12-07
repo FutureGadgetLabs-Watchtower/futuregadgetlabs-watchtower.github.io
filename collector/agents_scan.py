@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import subprocess
@@ -50,6 +51,16 @@ def is_human_prompt(d: dict) -> bool:
         text = " ".join(b.get("text", "") for b in c if isinstance(b, dict) and b.get("type") == "text").lstrip()
         return bool(text) and not text.startswith(META_PREFIXES) or ("image" in kinds and "text" not in kinds)
     return False
+
+
+def account_fp() -> str:
+    """A short fingerprint of the Claude login on this host right now: never the email itself."""
+    p = os.path.expanduser("~/.claude.json")
+    try:
+        email = (json.loads(Path(p).read_text()).get("oauthAccount") or {}).get("emailAddress") or ""
+    except (OSError, ValueError):
+        email = ""
+    return hashlib.sha256(email.encode()).hexdigest()[:10] if email else ""
 
 
 def repo_of(cwd: str, cache: dict) -> str:
@@ -110,7 +121,7 @@ def close_span(st: FileState) -> None:
     st.busy_start = None
 
 
-def scan_file(path: Path, st: FileState, tz: ZoneInfo, idle: float, cap: float, repo_cache: dict) -> None:
+def scan_file(path: Path, st: FileState, tz: ZoneInfo, idle: float, cap: float, repo_cache: dict, fp: str = "") -> None:
     sub = "/subagents/" in str(path)
     with path.open("rb") as fh:
         fh.seek(st.offset)
@@ -164,6 +175,13 @@ def scan_file(path: Path, st: FileState, tz: ZoneInfo, idle: float, cap: float, 
                     st.ids.append(mid)
                     st.ids = st.ids[-50:]
                 u = msg.get("usage") or {}
+                # Which subscription paid: the host's login at scan time (scans run every 15 min, so new lines are
+                # attributed to whoever is logged in now). Fingerprint only.
+                if fp:
+                    bump(st, day, f"acct:{fp}:in", u.get("input_tokens") or 0)
+                    bump(st, day, f"acct:{fp}:out", u.get("output_tokens") or 0)
+                    bump(st, day, f"acct:{fp}:cache_read", u.get("cache_read_input_tokens") or 0)
+                    bump(st, day, f"acct:{fp}:cache_write", u.get("cache_creation_input_tokens") or 0)
                 bump(st, day, "responses", 1)
                 bump(st, day, "tokens_in", (u.get("input_tokens") or 0) + (u.get("cache_creation_input_tokens") or 0))
                 bump(st, day, "cache_read", u.get("cache_read_input_tokens") or 0)
@@ -194,6 +212,7 @@ def main() -> int:
     if state.get("version") != STATE_VERSION:
         state = {"version": STATE_VERSION, "files": {}, "repos": {}}
     files, repos = state["files"], state["repos"]
+    fp = account_fp()
 
     for p in sorted(root.glob("**/*.jsonl")):
         key = str(p)
@@ -205,7 +224,7 @@ def main() -> int:
         if size < st.offset:  # rewritten or replaced: start over
             st = FileState()
         if size > st.offset:
-            scan_file(p, st, tz, a.idle_min * 60, a.attention_cap_min * 60, repos)
+            scan_file(p, st, tz, a.idle_min * 60, a.attention_cap_min * 60, repos, fp)
             close_span(st) if st.last_act and (dt.datetime.now().timestamp() - st.last_act) > a.idle_min * 60 else None
         files[key] = st.dump()
     # Files Claude Code has deleted stay in the state: their days are history we keep.
@@ -229,7 +248,7 @@ def main() -> int:
         if mode == "interactive":
             intervals += [[s, e, project] for s, e in f.get("intervals", [])]
             attention += [[s, e] for s, e in f.get("attention", [])]
-    json.dump({"host": a.host, "scanned_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+    json.dump({"host": a.host, "account_fp": fp, "scanned_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                "files": len(files), "days": out_days, "intervals": intervals, "attention": attention}, sys.stdout)
     return 0
 
