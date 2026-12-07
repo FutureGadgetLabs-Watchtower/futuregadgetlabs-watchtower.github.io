@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T04:15:40Z",
+  "generated_at": "2026-12-07T04:45:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T04:15:40Z",
-    "duration_ms": 6100,
+    "run_id": "2026-12-07T04:45:36Z",
+    "duration_ms": 900168,
     "mock": false
   },
   "method": {
@@ -19,7 +19,7 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-07T04:15:34+00:00",
+      "scanned_at": "2026-12-07T04:30:36+00:00",
       "files": 38
     },
     {
@@ -3670,33 +3670,33 @@
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 12,
-          "responses": 58,
-          "attention_h": 1.22,
-          "busy_h": 0.34,
-          "tokens_in": 1776546,
-          "cache_read": 33303201,
-          "tokens_out": 73625
+          "prompts": 13,
+          "responses": 68,
+          "attention_h": 1.32,
+          "busy_h": 0.41,
+          "tokens_in": 1802782,
+          "cache_read": 40010481,
+          "tokens_out": 92587
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 2,
-          "prompts": 5,
-          "responses": 40,
-          "attention_h": 0.44,
-          "busy_h": 0.36,
-          "tokens_in": 510751,
-          "cache_read": 5409570,
-          "tokens_out": 21136
+          "prompts": 6,
+          "responses": 44,
+          "attention_h": 0.6,
+          "busy_h": 0.44,
+          "tokens_in": 513675,
+          "cache_read": 6143154,
+          "tokens_out": 23000
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 29,
-          "attention_h": 0.0,
-          "busy_h": 0.18,
-          "tokens_in": 331937,
-          "cache_read": 8584224,
-          "tokens_out": 25766
+          "prompts": 2,
+          "responses": 33,
+          "attention_h": 0.17,
+          "busy_h": 0.2,
+          "tokens_in": 335031,
+          "cache_read": 9960642,
+          "tokens_out": 27243
         },
         "FG-CryptoLabs/fg-crypto-portfolio": {
           "sessions": 0,
@@ -3750,14 +3750,14 @@
         }
       },
       "automated": {},
-      "attention_h": 6.05,
+      "attention_h": 6.26,
       "parallel": {
-        "any_busy_h": 5.64,
-        "agent_busy_h": 9.2,
+        "any_busy_h": 5.87,
+        "agent_busy_h": 9.68,
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 1430,
+        "claude-opus-5-5": 1448,
         "claude-haiku-5-5": 3
       }
     }
