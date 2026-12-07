@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T12:00:42Z",
+  "generated_at": "2026-12-07T12:15:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T12:00:43Z",
-    "duration_ms": 595,
+    "run_id": "2026-12-07T12:15:46Z",
+    "duration_ms": 5006,
     "mock": false
   },
   "method": {
@@ -235,6 +235,24 @@
       "account": "B",
       "five_hour": 0.05,
       "seven_day": 0.06,
+      "status": "allowed",
+      "five_hour_resets": 1796656800,
+      "seven_day_resets": 1797224400
+    },
+    {
+      "t": "2026-12-07T12:15:41Z",
+      "account": "C",
+      "five_hour": 0.03,
+      "seven_day": 0.55,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796657400,
+      "seven_day_resets": 1797098400
+    },
+    {
+      "t": "2026-12-07T12:15:41Z",
+      "account": "B",
+      "five_hour": 0.1,
+      "seven_day": 0.07,
       "status": "allowed",
       "five_hour_resets": 1796656800,
       "seven_day_resets": 1797224400
