@@ -47,6 +47,7 @@ Access rules:
 | `model` | yes | `haiku`, `sonnet`, `opus`, a full model id, or `open-weight` |
 | `effort` | no | `low` (default), `medium` or `high` |
 | `timeout_s`, `tools` | no | Defaults are 900 s and no tools. Tools only if the job needs them (e.g. `WebSearch,WebFetch`). |
+| `images` | no | `[{"name": "front.jpg", "url": "http://<app LAN host>/..."}]`: images the model must look at. The worker downloads each one (sending the app's worker token as `Authorization: Bearer`), saves it as `name` in a fresh folder for the job, runs Claude with that folder as its working directory and `Read` allowed, and tells the model the local file names. The folder is deleted afterwards. Image URLs must be on the app's own LAN host. |
 | **`project`** | **yes** | GitHub `Org/repo` the work is for, e.g. `FG-PolyLabs/polyedge` |
 | **`category`** | **yes** | `workflow`, `maintenance` or `development` (see below) |
 | **`purpose`** | **yes** | A stable snake_case slug for this kind of job, ≤ 40 chars, e.g. `market_recheck`, `price_review`, `receipt_extract`. This is the unit Watchtower breaks usage down by, so don't put ids or dates in it. |
@@ -135,8 +136,16 @@ over SSH and publishes per-day totals only.
 - **Missing fields:** if a job arrives without `project`/`category`/`purpose`, the worker records the
   source's default `project`, `workflow` and `kind`, so older apps still count.
 - **Never in the ledger:** no prompt text, no output, no user data.
+- **Images:** the ledger records `images: <count>`, never names or URLs.
 
 ### Worker behaviour that goes with it
+
+- **Image jobs:**
+  - Download every image before starting Claude: at most 10 per job and 15 MB each. Only accept URLs on the
+    claiming source's host.
+  - Add a line listing the local file names to the prompt, and run with tools `Read`, or the job's own
+    `tools` plus `Read`.
+  - If a download fails, report `fail` with the reason; don't run the job half-blind.
 
 - **Headroom-aware claiming:** after each job the worker knows its account's meter. Above 85% of the 5-hour
   window it stops claiming until the window resets. Between 50% and 85% it waits in proportion before
