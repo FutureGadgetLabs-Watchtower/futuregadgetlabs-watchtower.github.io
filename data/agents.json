@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T04:45:36Z",
+  "generated_at": "2026-12-07T05:01:34Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T04:45:36Z",
-    "duration_ms": 900168,
+    "run_id": "2026-12-07T05:01:34Z",
+    "duration_ms": 60714,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-07T04:30:36+00:00",
+      "scanned_at": "2026-12-07T05:00:33+00:00",
       "files": 38
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-07T04:15:40+00:00",
+      "scanned_at": "2026-12-07T05:01:34+00:00",
       "files": 26045
     }
   ],
@@ -3681,12 +3681,12 @@
         "FG-PolyLabs/polyweather": {
           "sessions": 2,
           "prompts": 6,
-          "responses": 44,
+          "responses": 46,
           "attention_h": 0.6,
-          "busy_h": 0.44,
-          "tokens_in": 513675,
-          "cache_read": 6143154,
-          "tokens_out": 23000
+          "busy_h": 0.51,
+          "tokens_in": 515030,
+          "cache_read": 6514870,
+          "tokens_out": 23795
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
@@ -3710,13 +3710,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 23,
-          "responses": 284,
-          "attention_h": 2.41,
-          "busy_h": 1.64,
-          "tokens_in": 1797808,
-          "cache_read": 53699426,
-          "tokens_out": 234813
+          "prompts": 27,
+          "responses": 381,
+          "attention_h": 2.72,
+          "busy_h": 2.37,
+          "tokens_in": 2012185,
+          "cache_read": 72583361,
+          "tokens_out": 321030
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3750,15 +3750,40 @@
         }
       },
       "automated": {},
-      "attention_h": 6.26,
+      "attention_h": 6.29,
       "parallel": {
-        "any_busy_h": 5.87,
-        "agent_busy_h": 9.68,
+        "any_busy_h": 6.06,
+        "agent_busy_h": 9.99,
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 1448,
+        "claude-opus-5-5": 1547,
         "claude-haiku-5-5": 3
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "interactive": {
+        "FG-CollectLabs/infra": {
+          "sessions": 1,
+          "prompts": 0,
+          "responses": 2,
+          "attention_h": 0.0,
+          "busy_h": 0.01,
+          "tokens_in": 2928,
+          "cache_read": 313486,
+          "tokens_out": 2157
+        }
+      },
+      "automated": {},
+      "attention_h": 0.0,
+      "parallel": {
+        "any_busy_h": 0,
+        "agent_busy_h": 0,
+        "peak": 0
+      },
+      "models": {
+        "claude-opus-5-5": 2
       }
     }
   ]
