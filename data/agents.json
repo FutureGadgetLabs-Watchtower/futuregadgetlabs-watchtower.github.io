@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T23:00:43Z",
+  "generated_at": "2026-12-07T23:15:55Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T23:00:43Z",
-    "duration_ms": 5451,
+    "run_id": "2026-12-07T23:15:55Z",
+    "duration_ms": 20426,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-07T23:00:38+00:00",
+      "scanned_at": "2026-12-07T23:15:35+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-07T23:00:43+00:00",
+      "scanned_at": "2026-12-07T23:15:55+00:00",
       "files": 26045
     }
   ],
@@ -3766,13 +3766,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 15,
-          "responses": 109,
-          "attention_h": 1.6,
-          "busy_h": 1.58,
-          "tokens_in": 4690236,
-          "cache_read": 77227007,
-          "tokens_out": 125387
+          "prompts": 16,
+          "responses": 113,
+          "attention_h": 1.77,
+          "busy_h": 1.61,
+          "tokens_in": 5568675,
+          "cache_read": 79896803,
+          "tokens_out": 129138
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
@@ -3846,13 +3846,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 28,
-          "responses": 262,
-          "attention_h": 2.84,
-          "busy_h": 1.89,
-          "tokens_in": 1439128,
-          "cache_read": 49458057,
-          "tokens_out": 245238
+          "prompts": 30,
+          "responses": 313,
+          "attention_h": 3.17,
+          "busy_h": 2.03,
+          "tokens_in": 1915415,
+          "cache_read": 58425339,
+          "tokens_out": 279991
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3886,14 +3886,14 @@
         }
       },
       "automated": {},
-      "attention_h": 4.88,
+      "attention_h": 5.13,
       "parallel": {
-        "any_busy_h": 3.03,
-        "agent_busy_h": 6.0,
+        "any_busy_h": 3.05,
+        "agent_busy_h": 6.02,
         "peak": 10
       },
       "models": {
-        "claude-opus-5-5": 917,
+        "claude-opus-5-5": 972,
         "claude-haiku-5-5": 2
       }
     }
