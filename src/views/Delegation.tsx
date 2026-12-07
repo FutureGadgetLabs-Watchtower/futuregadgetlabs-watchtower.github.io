@@ -25,6 +25,7 @@ export function DelegationPanel({ start, end, org, rangeLabel }: { start: string
   let prompts = 0
   let tokens = 0
   let cache = 0
+  let freshIn = 0
   let jobs = 0
   let jobTokens = 0
   const chart = days.map((d) => {
@@ -34,6 +35,7 @@ export function DelegationPanel({ start, end, org, rangeLabel }: { start: string
       dayBusy += m.busy_h
       prompts += m.prompts
       tokens += m.tokens_in + m.tokens_out
+      freshIn += m.tokens_in
       cache += m.cache_read
     }
     for (const m of Object.values(d.automated)) {
@@ -63,7 +65,6 @@ export function DelegationPanel({ start, end, org, rangeLabel }: { start: string
       judged += m.judged ?? 0
     }
   }
-  const allTokens = tokens + cache
   const judgedShare = sets ? judged / sets : 0
 
   return (
@@ -82,11 +83,11 @@ export function DelegationPanel({ start, end, org, rangeLabel }: { start: string
           sub={`average while any worked · peak ${peak}`}
         />
         <Stat
-          label="Tokens per eng. hour"
-          value={senior ? compact(allTokens / senior) : '—'}
+          label="R&D tokens per eng. hour"
+          value={senior ? compact(tokens / senior) : '—'}
           sub={
             senior
-              ? `${compact(allTokens)} tokens (${Math.round((cache / Math.max(allTokens, 1)) * 100)}% cache reads)${judgedShare < 0.95 ? ` · ${Math.round(judgedShare * 100)}% judged` : ''}`
+              ? `${compact(tokens)} fresh tokens · ${Math.round((cache / Math.max(cache + freshIn, 1)) * 100)}% cache hit rate${judgedShare < 0.95 ? ` · ${Math.round(judgedShare * 100)}% judged` : ''}`
               : 'needs judged change sets'
           }
         />

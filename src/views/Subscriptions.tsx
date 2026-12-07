@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Bar as RBar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
-import { subscriptions } from '../data'
+import { subscriptions, velocity } from '../data'
 import { compact, num, shortDate } from '../lib/format'
 import type { SubscriptionRow } from '../types'
 import { axisProps, ChartTooltip, gridProps, Legend, SERIES } from '../components/charts'
 import { Panel, Segmented, Select, Stat } from '../components/ui'
 
-type Group = 'category' | 'project' | 'account'
+type Group = 'category' | 'center' | 'project' | 'account'
 type Measure = 'fresh' | 'all'
 type Range = '28' | '84' | 'all'
 
@@ -16,6 +16,16 @@ const CAT = [
   { key: 'maintenance', label: 'Maintaining (devops)', color: '#9887ef' },
 ]
 const ACCT: Record<string, string> = { A: '#338ced', B: '#e76624', C: '#00a888', '?': '#6b7a90' }
+const CENTER = [
+  { key: 'rnd', label: 'R&D (build + maintain)', color: 'var(--color-scan)' },
+  { key: 'runtime', label: 'Runtime (apps running)', color: 'var(--color-nixie)' },
+]
+const centerOf = (r: SubscriptionRow) => r.cost_center ?? (r.source === 'coding sessions' || r.category === 'development' ? 'rnd' : 'runtime')
+const hitRate = (rs: SubscriptionRow[]) => {
+  const read = rs.reduce((s, r) => s + r.cache_read, 0)
+  const all = read + rs.reduce((s, r) => s + r.tokens_in + r.cache_write, 0)
+  return all ? read / all : null
+}
 const acctLabel = (a: string) => (a === '?' ? 'Unknown account' : `Account ${a}`)
 // "CollectLabs/infra": repo names repeat across orgs, so keep a short org.
 const repoName = (p: string) => {
@@ -85,12 +95,15 @@ export function Subscriptions() {
   }, [window5h])
 
   // Series for the token chart.
-  const keyOf = (r: SubscriptionRow) => (group === 'category' ? r.category : group === 'account' ? r.account : r.project)
+  const keyOf = (r: SubscriptionRow) =>
+    group === 'category' ? r.category : group === 'center' ? centerOf(r) : group === 'account' ? r.account : r.project
   const totals = new Map<string, number>()
   for (const r of rows) totals.set(keyOf(r), (totals.get(keyOf(r)) ?? 0) + tokensOf(r, measure))
   const series =
     group === 'category'
       ? CAT.map((c) => ({ key: c.key, label: c.label, color: c.color }))
+      : group === 'center'
+        ? CENTER.map((c) => ({ key: c.key, label: c.label, color: c.color }))
       : group === 'account'
         ? [...totals.keys()].sort().map((a) => ({ key: a, label: acctLabel(a), color: ACCT[a] ?? '#7d8a99' }))
         : [...totals.entries()]
@@ -118,14 +131,15 @@ export function Subscriptions() {
   const hasOther = chart.some((r) => (r.Other as number) > 0)
 
   // Per-project table and top purposes.
-  const projects = new Map<string, { development: number; workflow: number; maintenance: number; jobs: number; sessions: number }>()
+  const projects = new Map<string, { development: number; workflow: number; maintenance: number; jobs: number; sessions: number; rows: SubscriptionRow[] }>()
   const purposes = new Map<string, { project: string; purpose: string; category: string; tokens: number; jobs: number }>()
   let total = 0
   for (const r of rows) {
     const t = tokensOf(r, measure)
     total += t
-    const p = projects.get(r.project) ?? { development: 0, workflow: 0, maintenance: 0, jobs: 0, sessions: 0 }
+    const p = projects.get(r.project) ?? { development: 0, workflow: 0, maintenance: 0, jobs: 0, sessions: 0, rows: [] }
     p[r.category as 'development'] += t
+    p.rows.push(r)
     p.jobs += r.jobs
     p.sessions += r.sessions
     projects.set(r.project, p)
@@ -137,6 +151,22 @@ export function Subscriptions() {
       purposes.set(k, q)
     }
   }
+  const rnd = rows.filter((r) => centerOf(r) === 'rnd').reduce((s, r) => s + tokensOf(r, measure), 0)
+  const rndFresh = rows.filter((r) => centerOf(r) === 'rnd').reduce((s, r) => s + tokensOf(r, 'fresh'), 0)
+  const hit = hitRate(rows)
+  // Engineering hours delivered over the same days (all repos: R&D tokens are compared with all shipped work).
+  let engHours = 0
+  let engSets = 0
+  let engJudged = 0
+  for (const d of velocity.days) {
+    if (d.date < start || d.date > last) continue
+    for (const m of Object.values(d.by_project)) {
+      engHours += m.senior ?? 0
+      engSets += m.sets ?? 0
+      engJudged += m.judged ?? 0
+    }
+  }
+  const engCoverage = engSets ? engJudged / engSets : 0
   const projRows = [...projects.entries()].sort(
     (a, b) => b[1].development + b[1].workflow + b[1].maintenance - (a[1].development + a[1].workflow + a[1].maintenance),
   )
@@ -212,9 +242,19 @@ export function Subscriptions() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label={measure === 'fresh' ? 'Fresh tokens' : 'All tokens'} value={compact(total)} sub={measure === 'fresh' ? 'input + output + cache writes' : 'including cache reads'} />
+        <Stat label="R&D" value={total ? `${Math.round((rnd / total) * 100)}%` : '—'} sub={`${compact(rnd)} tokens · building + maintaining`} />
+        <Stat label="Runtime" value={total ? `${Math.round(((total - rnd) / total) * 100)}%` : '—'} sub={`${compact(total - rnd)} tokens · operating cost`} />
+        <Stat label="Cache hit rate" value={hit == null ? '—' : `${Math.round(hit * 100)}%`} sub="of input served from the prompt cache" />
+      </div>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {byCat.map((c) => (
           <Stat key={c.key} label={c.label} value={total ? `${Math.round((c.v / total) * 100)}%` : '—'} sub={`${compact(c.v)} tokens`} />
         ))}
+        <Stat
+          label="R&D tokens per eng. hour"
+          value={engHours ? compact(rndFresh / engHours) : '—'}
+          sub={engHours ? `fresh R&D tokens ÷ ${engHours.toFixed(0)} engineering hours${engCoverage < 0.95 ? ` · ${Math.round(engCoverage * 100)}% judged` : ''}` : 'needs judged change sets'}
+        />
       </div>
 
       <Panel
@@ -228,7 +268,7 @@ export function Subscriptions() {
               onChange={setAccount}
               options={[{ value: 'all', label: 'All' }, ...['A', 'B', 'C', '?'].map((a) => ({ value: a, label: acctLabel(a) }))]}
             />
-            <Segmented label="Group" value={group} onChange={setGroup} options={[{ value: 'category', label: 'Category' }, { value: 'project', label: 'Project' }, { value: 'account', label: 'Account' }]} />
+            <Segmented label="Group" value={group} onChange={setGroup} options={[{ value: 'category', label: 'Category' }, { value: 'center', label: 'R&D / runtime' }, { value: 'project', label: 'Project' }, { value: 'account', label: 'Account' }]} />
             <Segmented label="Measure" value={measure} onChange={setMeasure} options={[{ value: 'fresh', label: 'Fresh' }, { value: 'all', label: '+ cache reads' }]} />
             <Segmented label="Grain" value={grain} onChange={setGrain} options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }]} />
             <Segmented label="Range" value={range} onChange={setRange} options={[{ value: '28', label: '4W' }, { value: '84', label: '12W' }, { value: 'all', label: 'All' }]} />
@@ -257,7 +297,7 @@ export function Subscriptions() {
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-panel">
                 <tr className="border-b border-line text-left">
-                  {['Project', 'Building', 'Running', 'Maintaining', 'Share', 'Jobs', 'Sessions'].map((h) => (
+                  {['Project', 'Building', 'Running', 'Maintaining', 'Share', 'Cache hit', 'Jobs', 'Sessions'].map((h) => (
                     <th key={h} className="label whitespace-nowrap px-4 py-2 font-normal">{h}</th>
                   ))}
                 </tr>
@@ -272,6 +312,7 @@ export function Subscriptions() {
                       <td className="px-4 py-2 font-mono text-xs text-ink-2 tnum">{v.workflow ? compact(v.workflow) : '—'}</td>
                       <td className="px-4 py-2 font-mono text-xs text-ink-2 tnum">{v.maintenance ? compact(v.maintenance) : '—'}</td>
                       <td className="px-4 py-2 font-mono text-xs tnum">{total ? `${((t / total) * 100).toFixed(t / total < 0.1 ? 1 : 0)}%` : '—'}</td>
+                      <td className="px-4 py-2 font-mono text-xs text-ink-2 tnum">{(() => { const h = hitRate(v.rows); return h == null ? '—' : `${Math.round(h * 100)}%` })()}</td>
                       <td className="px-4 py-2 font-mono text-xs text-ink-2 tnum">{v.jobs ? num(v.jobs) : '—'}</td>
                       <td className="px-4 py-2 font-mono text-xs text-ink-2 tnum">{v.sessions ? num(v.sessions) : '—'}</td>
                     </tr>
@@ -316,6 +357,8 @@ export function Subscriptions() {
         <p>{subscriptions.method.meter}</p>
         <p>{subscriptions.method.tokens}</p>
         <p>{subscriptions.method.categories}</p>
+        {subscriptions.method.cost_centers && <p>{subscriptions.method.cost_centers}</p>}
+        {subscriptions.method.cache_hit && <p>{subscriptions.method.cache_hit}</p>}
       </div>
     </div>
   )

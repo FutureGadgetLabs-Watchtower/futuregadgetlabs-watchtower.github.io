@@ -169,6 +169,8 @@ export interface SubscriptionRow {
   account: string
   project: string
   category: 'development' | 'workflow' | 'maintenance'
+  /** rnd = building and maintaining; runtime = the apps doing their job (operating cost, never in productivity ratios) */
+  cost_center?: 'rnd' | 'runtime'
   source: string
   purpose: string
   tokens_in: number
@@ -181,7 +183,7 @@ export interface SubscriptionRow {
 }
 
 export interface SubscriptionsData extends Envelope {
-  method: { timezone: string; meter: string; tokens: string; categories: string }
+  method: { timezone: string; meter: string; tokens: string; categories: string; cost_centers?: string; cache_hit?: string }
   accounts: { label: string; role: string; probe_host: string }[]
   /** usage meter samples, 0-1 shares of each window */
   meter: {
