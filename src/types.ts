@@ -165,6 +165,37 @@ export interface AgentsData extends Envelope {
   }[]
 }
 
+export interface SubscriptionRow {
+  account: string
+  project: string
+  category: 'development' | 'workflow' | 'maintenance'
+  source: string
+  purpose: string
+  tokens_in: number
+  tokens_out: number
+  cache_read: number
+  cache_write: number
+  jobs: number
+  sessions: number
+  cost_usd: number
+}
+
+export interface SubscriptionsData extends Envelope {
+  method: { timezone: string; meter: string; tokens: string; categories: string }
+  accounts: { label: string; role: string; probe_host: string }[]
+  /** usage meter samples, 0-1 shares of each window */
+  meter: {
+    t: string
+    account: string
+    five_hour: number | null
+    seven_day: number | null
+    status?: string | null
+    five_hour_resets?: number | null
+    seven_day_resets?: number | null
+  }[]
+  days: { date: string; rows: SubscriptionRow[] }[]
+}
+
 export type ChangeType = 'feature' | 'fix' | 'perf' | 'infra' | 'security' | 'docs' | 'breaking'
 
 export interface ChangelogData extends Envelope {

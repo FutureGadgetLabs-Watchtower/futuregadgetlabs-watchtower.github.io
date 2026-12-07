@@ -6,8 +6,9 @@ import changelogJson from '../data/changelog.json'
 import roadmapJson from '../data/roadmap.json'
 import aiJson from '../data/ai_usage.json'
 import agentsJson from '../data/agents.json'
+import subscriptionsJson from '../data/subscriptions.json'
 import architectureMd from '../data/architecture.md?raw'
-import type { AgentsData, AiUsageData, ChangelogData, HealthData, Org, RoadmapData, VelocityData } from './types'
+import type { AgentsData, AiUsageData, SubscriptionsData, ChangelogData, HealthData, Org, RoadmapData, VelocityData } from './types'
 
 export const health = healthJson as HealthData
 // Cast through unknown: TS infers a different literal type for each of the ~150 day objects in the JSON.
@@ -17,6 +18,7 @@ export const changelog = changelogJson as ChangelogData
 export const roadmap = roadmapJson as RoadmapData
 export const aiUsage = aiJson as AiUsageData
 export const agents = agentsJson as unknown as AgentsData
+export const subscriptions = subscriptionsJson as unknown as SubscriptionsData
 export const architecture = architectureMd
 
 export const BUILT_AT = __BUILD_TIME__
@@ -42,6 +44,7 @@ export const syncTimes = [
   { file: 'roadmap.json', at: roadmap.generated_at },
   { file: 'ai_usage.json', at: aiUsage.generated_at },
   { file: 'agents.json', at: agents.generated_at },
+  { file: 'subscriptions.json', at: subscriptions.generated_at },
 ]
 /** Which modules still show sample data, so the banner only appears where it's true. */
 const mock = (d: { collector: { mock?: boolean } }) => d.collector.mock === true
@@ -50,5 +53,5 @@ export const mockByRoute: Record<string, boolean> = {
   velocity: mock(velocity),
   architecture: architecture.includes('> Sample data'),
   roadmap: mock(roadmap) || mock(changelog),
-  ai: mock(aiUsage),
+  ai: mock(aiUsage) && !subscriptions.days.length,
 }

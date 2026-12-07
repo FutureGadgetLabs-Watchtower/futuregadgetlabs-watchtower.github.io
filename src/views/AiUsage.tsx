@@ -16,6 +16,7 @@ import { aiUsage, orgColor, orgOfProject } from '../data'
 import { compact, num, shortDate } from '../lib/format'
 import { axisProps, ChartTooltip, gridProps, Legend, SERIES } from '../components/charts'
 import { PageHead, Panel, Segmented, Stat } from '../components/ui'
+import { Subscriptions } from './Subscriptions'
 
 const { production: prod, engineering: eng } = aiUsage
 
@@ -232,12 +233,12 @@ function Engineering() {
 }
 
 export function AiUsage() {
-  const [tab, setTab] = useState<'prod' | 'eng'>('prod')
+  const [tab, setTab] = useState<'subs' | 'prod' | 'eng'>('subs')
   return (
     <div>
       <PageHead code="05" title="AI & agent usage telemetry">
-        {shortDate(aiUsage.period.from)} – {shortDate(aiUsage.period.to)}. In-app usage comes from the worker pool's job
-        logs; engineering usage comes from coding-agent session logs on each host.
+        How much of each Claude subscription is used, and what for: building, running and maintaining the projects. Meters
+        come from each account; token breakdowns from coding sessions, worker-job ledgers and Watchtower's own judge.
       </PageHead>
       <div className="mb-4">
         <Segmented
@@ -245,12 +246,19 @@ export function AiUsage() {
           value={tab}
           onChange={setTab}
           options={[
-            { value: 'prod', label: 'In-app / production' },
-            { value: 'eng', label: 'Engineering agents' },
+            { value: 'subs', label: 'Subscription utilization' },
+            { value: 'prod', label: 'In-app (sample)' },
+            { value: 'eng', label: 'Engineering (sample)' },
           ]}
         />
       </div>
-      {tab === 'prod' ? <Production /> : <Engineering />}
+      {tab !== 'subs' && (
+        <p className="mb-4 text-xs text-ink-3">
+          Sample data ({shortDate(aiUsage.period.from)} – {shortDate(aiUsage.period.to)}): this tab fills from the worker job ledger once the
+          workers write it.
+        </p>
+      )}
+      {tab === 'subs' ? <Subscriptions /> : tab === 'prod' ? <Production /> : <Engineering />}
     </div>
   )
 }

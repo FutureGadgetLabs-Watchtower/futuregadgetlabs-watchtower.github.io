@@ -1,0 +1,4160 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-07T04:16:49Z",
+  "collector": {
+    "host": "agent1",
+    "version": "0.2.0",
+    "run_id": "2026-12-07T04:16:50Z",
+    "duration_ms": 860,
+    "mock": false
+  },
+  "method": {
+    "timezone": "America/Detroit",
+    "meter": "Utilization is each subscription's own usage meter: the share of its 5-hour and 7-day limits used, read from Claude after every worker job, or by a tiny hourly probe from the account's worker container. It counts all use of that account, including chat and anything Watchtower can't see.",
+    "tokens": "Token breakdowns come from what Watchtower can see: coding-session transcripts on the agent hosts (attributed to the host's login at scan time), worker-job ledgers, and Watchtower's own judge. Fresh tokens = input + output + cache writes; cache reads are shown apart. Judgments before Dec 7, 2026 didn't record the split, so their input counts as cache reads.",
+    "categories": "development = building (coding sessions, automated engineering); workflow = running (the apps' own AI jobs); maintenance = keeping things healthy (infra repos, data repair, monitoring, the judge)."
+  },
+  "accounts": [
+    {
+      "label": "C",
+      "role": "app jobs, primary",
+      "probe_host": "ct137"
+    },
+    {
+      "label": "B",
+      "role": "app overflow + coding",
+      "probe_host": "ct135"
+    },
+    {
+      "label": "A",
+      "role": "app overflow + coding",
+      "probe_host": "ct136"
+    }
+  ],
+  "meter": [
+    {
+      "t": "2026-12-07T04:13:39Z",
+      "account": "C",
+      "five_hour": 0.75,
+      "seven_day": 0.53,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796620800,
+      "seven_day_resets": 1797098400
+    },
+    {
+      "t": "2026-12-07T04:13:39Z",
+      "account": "B",
+      "five_hour": 0.64,
+      "seven_day": 0.97,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796620800,
+      "seven_day_resets": 1796619600
+    },
+    {
+      "t": "2026-12-07T04:13:39Z",
+      "account": "A",
+      "five_hour": 0.14,
+      "seven_day": 0.98,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796628000,
+      "seven_day_resets": 1796652000
+    }
+  ],
+  "days": [
+    {
+      "date": "2026-08-28",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 27371,
+          "tokens_out": 7288,
+          "cache_read": 498855,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 413975,
+          "tokens_out": 77930,
+          "cache_read": 7852505,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 196910,
+          "tokens_out": 30766,
+          "cache_read": 2964705,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 189263,
+          "tokens_out": 8920,
+          "cache_read": 221603,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-05",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 958810,
+          "tokens_out": 106959,
+          "cache_read": 33176213,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-14",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1300264,
+          "tokens_out": 99671,
+          "cache_read": 45090205,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-15",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 502,
+          "tokens_out": 545,
+          "cache_read": 495453,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 579133,
+          "tokens_out": 63573,
+          "cache_read": 43252302,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-20",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1157036,
+          "tokens_out": 8035,
+          "cache_read": 1248202,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 607340,
+          "tokens_out": 17872,
+          "cache_read": 2522099,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-24",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2143630,
+          "tokens_out": 146836,
+          "cache_read": 97699707,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 847609,
+          "tokens_out": 15318,
+          "cache_read": 13756670,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1001909,
+          "tokens_out": 79172,
+          "cache_read": 71211306,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 239556,
+          "tokens_out": 42643,
+          "cache_read": 6194580,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 129404,
+          "tokens_out": 490,
+          "cache_read": 345394,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-29",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 403485,
+          "tokens_out": 48504,
+          "cache_read": 8953940,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-09-30",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 403268,
+          "tokens_out": 161774,
+          "cache_read": 26989539,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 298929,
+          "tokens_out": 149229,
+          "cache_read": 22134809,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 313604,
+          "tokens_out": 9255,
+          "cache_read": 2982693,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-03",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 368027,
+          "tokens_out": 549,
+          "cache_read": 29168,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 804927,
+          "tokens_out": 77316,
+          "cache_read": 32988821,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 461975,
+          "tokens_out": 60320,
+          "cache_read": 19699852,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2439187,
+          "tokens_out": 234155,
+          "cache_read": 89123248,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-05",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2753302,
+          "tokens_out": 229136,
+          "cache_read": 128832820,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 118677,
+          "tokens_out": 82969,
+          "cache_read": 41398195,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-06",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2824741,
+          "tokens_out": 67578,
+          "cache_read": 49975558,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2785555,
+          "tokens_out": 146262,
+          "cache_read": 83830695,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-07",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 37363,
+          "tokens_out": 4621,
+          "cache_read": 237196,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 529900,
+          "tokens_out": 165991,
+          "cache_read": 30804744,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 289957,
+          "tokens_out": 79827,
+          "cache_read": 20960811,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 862612,
+          "tokens_out": 106872,
+          "cache_read": 27930760,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3024144,
+          "tokens_out": 392642,
+          "cache_read": 185737480,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-09",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 699017,
+          "tokens_out": 87275,
+          "cache_read": 19953370,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1090466,
+          "tokens_out": 175333,
+          "cache_read": 51742045,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1412537,
+          "tokens_out": 266884,
+          "cache_read": 52579139,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-10",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2426017,
+          "tokens_out": 121401,
+          "cache_read": 40510565,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 4666347,
+          "tokens_out": 335575,
+          "cache_read": 130934866,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2211181,
+          "tokens_out": 176966,
+          "cache_read": 55403784,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 4792518,
+          "tokens_out": 390619,
+          "cache_read": 121255818,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3714988,
+          "tokens_out": 447813,
+          "cache_read": 187633994,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2106638,
+          "tokens_out": 323321,
+          "cache_read": 130235462,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1335401,
+          "tokens_out": 71261,
+          "cache_read": 27000660,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 7384271,
+          "tokens_out": 60406,
+          "cache_read": 37521050,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3224919,
+          "tokens_out": 420789,
+          "cache_read": 185309906,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 767979,
+          "tokens_out": 47510,
+          "cache_read": 17342810,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 661417,
+          "tokens_out": 142303,
+          "cache_read": 39119014,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2704762,
+          "tokens_out": 57488,
+          "cache_read": 26249699,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 19637,
+          "tokens_out": 3840,
+          "cache_read": 60784,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 447917,
+          "tokens_out": 11054,
+          "cache_read": 7363714,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1441418,
+          "tokens_out": 159203,
+          "cache_read": 60061150,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 283080,
+          "tokens_out": 134420,
+          "cache_read": 21241447,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 161843,
+          "tokens_out": 79870,
+          "cache_read": 3258634,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 121324,
+          "tokens_out": 66670,
+          "cache_read": 5953153,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2093221,
+          "tokens_out": 139273,
+          "cache_read": 82618659,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 867282,
+          "tokens_out": 126734,
+          "cache_read": 46707704,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-19",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2184257,
+          "tokens_out": 213230,
+          "cache_read": 121865936,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 5616231,
+          "tokens_out": 173869,
+          "cache_read": 96423683,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3995138,
+          "tokens_out": 241012,
+          "cache_read": 146289467,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1080676,
+          "tokens_out": 100935,
+          "cache_read": 16552180,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-20",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 893012,
+          "tokens_out": 61660,
+          "cache_read": 54947591,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 863148,
+          "tokens_out": 131427,
+          "cache_read": 57051758,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1067978,
+          "tokens_out": 81437,
+          "cache_read": 20939184,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 774216,
+          "tokens_out": 48971,
+          "cache_read": 13808893,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 399585,
+          "tokens_out": 62930,
+          "cache_read": 5926128,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-21",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2481275,
+          "tokens_out": 214529,
+          "cache_read": 45172762,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 27877,
+          "tokens_out": 1346,
+          "cache_read": 153463,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 948935,
+          "tokens_out": 34500,
+          "cache_read": 20594874,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 605360,
+          "tokens_out": 126566,
+          "cache_read": 31958499,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 979906,
+          "tokens_out": 80063,
+          "cache_read": 18443947,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 488972,
+          "tokens_out": 31268,
+          "cache_read": 10833073,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-22",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 917939,
+          "tokens_out": 106500,
+          "cache_read": 25205376,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 298735,
+          "tokens_out": 49655,
+          "cache_read": 4607018,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1182448,
+          "tokens_out": 71611,
+          "cache_read": 35124020,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1493990,
+          "tokens_out": 86057,
+          "cache_read": 41047677,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 629112,
+          "tokens_out": 62085,
+          "cache_read": 20145219,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 312185,
+          "tokens_out": 37505,
+          "cache_read": 10344992,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-23",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 540645,
+          "tokens_out": 14702,
+          "cache_read": 4393864,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1258206,
+          "tokens_out": 2342,
+          "cache_read": 2611266,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2087777,
+          "tokens_out": 166063,
+          "cache_read": 87241851,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 674121,
+          "tokens_out": 7892,
+          "cache_read": 3463730,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 758364,
+          "tokens_out": 46246,
+          "cache_read": 6936361,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-24",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1647052,
+          "tokens_out": 9504,
+          "cache_read": 9312569,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 690356,
+          "tokens_out": 5086,
+          "cache_read": 2856723,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 396516,
+          "tokens_out": 5150,
+          "cache_read": 1682437,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-26",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1919791,
+          "tokens_out": 76442,
+          "cache_read": 31366900,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1288064,
+          "tokens_out": 399636,
+          "cache_read": 101380830,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 799706,
+          "tokens_out": 87480,
+          "cache_read": 54442010,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1434885,
+          "tokens_out": 182014,
+          "cache_read": 57786147,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 898815,
+          "tokens_out": 90969,
+          "cache_read": 32931720,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-27",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2053918,
+          "tokens_out": 236924,
+          "cache_read": 69145370,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 908439,
+          "tokens_out": 229030,
+          "cache_read": 48771424,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2817500,
+          "tokens_out": 242406,
+          "cache_read": 87570672,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1642104,
+          "tokens_out": 262589,
+          "cache_read": 44454958,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2468701,
+          "tokens_out": 102626,
+          "cache_read": 33015784,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2175101,
+          "tokens_out": 338856,
+          "cache_read": 185188369,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 899573,
+          "tokens_out": 170838,
+          "cache_read": 21221849,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1894240,
+          "tokens_out": 366623,
+          "cache_read": 172148404,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-29",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 346966,
+          "tokens_out": 85844,
+          "cache_read": 31889886,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 213697,
+          "tokens_out": 29624,
+          "cache_read": 8377094,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1258262,
+          "tokens_out": 275619,
+          "cache_read": 123343829,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-30",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 715076,
+          "tokens_out": 2323,
+          "cache_read": 22789,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-10-31",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-02",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1072966,
+          "tokens_out": 156079,
+          "cache_read": 36657260,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1850018,
+          "tokens_out": 180042,
+          "cache_read": 43596415,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3541287,
+          "tokens_out": 508550,
+          "cache_read": 175114353,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1829329,
+          "tokens_out": 133735,
+          "cache_read": 46091759,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1378335,
+          "tokens_out": 83207,
+          "cache_read": 10377452,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-03",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 505631,
+          "tokens_out": 49648,
+          "cache_read": 11030724,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1201160,
+          "tokens_out": 134926,
+          "cache_read": 22435946,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2846580,
+          "tokens_out": 554262,
+          "cache_read": 135251879,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 253138,
+          "tokens_out": 88457,
+          "cache_read": 18997327,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-04",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 612127,
+          "tokens_out": 81181,
+          "cache_read": 12567633,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 332651,
+          "tokens_out": 15268,
+          "cache_read": 1775057,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-card",
+          "tokens_in": 3530905,
+          "tokens_out": 165722,
+          "cache_read": 5184333,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 200,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-cert",
+          "tokens_in": 3659911,
+          "tokens_out": 222111,
+          "cache_read": 5211442,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 200,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-grade",
+          "tokens_in": 5071013,
+          "tokens_out": 305725,
+          "cache_read": 7169651,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 277,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-photos",
+          "tokens_in": 1336498,
+          "tokens_out": 42622,
+          "cache_read": 2561293,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 100,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "cert-reader",
+          "tokens_in": 13878707,
+          "tokens_out": 437745,
+          "cache_read": 21963276,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 961,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs:ai-card",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 53400,
+          "tokens_out": 1637,
+          "cache_read": 79858,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs:ai-grade",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 36515,
+          "tokens_out": 2393,
+          "cache_read": 99426,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs:cert-reader",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 344824,
+          "tokens_out": 8645,
+          "cache_read": 917709,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 19,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 5686635,
+          "tokens_out": 470118,
+          "cache_read": 213375657,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 254165,
+          "tokens_out": 11230,
+          "cache_read": 2575073,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-05",
+      "rows": [
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-card",
+          "tokens_in": 12781896,
+          "tokens_out": 534106,
+          "cache_read": 16620402,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 722,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-cert",
+          "tokens_in": 24382101,
+          "tokens_out": 1307485,
+          "cache_read": 34786278,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1387,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-grade",
+          "tokens_in": 12058729,
+          "tokens_out": 570110,
+          "cache_read": 17016637,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 767,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-photos",
+          "tokens_in": 11210019,
+          "tokens_out": 371860,
+          "cache_read": 21273338,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 860,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2809325,
+          "tokens_out": 560151,
+          "cache_read": 132516599,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 59688,
+          "tokens_out": 12907,
+          "cache_read": 5675162,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-06",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 15388,
+          "tokens_out": 2256,
+          "cache_read": 59136,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-card",
+          "tokens_in": 37309841,
+          "tokens_out": 1530716,
+          "cache_read": 49453267,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2754,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-cert",
+          "tokens_in": 30944845,
+          "tokens_out": 1577695,
+          "cache_read": 45385207,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2538,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-grade",
+          "tokens_in": 33125860,
+          "tokens_out": 1646812,
+          "cache_read": 48100767,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2743,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-photos",
+          "tokens_in": 25006357,
+          "tokens_out": 808655,
+          "cache_read": 48284072,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2759,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3545242,
+          "tokens_out": 405713,
+          "cache_read": 192090724,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "rows": [
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-card",
+          "tokens_in": 26558519,
+          "tokens_out": 1146771,
+          "cache_read": 35499828,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2432,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-cert",
+          "tokens_in": 27148990,
+          "tokens_out": 1350109,
+          "cache_read": 36702350,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2338,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-condition",
+          "tokens_in": 511567,
+          "tokens_out": 93214,
+          "cache_read": 906149,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 125,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-grade",
+          "tokens_in": 25611285,
+          "tokens_out": 1259604,
+          "cache_read": 35167620,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2451,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "fg-collectlabs",
+          "category": "workflow",
+          "source": "jobs (transcripts)",
+          "purpose": "ai-photos",
+          "tokens_in": 17262038,
+          "tokens_out": 556291,
+          "cache_read": 33855302,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2400,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3703983,
+          "tokens_out": 379122,
+          "cache_read": 207081788,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1469267,
+          "tokens_out": 155018,
+          "cache_read": 44675573,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3041185,
+          "tokens_out": 548758,
+          "cache_read": 196365883,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1549287,
+          "tokens_out": 302724,
+          "cache_read": 105086462,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3787980,
+          "tokens_out": 282344,
+          "cache_read": 114073623,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 934696,
+          "tokens_out": 150848,
+          "cache_read": 24343933,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 861162,
+          "tokens_out": 125953,
+          "cache_read": 39930158,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3821262,
+          "tokens_out": 202047,
+          "cache_read": 84241936,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1265294,
+          "tokens_out": 234029,
+          "cache_read": 56281763,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1450339,
+          "tokens_out": 259362,
+          "cache_read": 53206515,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 84548,
+          "tokens_out": 21608,
+          "cache_read": 2654261,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2950466,
+          "tokens_out": 211768,
+          "cache_read": 56147171,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1482010,
+          "tokens_out": 142666,
+          "cache_read": 34508207,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 494602,
+          "tokens_out": 37508,
+          "cache_read": 15242294,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1843524,
+          "tokens_out": 348205,
+          "cache_read": 65503029,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 4,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1408568,
+          "tokens_out": 218621,
+          "cache_read": 80059289,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 861891,
+          "tokens_out": 120827,
+          "cache_read": 54226897,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2182778,
+          "tokens_out": 404103,
+          "cache_read": 126675993,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 503054,
+          "tokens_out": 33886,
+          "cache_read": 14055684,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 901875,
+          "tokens_out": 165537,
+          "cache_read": 63693180,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-15",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 511314,
+          "tokens_out": 7544,
+          "cache_read": 5869342,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1904837,
+          "tokens_out": 286383,
+          "cache_read": 149234668,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1829882,
+          "tokens_out": 87262,
+          "cache_read": 52114805,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 4390908,
+          "tokens_out": 397461,
+          "cache_read": 196626366,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1203449,
+          "tokens_out": 147591,
+          "cache_read": 71042006,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3219447,
+          "tokens_out": 360207,
+          "cache_read": 113130681,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1289782,
+          "tokens_out": 95494,
+          "cache_read": 22347969,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 7230677,
+          "tokens_out": 561484,
+          "cache_read": 270470399,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2971117,
+          "tokens_out": 232731,
+          "cache_read": 67244874,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3520746,
+          "tokens_out": 187058,
+          "cache_read": 93026093,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "rows": [
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 592040,
+          "tokens_out": 69387,
+          "cache_read": 27517232,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 19197,
+          "tokens_out": 5707,
+          "cache_read": 188409,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2022905,
+          "tokens_out": 127496,
+          "cache_read": 53187141,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1074169,
+          "tokens_out": 132329,
+          "cache_read": 33051577,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 751820,
+          "tokens_out": 80026,
+          "cache_read": 45233184,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 982299,
+          "tokens_out": 139750,
+          "cache_read": 35859955,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1352986,
+          "tokens_out": 107544,
+          "cache_read": 43415854,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2391719,
+          "tokens_out": 33963,
+          "cache_read": 24273113,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3578469,
+          "tokens_out": 328599,
+          "cache_read": 131662064,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3201344,
+          "tokens_out": 148941,
+          "cache_read": 54745543,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 813439,
+          "tokens_out": 1214,
+          "cache_read": 857982,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1568645,
+          "tokens_out": 303973,
+          "cache_read": 102678671,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 627276,
+          "tokens_out": 84102,
+          "cache_read": 26072430,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2973659,
+          "tokens_out": 166495,
+          "cache_read": 90791321,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "rows": [
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1255317,
+          "tokens_out": 31097,
+          "cache_read": 23511335,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2770138,
+          "tokens_out": 182078,
+          "cache_read": 58344438,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 129653,
+          "tokens_out": 51678,
+          "cache_read": 7151527,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 685707,
+          "tokens_out": 14721,
+          "cache_read": 16181607,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 175154,
+          "tokens_out": 36753,
+          "cache_read": 4814758,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1795694,
+          "tokens_out": 437233,
+          "cache_read": 160828545,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "rows": [
+        {
+          "account": "?",
+          "project": "local:phil",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 142627,
+          "tokens_out": 109784,
+          "cache_read": 7788277,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 29235,
+          "tokens_out": 4706,
+          "cache_read": 293904,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 654513,
+          "tokens_out": 121833,
+          "cache_read": 21481730,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1873763,
+          "tokens_out": 452821,
+          "cache_read": 90262604,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 259492,
+          "tokens_out": 49662,
+          "cache_read": 6950612,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1210433,
+          "tokens_out": 156696,
+          "cache_read": 47281656,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2464895,
+          "tokens_out": 344667,
+          "cache_read": 79826716,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 60470,
+          "cache_read": 6576570,
+          "cache_write": 0,
+          "jobs": 92,
+          "sessions": 0,
+          "cost_usd": 10.2169
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 972424,
+          "tokens_out": 7692,
+          "cache_read": 3585969,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2820871,
+          "tokens_out": 97758,
+          "cache_read": 45281083,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 94145,
+          "cache_read": 5625122,
+          "cache_write": 0,
+          "jobs": 56,
+          "sessions": 0,
+          "cost_usd": 7.3596
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1265912,
+          "tokens_out": 229008,
+          "cache_read": 37051664,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:phil",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 450355,
+          "tokens_out": 190087,
+          "cache_read": 28145579,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyesports-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 524323,
+          "tokens_out": 105362,
+          "cache_read": 17387912,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 577627,
+          "tokens_out": 169802,
+          "cache_read": 22313704,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1261993,
+          "tokens_out": 210015,
+          "cache_read": 46994587,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 210034,
+          "cache_read": 13277198,
+          "cache_write": 0,
+          "jobs": 131,
+          "sessions": 0,
+          "cost_usd": 16.2032
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 921129,
+          "tokens_out": 69599,
+          "cache_read": 23568176,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyesports-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 638621,
+          "tokens_out": 67961,
+          "cache_read": 17920989,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2855113,
+          "tokens_out": 193432,
+          "cache_read": 42785463,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2072490,
+          "tokens_out": 52275,
+          "cache_read": 11948640,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 299360,
+          "cache_read": 20416888,
+          "cache_write": 0,
+          "jobs": 204,
+          "sessions": 0,
+          "cost_usd": 26.0201
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 915056,
+          "tokens_out": 65461,
+          "cache_read": 40459244,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1462285,
+          "tokens_out": 236931,
+          "cache_read": 37401656,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyesports-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2962687,
+          "tokens_out": 186613,
+          "cache_read": 60273910,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3386455,
+          "tokens_out": 129461,
+          "cache_read": 48236410,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycrypto-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1491845,
+          "tokens_out": 224408,
+          "cache_read": 33880236,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 720360,
+          "tokens_out": 73074,
+          "cache_read": 13076099,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 4349388,
+          "tokens_out": 280337,
+          "cache_read": 108281147,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 206504,
+          "cache_read": 12670750,
+          "cache_write": 0,
+          "jobs": 173,
+          "sessions": 0,
+          "cost_usd": 16.9867
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2592928,
+          "tokens_out": 408784,
+          "cache_read": 86851238,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1258851,
+          "tokens_out": 190874,
+          "cache_read": 38950724,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyesports-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2609820,
+          "tokens_out": 93117,
+          "cache_read": 33242875,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1761808,
+          "tokens_out": 95537,
+          "cache_read": 23240114,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycrypto-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 827979,
+          "tokens_out": 75512,
+          "cache_read": 12757863,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:phil",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 19290,
+          "tokens_out": 897,
+          "cache_read": 119840,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyequities-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 473235,
+          "tokens_out": 95092,
+          "cache_read": 10854050,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 396500,
+          "tokens_out": 87294,
+          "cache_read": 24538623,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 420609,
+          "tokens_out": 13769,
+          "cache_read": 3485554,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 193384,
+          "cache_read": 10660047,
+          "cache_write": 0,
+          "jobs": 174,
+          "sessions": 0,
+          "cost_usd": 14.4953
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 788609,
+          "tokens_out": 118706,
+          "cache_read": 29158883,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1340660,
+          "tokens_out": 5546,
+          "cache_read": 2795874,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1164479,
+          "tokens_out": 153523,
+          "cache_read": 28399848,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyesports-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2482929,
+          "tokens_out": 92794,
+          "cache_read": 29660982,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 771394,
+          "tokens_out": 48445,
+          "cache_read": 12679279,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycrypto-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 923785,
+          "tokens_out": 36935,
+          "cache_read": 11920644,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyequities-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 831473,
+          "tokens_out": 105872,
+          "cache_read": 16787416,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1194390,
+          "tokens_out": 282712,
+          "cache_read": 87331510,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 296672,
+          "tokens_out": 47408,
+          "cache_read": 9165274,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 309442,
+          "cache_read": 17627516,
+          "cache_write": 0,
+          "jobs": 274,
+          "sessions": 0,
+          "cost_usd": 25.1123
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "rows": [
+        {
+          "account": "?",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1047442,
+          "tokens_out": 108877,
+          "cache_read": 32065066,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 539426,
+          "tokens_out": 30323,
+          "cache_read": 10420352,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1093298,
+          "tokens_out": 175476,
+          "cache_read": 50468045,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyesports-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1653909,
+          "tokens_out": 10824,
+          "cache_read": 11807972,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyequities-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 251143,
+          "tokens_out": 633,
+          "cache_read": 16846,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 3670667,
+          "tokens_out": 373072,
+          "cache_read": 98780147,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 3,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2252643,
+          "tokens_out": 223443,
+          "cache_read": 74986182,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1391274,
+          "tokens_out": 189386,
+          "cache_read": 42588835,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Liquidator/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 769220,
+          "tokens_out": 173243,
+          "cache_read": 15872901,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 159557,
+          "cache_read": 9539854,
+          "cache_write": 0,
+          "jobs": 116,
+          "sessions": 0,
+          "cost_usd": 12.2221
+        }
+      ]
+    },
+    {
+      "date": "2026-12-06",
+      "rows": [
+        {
+          "account": "C",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 10,
+          "tokens_out": 2108,
+          "cache_read": 2755399,
+          "cache_write": 2071,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 1471381,
+          "tokens_out": 171387,
+          "cache_read": 38611082,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "C",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 24,
+          "tokens_out": 30193,
+          "cache_read": 6921808,
+          "cache_write": 32485,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polyweather",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 510751,
+          "tokens_out": 21136,
+          "cache_read": 5409570,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polycompute-data",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 331937,
+          "tokens_out": 25766,
+          "cache_read": 8584224,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-CryptoLabs/fg-crypto-portfolio",
+          "category": "development",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 7372,
+          "tokens_out": 1844,
+          "cache_read": 10517,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 18,
+          "tokens_out": 2956,
+          "cache_read": 1617775,
+          "cache_write": 4314,
+          "jobs": 0,
+          "sessions": 2,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 853374,
+          "tokens_out": 268690,
+          "cache_read": 53499261,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-InvestmentLabs/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 691108,
+          "tokens_out": 157308,
+          "cache_read": 33154060,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-Liquidator/infra",
+          "category": "maintenance",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 435455,
+          "tokens_out": 48944,
+          "cache_read": 6539907,
+          "cache_write": 0,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 0,
+          "tokens_out": 54942,
+          "cache_read": 3453536,
+          "cache_write": 0,
+          "jobs": 37,
+          "sessions": 0,
+          "cost_usd": 4.1943
+        }
+      ]
+    }
+  ]
+}

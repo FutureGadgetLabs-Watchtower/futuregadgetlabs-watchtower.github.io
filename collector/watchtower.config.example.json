@@ -281,5 +281,42 @@
     "project_aliases": {
       "local:FGL-Watchtower": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io"
     }
+  },
+  "subscriptions": {
+    "_comment": "Each Claude subscription, the worker container logged into it (probe_host reads its usage meter), and the worker containers whose job ledgers are read.",
+    "accounts": [
+      {
+        "label": "C",
+        "probe_host": "ct137",
+        "role": "app jobs, primary"
+      },
+      {
+        "label": "B",
+        "probe_host": "ct135",
+        "role": "app overflow + coding"
+      },
+      {
+        "label": "A",
+        "probe_host": "ct136",
+        "role": "app overflow + coding"
+      }
+    ],
+    "ledger_hosts": [
+      "ct135",
+      "ct136",
+      "ct137"
+    ],
+    "probe_minutes": 55,
+    "meter_days": 30,
+    "maintenance_projects": "(^|/)([\\w.-]*infra[\\w.-]*|homelab|ops)$",
+    "source_projects": {
+      "polyedge": "FG-PolyLabs/polyedge",
+      "fg-collect": "FG-CollectShop/fg-collect-core",
+      "fg-crypto": "FG-CryptoLabs/fg-crypto-portfolio",
+      "polyarbs": "FG-PolyLabs/polyarbs",
+      "polyweather": "FG-PolyLabs/polyweather",
+      "polycompute": "FG-PolyLabs/polycompute-data",
+      "market": "FG-CollectLabs/market-tracker-backend"
+    }
   }
 }
