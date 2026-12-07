@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T15:16:20Z",
+  "generated_at": "2026-12-07T15:34:31Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-07T15:16:20Z",
-    "duration_ms": 900212,
+    "run_id": "2026-12-07T15:34:31Z",
+    "duration_ms": 206531,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-07T15:01:20+00:00",
+      "scanned_at": "2026-12-07T15:31:04+00:00",
       "files": 38
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-07T14:45:53+00:00",
+      "scanned_at": "2026-12-07T15:34:31+00:00",
       "files": 26045
     }
   ],
@@ -3767,12 +3767,12 @@
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
           "prompts": 3,
-          "responses": 19,
+          "responses": 29,
           "attention_h": 0.38,
-          "busy_h": 0.15,
-          "tokens_in": 1417003,
-          "cache_read": 11459689,
-          "tokens_out": 22022
+          "busy_h": 0.28,
+          "tokens_in": 1428074,
+          "cache_read": 18111767,
+          "tokens_out": 28980
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
@@ -3786,13 +3786,13 @@
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 7,
-          "attention_h": 0.18,
-          "busy_h": 0.05,
-          "tokens_in": 677965,
-          "cache_read": 4179462,
-          "tokens_out": 13048
+          "prompts": 3,
+          "responses": 9,
+          "attention_h": 0.29,
+          "busy_h": 0.22,
+          "tokens_in": 1356927,
+          "cache_read": 4202726,
+          "tokens_out": 13158
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
@@ -3827,12 +3827,12 @@
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
           "prompts": 2,
-          "responses": 35,
+          "responses": 44,
           "attention_h": 0.18,
-          "busy_h": 0.15,
-          "tokens_in": 776399,
-          "cache_read": 6654933,
-          "tokens_out": 38577
+          "busy_h": 0.18,
+          "tokens_in": 786098,
+          "cache_read": 7656393,
+          "tokens_out": 46286
         },
         "FG-PolyLabs/polyequities-data": {
           "sessions": 1,
@@ -3846,24 +3846,54 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 3,
-          "responses": 45,
-          "attention_h": 0.34,
-          "busy_h": 0.61,
-          "tokens_in": 595777,
-          "cache_read": 8497546,
-          "tokens_out": 46954
+          "prompts": 9,
+          "responses": 124,
+          "attention_h": 1.05,
+          "busy_h": 1.09,
+          "tokens_in": 928767,
+          "cache_read": 27906030,
+          "tokens_out": 130402
+        },
+        "FG-Kitchen/infra": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 18,
+          "attention_h": 0.17,
+          "busy_h": 0.16,
+          "tokens_in": 200479,
+          "cache_read": 3452925,
+          "tokens_out": 13082
+        },
+        "FG-InvestmentLabs/infra": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 25,
+          "attention_h": 0.18,
+          "busy_h": 0.07,
+          "tokens_in": 390978,
+          "cache_read": 6792526,
+          "tokens_out": 25459
+        },
+        "FG-Liquidator/infra": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 55,
+          "attention_h": 0.33,
+          "busy_h": 0.34,
+          "tokens_in": 208852,
+          "cache_read": 9278544,
+          "tokens_out": 62270
         }
       },
       "automated": {},
-      "attention_h": 0.49,
+      "attention_h": 0.82,
       "parallel": {
-        "any_busy_h": 0.17,
-        "agent_busy_h": 0.17,
-        "peak": 1
+        "any_busy_h": 0.52,
+        "agent_busy_h": 1.8,
+        "peak": 7
       },
       "models": {
-        "claude-opus-5-5": 124
+        "claude-opus-5-5": 317
       }
     }
   ]
