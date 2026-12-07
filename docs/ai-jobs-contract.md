@@ -78,8 +78,18 @@ If you're unsure, use the category the job's *outcome* serves: users, uptime, or
    trade). That join is how value per token gets measured later.
 4. **No user data in metadata.** `project`, `category`, `purpose`, `purpose_note` and `trigger` reach
    Watchtower, which publishes totals on a public site.
-5. **Document it.** Add an "AI jobs" section to the project's `ARCHITECTURE.md`: each purpose, its category,
-   model, trigger, expected daily volume and daily cap.
+5. **Document it everywhere the architecture is described.** Keep every infrastructure and architecture
+   document accurate about how the project uses the worker pool:
+   - `ARCHITECTURE.md` (or equivalent) gets an **"AI jobs"** section listing each purpose with its category,
+     model, trigger, expected daily volume and daily cap. It also explains how the app queues jobs and uses
+     the results, what happens on `fail` and `release`, and that the app holds no LLM key.
+   - Diagrams, READMEs, deploy docs and runbooks show AI work flowing **app queue → worker pool
+     (claude-workernode-1/2/3) → result back to the app**. Remove anything that says the app calls Claude
+     directly or that agent1/agent2 run its workers.
+   - Infra and deploy docs record the worker token's env var name and where the worker allowlist is set (the
+     file or env that deploys keep), so a redeploy can't silently drop it. Never record the token value.
+   - Infra repos (Terraform, compose, host setup) describe the worker containers they depend on or provision,
+     and repos that own worker code document the ledger, account labels and claiming rules.
 
 ## 4. Getting a new app onto the pool
 
