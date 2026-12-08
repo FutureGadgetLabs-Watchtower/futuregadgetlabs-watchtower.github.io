@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T18:01:07Z",
+  "generated_at": "2026-12-08T18:15:51Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T18:01:07Z",
-    "duration_ms": 4778,
+    "run_id": "2026-12-08T18:15:51Z",
+    "duration_ms": 5219,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T18:01:02+00:00",
+      "scanned_at": "2026-12-08T18:15:46+00:00",
       "files": 41
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T18:01:07+00:00",
+      "scanned_at": "2026-12-08T18:15:51+00:00",
       "files": 26045
     }
   ],
@@ -3902,33 +3902,33 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 11,
-          "responses": 36,
-          "attention_h": 0.76,
-          "busy_h": 0.41,
-          "tokens_in": 1841267,
-          "cache_read": 27401267,
-          "tokens_out": 30241
+          "prompts": 12,
+          "responses": 47,
+          "attention_h": 0.83,
+          "busy_h": 0.58,
+          "tokens_in": 1863467,
+          "cache_read": 37825505,
+          "tokens_out": 47000
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
-          "prompts": 4,
-          "responses": 56,
-          "attention_h": 0.4,
-          "busy_h": 0.19,
-          "tokens_in": 343891,
-          "cache_read": 14392754,
-          "tokens_out": 59910
+          "prompts": 8,
+          "responses": 86,
+          "attention_h": 0.55,
+          "busy_h": 0.28,
+          "tokens_in": 371340,
+          "cache_read": 24224388,
+          "tokens_out": 80453
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 9,
-          "responses": 21,
-          "attention_h": 1.18,
+          "prompts": 11,
+          "responses": 25,
+          "attention_h": 1.49,
           "busy_h": 0.08,
-          "tokens_in": 1853396,
-          "cache_read": 17984580,
-          "tokens_out": 20715
+          "tokens_in": 1855949,
+          "cache_read": 21818650,
+          "tokens_out": 23450
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3962,14 +3962,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.32,
+      "attention_h": 2.57,
       "parallel": {
-        "any_busy_h": 1.0,
-        "agent_busy_h": 1.22,
+        "any_busy_h": 1.2,
+        "agent_busy_h": 1.44,
         "peak": 3
       },
       "models": {
-        "claude-opus-5-5": 272,
+        "claude-opus-5-5": 317,
         "claude-haiku-5-5": 4
       }
     }

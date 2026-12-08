@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-08T18:01:02Z",
+  "generated_at": "2026-12-08T18:15:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T18:01:02Z",
-    "duration_ms": 61292,
+    "run_id": "2026-12-08T18:15:45Z",
+    "duration_ms": 44063,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 1131,
-    "total_sets": 1159,
+    "total_sets": 1161,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1356,
+    "merge_commits": 1362,
     "bot_commits": 196,
-    "automated_commits": 1166,
+    "automated_commits": 1167,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -438,7 +438,7 @@
       "org": "FG-CryptoLabs",
       "name": "pendle-analyzer",
       "private": true,
-      "archived": false
+      "archived": true
     },
     {
       "id": "FG-CryptoLabs/fg-labs-hub",
@@ -13330,7 +13330,7 @@
           "senior_high": 148.0,
           "judged": 3,
           "written": 3777,
-          "reworked": 66
+          "reworked": 119
         },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 3,
@@ -15746,7 +15746,7 @@
           "senior_high": 50.0,
           "judged": 1,
           "written": 1875,
-          "reworked": 27
+          "reworked": 29
         },
         "FG-CollectLabs/market-tracker-frontend": {
           "commits": 4,
@@ -16264,7 +16264,7 @@
           "senior_high": 24.0,
           "judged": 1,
           "written": 465,
-          "reworked": 0
+          "reworked": 9
         },
         "FutureGadgetLabs-Watchtower/fgl-ai-worker": {
           "commits": 9,
@@ -16352,7 +16352,7 @@
           "additions": 98,
           "deletions": 19,
           "claude": 3,
-          "hours": 0.31,
+          "hours": 0.3,
           "prs": 3,
           "code": 112,
           "docs": 5,
@@ -16371,7 +16371,7 @@
           "additions": 55,
           "deletions": 21,
           "claude": 3,
-          "hours": 0.31,
+          "hours": 0.3,
           "prs": 3,
           "code": 0,
           "docs": 76,
@@ -16386,14 +16386,14 @@
           "reworked": 0
         },
         "FutureGadgetLabs-Watchtower/fgl-ai-worker": {
-          "commits": 5,
-          "additions": 10,
-          "deletions": 6,
-          "claude": 5,
-          "hours": 0.52,
+          "commits": 7,
+          "additions": 16,
+          "deletions": 10,
+          "claude": 7,
+          "hours": 0.71,
           "prs": 0,
           "code": 0,
-          "docs": 16,
+          "docs": 26,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
@@ -16428,7 +16428,7 @@
           "additions": 29,
           "deletions": 8,
           "claude": 2,
-          "hours": 0.21,
+          "hours": 0.2,
           "prs": 2,
           "code": 37,
           "docs": 0,
@@ -16447,7 +16447,7 @@
           "additions": 1664,
           "deletions": 3,
           "claude": 2,
-          "hours": 0.21,
+          "hours": 0.2,
           "prs": 2,
           "code": 1619,
           "docs": 0,
@@ -16466,7 +16466,7 @@
           "additions": 230,
           "deletions": 44,
           "claude": 6,
-          "hours": 0.62,
+          "hours": 0.6,
           "prs": 0,
           "code": 0,
           "docs": 274,
@@ -16485,7 +16485,7 @@
           "additions": 9,
           "deletions": 4,
           "claude": 2,
-          "hours": 0.21,
+          "hours": 0.2,
           "prs": 2,
           "code": 0,
           "docs": 13,
@@ -16504,7 +16504,7 @@
           "additions": 159,
           "deletions": 50,
           "claude": 2,
-          "hours": 0.21,
+          "hours": 0.2,
           "prs": 2,
           "code": 166,
           "docs": 37,
@@ -16523,7 +16523,7 @@
           "additions": 21,
           "deletions": 12,
           "claude": 3,
-          "hours": 0.31,
+          "hours": 0.3,
           "prs": 3,
           "code": 0,
           "docs": 33,
@@ -16535,6 +16535,44 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 0,
+          "reworked": 0
+        },
+        "FG-CryptoLabs/fg-crypto-portfolio": {
+          "commits": 2,
+          "additions": 1089,
+          "deletions": 97,
+          "claude": 2,
+          "hours": 0.2,
+          "prs": 3,
+          "code": 1129,
+          "docs": 57,
+          "tests": 199,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 779,
+          "reworked": 0
+        },
+        "FG-CryptoLabs/pendle-analyzer": {
+          "commits": 1,
+          "additions": 11,
+          "deletions": 168,
+          "claude": 1,
+          "hours": 0.1,
+          "prs": 1,
+          "code": 169,
+          "docs": 10,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 4,
           "reworked": 0
         }
       }
