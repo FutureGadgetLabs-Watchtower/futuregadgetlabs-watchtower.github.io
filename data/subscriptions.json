@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T17:45:52Z",
+  "generated_at": "2026-12-08T18:01:07Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T17:45:52Z",
-    "duration_ms": 860,
+    "run_id": "2026-12-08T18:01:11Z",
+    "duration_ms": 3454,
     "mock": false
   },
   "method": {
@@ -1977,6 +1977,15 @@
       "status": "allowed_warning",
       "five_hour_resets": 1796767800,
       "seven_day_resets": 1797224400
+    },
+    {
+      "t": "2026-12-08T18:01:07Z",
+      "account": "A",
+      "five_hour": 0.99,
+      "seven_day": 0.46,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796756400,
+      "seven_day_resets": 1797256800
     }
   ],
   "days": [
@@ -6865,10 +6874,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 56,
-          "tokens_out": 14816,
-          "cache_read": 14636909,
-          "cache_write": 942336,
+          "tokens_in": 78,
+          "tokens_out": 19954,
+          "cache_read": 20222292,
+          "cache_write": 950702,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -6889,6 +6898,21 @@
           "cost_usd": 0.0
         },
         {
+          "account": "B",
+          "project": "local:FG-CryptoLabs",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 74,
+          "tokens_out": 38611,
+          "cache_read": 10262923,
+          "cache_write": 301005,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
           "account": "C",
           "project": "local:FG-CryptoLabs",
           "category": "development",
@@ -6900,7 +6924,7 @@
           "cache_read": 4129831,
           "cache_write": 42770,
           "jobs": 0,
-          "sessions": 1,
+          "sessions": 0,
           "cost_usd": 0.0
         },
         {
@@ -6970,10 +6994,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 110,
-          "tokens_out": 31609,
-          "cache_read": 5097812,
-          "cache_write": 177726,
+          "tokens_in": 122,
+          "tokens_out": 33379,
+          "cache_read": 5893727,
+          "cache_write": 180536,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
