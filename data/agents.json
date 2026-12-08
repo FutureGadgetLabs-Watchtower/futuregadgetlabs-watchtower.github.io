@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T16:15:57Z",
+  "generated_at": "2026-12-08T16:31:15Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T16:15:57Z",
-    "duration_ms": 4794,
+    "run_id": "2026-12-08T16:31:15Z",
+    "duration_ms": 4785,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T16:15:52+00:00",
+      "scanned_at": "2026-12-08T16:31:10+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T16:15:57+00:00",
+      "scanned_at": "2026-12-08T16:31:15+00:00",
       "files": 26045
     }
   ],
@@ -3910,26 +3910,36 @@
           "cache_read": 4129831,
           "tokens_out": 21299
         },
-        "FG-Liquidator/infra": {
+        "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
           "prompts": 1,
-          "responses": 14,
+          "responses": 1,
           "attention_h": 0.17,
-          "busy_h": 0.08,
-          "tokens_in": 307371,
-          "cache_read": 4099237,
-          "tokens_out": 12148
+          "busy_h": 0.0,
+          "tokens_in": 909941,
+          "cache_read": 23264,
+          "tokens_out": 367
+        },
+        "FG-Liquidator/infra": {
+          "sessions": 1,
+          "prompts": 2,
+          "responses": 18,
+          "attention_h": 0.33,
+          "busy_h": 0.11,
+          "tokens_in": 315218,
+          "cache_read": 5415536,
+          "tokens_out": 14851
         }
       },
       "automated": {},
-      "attention_h": 0.56,
+      "attention_h": 0.89,
       "parallel": {
-        "any_busy_h": 0.07,
-        "agent_busy_h": 0.07,
+        "any_busy_h": 0.15,
+        "agent_busy_h": 0.15,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 32
+        "claude-opus-5-5": 37
       }
     }
   ]
