@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T15:16:02Z",
+  "generated_at": "2026-12-08T15:31:10Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T15:16:02Z",
-    "duration_ms": 5097,
+    "run_id": "2026-12-08T15:31:10Z",
+    "duration_ms": 4782,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T15:15:57+00:00",
+      "scanned_at": "2026-12-08T15:31:06+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T15:16:02+00:00",
+      "scanned_at": "2026-12-08T15:31:10+00:00",
       "files": 26045
     }
   ],
@@ -3913,12 +3913,12 @@
         "FG-Liquidator/infra": {
           "sessions": 1,
           "prompts": 1,
-          "responses": 2,
+          "responses": 14,
           "attention_h": 0.17,
-          "busy_h": 0.0,
-          "tokens_in": 288839,
-          "cache_read": 322006,
-          "tokens_out": 762
+          "busy_h": 0.08,
+          "tokens_in": 307371,
+          "cache_read": 4099237,
+          "tokens_out": 12148
         }
       },
       "automated": {},
@@ -3929,7 +3929,7 @@
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 20
+        "claude-opus-5-5": 32
       }
     }
   ]
