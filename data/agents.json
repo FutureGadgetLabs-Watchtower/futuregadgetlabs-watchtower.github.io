@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T19:31:05Z",
+  "generated_at": "2026-12-08T19:45:54Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T19:31:05Z",
-    "duration_ms": 6494,
+    "run_id": "2026-12-08T19:45:54Z",
+    "duration_ms": 4842,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T19:30:58+00:00",
+      "scanned_at": "2026-12-08T19:45:49+00:00",
       "files": 41
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T19:31:04+00:00",
+      "scanned_at": "2026-12-08T19:45:54+00:00",
       "files": 26045
     }
   ],
@@ -3903,12 +3903,12 @@
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
           "prompts": 19,
-          "responses": 77,
+          "responses": 79,
           "attention_h": 1.21,
-          "busy_h": 0.95,
-          "tokens_in": 1960429,
-          "cache_read": 43425829,
-          "tokens_out": 74576
+          "busy_h": 1.05,
+          "tokens_in": 1961122,
+          "cache_read": 43631043,
+          "tokens_out": 74973
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
@@ -3922,23 +3922,23 @@
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 17,
-          "responses": 34,
-          "attention_h": 2.25,
-          "busy_h": 0.1,
-          "tokens_in": 2798899,
-          "cache_read": 28584140,
-          "tokens_out": 28253
+          "prompts": 22,
+          "responses": 45,
+          "attention_h": 2.37,
+          "busy_h": 0.11,
+          "tokens_in": 2842661,
+          "cache_read": 29127175,
+          "tokens_out": 32727
         },
         "FG-PolyLabs/polycompute-data": {
           "sessions": 1,
-          "prompts": 5,
-          "responses": 65,
-          "attention_h": 0.24,
-          "busy_h": 0.25,
-          "tokens_in": 249426,
-          "cache_read": 12360528,
-          "tokens_out": 65149
+          "prompts": 6,
+          "responses": 85,
+          "attention_h": 0.25,
+          "busy_h": 0.39,
+          "tokens_in": 291502,
+          "cache_read": 18054794,
+          "tokens_out": 93148
         },
         "FG-PolyLabs/polycrypto-data": {
           "sessions": 1,
@@ -3962,13 +3962,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 4,
-          "responses": 32,
-          "attention_h": 0.45,
-          "busy_h": 0.11,
-          "tokens_in": 373288,
-          "cache_read": 6359302,
-          "tokens_out": 26993
+          "prompts": 5,
+          "responses": 38,
+          "attention_h": 0.52,
+          "busy_h": 0.29,
+          "tokens_in": 380339,
+          "cache_read": 7891073,
+          "tokens_out": 30444
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -4002,14 +4002,14 @@
         }
       },
       "automated": {},
-      "attention_h": 3.38,
+      "attention_h": 3.52,
       "parallel": {
-        "any_busy_h": 1.79,
-        "agent_busy_h": 2.43,
+        "any_busy_h": 1.91,
+        "agent_busy_h": 2.58,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 471,
+        "claude-opus-5-5": 510,
         "claude-haiku-5-5": 4
       }
     }
