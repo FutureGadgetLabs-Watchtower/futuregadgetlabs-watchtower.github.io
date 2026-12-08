@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:00:42Z",
+  "generated_at": "2026-12-08T03:15:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T03:00:45Z",
-    "duration_ms": 2545,
+    "run_id": "2026-12-08T03:15:50Z",
+    "duration_ms": 5049,
     "mock": false
   },
   "method": {
@@ -1581,6 +1581,24 @@
       "status": "rejected",
       "five_hour_resets": 1796700600,
       "seven_day_resets": 1797256800
+    },
+    {
+      "t": "2026-12-08T03:15:45Z",
+      "account": "C",
+      "five_hour": 0.02,
+      "seven_day": 0.93,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796713800,
+      "seven_day_resets": 1797098400
+    },
+    {
+      "t": "2026-12-08T03:15:45Z",
+      "account": "B",
+      "five_hour": 0.9,
+      "seven_day": 0.5,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796710800,
+      "seven_day_resets": 1797224400
     }
   ],
   "days": [
@@ -6059,10 +6077,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 168,
-          "tokens_out": 90605,
-          "cache_read": 48015921,
-          "cache_write": 3182773,
+          "tokens_in": 176,
+          "tokens_out": 93330,
+          "cache_read": 50775158,
+          "cache_write": 3191068,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -6149,10 +6167,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 110,
-          "tokens_out": 45469,
-          "cache_read": 43088251,
-          "cache_write": 1768109,
+          "tokens_in": 124,
+          "tokens_out": 49347,
+          "cache_read": 47772597,
+          "cache_write": 1773430,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -6344,10 +6362,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 112,
-          "tokens_out": 62270,
-          "cache_read": 9278544,
-          "cache_write": 208740,
+          "tokens_in": 156,
+          "tokens_out": 91527,
+          "cache_read": 13873741,
+          "cache_write": 463131,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
