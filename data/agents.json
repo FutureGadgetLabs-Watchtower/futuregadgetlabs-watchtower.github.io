@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T16:31:15Z",
+  "generated_at": "2026-12-08T16:46:03Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T16:31:15Z",
-    "duration_ms": 4785,
+    "run_id": "2026-12-08T16:46:03Z",
+    "duration_ms": 6723,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T16:31:10+00:00",
+      "scanned_at": "2026-12-08T16:45:56+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T16:31:15+00:00",
+      "scanned_at": "2026-12-08T16:46:03+00:00",
       "files": 26045
     }
   ],
@@ -3912,34 +3912,34 @@
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 1,
-          "attention_h": 0.17,
-          "busy_h": 0.0,
-          "tokens_in": 909941,
-          "cache_read": 23264,
-          "tokens_out": 367
+          "prompts": 3,
+          "responses": 9,
+          "attention_h": 0.36,
+          "busy_h": 0.04,
+          "tokens_in": 916577,
+          "cache_read": 7520372,
+          "tokens_out": 7734
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 18,
-          "attention_h": 0.33,
-          "busy_h": 0.11,
-          "tokens_in": 315218,
-          "cache_read": 5415536,
-          "tokens_out": 14851
+          "prompts": 6,
+          "responses": 31,
+          "attention_h": 0.67,
+          "busy_h": 0.16,
+          "tokens_in": 333691,
+          "cache_read": 9842890,
+          "tokens_out": 28347
         }
       },
       "automated": {},
-      "attention_h": 0.89,
+      "attention_h": 1.13,
       "parallel": {
-        "any_busy_h": 0.15,
-        "agent_busy_h": 0.15,
+        "any_busy_h": 0.25,
+        "agent_busy_h": 0.25,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 37
+        "claude-opus-5-5": 58
       }
     }
   ]
