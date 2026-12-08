@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T17:01:19Z",
+  "generated_at": "2026-12-08T17:15:57Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T17:01:22Z",
-    "duration_ms": 3097,
+    "run_id": "2026-12-08T17:16:03Z",
+    "duration_ms": 6284,
     "mock": false
   },
   "method": {
@@ -1959,6 +1959,24 @@
       "status": "allowed",
       "five_hour_resets": 1796756400,
       "seven_day_resets": 1797256800
+    },
+    {
+      "t": "2026-12-08T17:15:57Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.97,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796767800,
+      "seven_day_resets": 1797098400
+    },
+    {
+      "t": "2026-12-08T17:15:57Z",
+      "account": "B",
+      "five_hour": 0.0,
+      "seven_day": 0.55,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796767800,
+      "seven_day_resets": 1797224400
     }
   ],
   "days": [
@@ -6847,10 +6865,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 12,
-          "tokens_out": 8646,
-          "cache_read": 4477506,
-          "cache_write": 888577,
+          "tokens_in": 20,
+          "tokens_out": 10287,
+          "cache_read": 7178975,
+          "cache_write": 890467,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -6877,10 +6895,25 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 30,
-          "tokens_out": 9872,
-          "cache_read": 10348956,
-          "cache_write": 918911,
+          "tokens_in": 38,
+          "tokens_out": 15773,
+          "cache_read": 12240993,
+          "cache_write": 918965,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "A",
+          "project": "FG-Kitchen/infra",
+          "category": "maintenance",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 24,
+          "tokens_out": 10791,
+          "cache_read": 2485688,
+          "cache_write": 222008,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
