@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:15:45Z",
+  "generated_at": "2026-12-08T03:30:44Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T03:15:45Z",
-    "duration_ms": 8255,
+    "run_id": "2026-12-08T03:30:44Z",
+    "duration_ms": 5848,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T03:15:36+00:00",
+      "scanned_at": "2026-12-08T03:30:38+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T03:15:45+00:00",
+      "scanned_at": "2026-12-08T03:30:44+00:00",
       "files": 26045
     }
   ],
@@ -3786,13 +3786,13 @@
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 51,
-          "responses": 153,
-          "attention_h": 4.04,
-          "busy_h": 0.86,
-          "tokens_in": 7109211,
-          "cache_read": 112978235,
-          "tokens_out": 179382
+          "prompts": 54,
+          "responses": 159,
+          "attention_h": 4.27,
+          "busy_h": 0.88,
+          "tokens_in": 7116634,
+          "cache_read": 118541003,
+          "tokens_out": 184814
         },
         "FG-PolyLabs/polyweather": {
           "sessions": 1,
@@ -3846,13 +3846,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 37,
-          "responses": 416,
-          "attention_h": 3.72,
+          "prompts": 38,
+          "responses": 418,
+          "attention_h": 3.88,
           "busy_h": 2.32,
-          "tokens_in": 2435576,
-          "cache_read": 78265808,
-          "tokens_out": 344985
+          "tokens_in": 2547742,
+          "cache_read": 78398893,
+          "tokens_out": 345613
         },
         "FG-Kitchen/infra": {
           "sessions": 1,
@@ -3876,24 +3876,24 @@
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
-          "prompts": 6,
-          "responses": 74,
-          "attention_h": 0.54,
-          "busy_h": 0.42,
-          "tokens_in": 463287,
-          "cache_read": 13873741,
-          "tokens_out": 91527
+          "prompts": 10,
+          "responses": 97,
+          "attention_h": 0.74,
+          "busy_h": 0.47,
+          "tokens_in": 489694,
+          "cache_read": 20414769,
+          "tokens_out": 106293
         }
       },
       "automated": {},
-      "attention_h": 6.45,
+      "attention_h": 6.74,
       "parallel": {
-        "any_busy_h": 3.79,
-        "agent_busy_h": 6.91,
+        "any_busy_h": 3.87,
+        "agent_busy_h": 7.0,
         "peak": 10
       },
       "models": {
-        "claude-opus-5-5": 1153,
+        "claude-opus-5-5": 1184,
         "claude-haiku-5-5": 2
       }
     }
