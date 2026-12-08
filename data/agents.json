@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-08T03:30:44Z",
+  "generated_at": "2026-12-08T03:45:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-08T03:30:44Z",
-    "duration_ms": 5848,
+    "run_id": "2026-12-08T03:45:36Z",
+    "duration_ms": 5048,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-08T03:30:38+00:00",
+      "scanned_at": "2026-12-08T03:45:31+00:00",
       "files": 39
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-08T03:30:44+00:00",
+      "scanned_at": "2026-12-08T03:45:36+00:00",
       "files": 26045
     }
   ],
@@ -3846,9 +3846,9 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
-          "prompts": 38,
-          "responses": 418,
-          "attention_h": 3.88,
+          "prompts": 39,
+          "responses": 419,
+          "attention_h": 4.05,
           "busy_h": 2.32,
           "tokens_in": 2547742,
           "cache_read": 78398893,
@@ -3876,24 +3876,24 @@
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
-          "prompts": 10,
-          "responses": 97,
-          "attention_h": 0.74,
-          "busy_h": 0.47,
-          "tokens_in": 489694,
-          "cache_read": 20414769,
-          "tokens_out": 106293
+          "prompts": 11,
+          "responses": 100,
+          "attention_h": 0.76,
+          "busy_h": 0.48,
+          "tokens_in": 492557,
+          "cache_read": 21011027,
+          "tokens_out": 108764
         }
       },
       "automated": {},
-      "attention_h": 6.74,
+      "attention_h": 6.78,
       "parallel": {
-        "any_busy_h": 3.87,
-        "agent_busy_h": 7.0,
+        "any_busy_h": 3.98,
+        "agent_busy_h": 7.22,
         "peak": 10
       },
       "models": {
-        "claude-opus-5-5": 1184,
+        "claude-opus-5-5": 1186,
         "claude-haiku-5-5": 2
       }
     }
