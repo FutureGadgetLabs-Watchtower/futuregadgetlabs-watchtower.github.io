@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T19:00:58Z",
+  "generated_at": "2026-12-09T19:15:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T19:00:58Z",
-    "duration_ms": 12900,
+    "run_id": "2026-12-09T19:15:41Z",
+    "duration_ms": 4644,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-09T19:00:45+00:00",
+      "scanned_at": "2026-12-09T19:15:36+00:00",
       "files": 41
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-09T19:00:58+00:00",
+      "scanned_at": "2026-12-09T19:15:41+00:00",
       "files": 26045
     }
   ],
@@ -4028,34 +4028,34 @@
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
-          "prompts": 6,
-          "responses": 29,
-          "attention_h": 0.84,
-          "busy_h": 0.07,
-          "tokens_in": 444892,
-          "cache_read": 4310213,
-          "tokens_out": 26586
+          "prompts": 11,
+          "responses": 38,
+          "attention_h": 1.11,
+          "busy_h": 0.11,
+          "tokens_in": 456761,
+          "cache_read": 5038009,
+          "tokens_out": 38374
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 6,
-          "responses": 118,
-          "attention_h": 0.83,
+          "prompts": 7,
+          "responses": 120,
+          "attention_h": 0.89,
           "busy_h": 0.59,
-          "tokens_in": 597927,
-          "cache_read": 25069640,
-          "tokens_out": 130873
+          "tokens_in": 599277,
+          "cache_read": 25299195,
+          "tokens_out": 131264
         }
       },
       "automated": {},
-      "attention_h": 1.67,
+      "attention_h": 1.95,
       "parallel": {
-        "any_busy_h": 0.6,
-        "agent_busy_h": 0.6,
+        "any_busy_h": 0.75,
+        "agent_busy_h": 0.75,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 155
+        "claude-opus-5-5": 166
       }
     }
   ]
