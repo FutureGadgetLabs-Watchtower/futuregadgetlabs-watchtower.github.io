@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T16:16:53Z",
+  "generated_at": "2026-12-09T16:40:14Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T16:16:53Z",
-    "duration_ms": 66997,
+    "run_id": "2026-12-09T16:40:14Z",
+    "duration_ms": 551588,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-09T16:15:46+00:00",
+      "scanned_at": "2026-12-09T16:31:03+00:00",
       "files": 41
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-09T16:16:53+00:00",
+      "scanned_at": "2026-12-09T16:40:14+00:00",
       "files": 26045
     }
   ],
@@ -4028,24 +4028,24 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 1,
-          "responses": 30,
-          "attention_h": 0.17,
-          "busy_h": 0.07,
-          "tokens_in": 190258,
-          "cache_read": 4981434,
-          "tokens_out": 22420
+          "prompts": 2,
+          "responses": 92,
+          "attention_h": 0.33,
+          "busy_h": 0.36,
+          "tokens_in": 483544,
+          "cache_read": 20367794,
+          "tokens_out": 89689
         }
       },
       "automated": {},
-      "attention_h": 0.27,
+      "attention_h": 0.44,
       "parallel": {
         "any_busy_h": 0.13,
         "agent_busy_h": 0.13,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 39
+        "claude-opus-5-5": 100
       }
     }
   ]
