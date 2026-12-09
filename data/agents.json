@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T21:00:45Z",
+  "generated_at": "2026-12-09T21:15:40Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T21:00:45Z",
-    "duration_ms": 4616,
+    "run_id": "2026-12-09T21:15:40Z",
+    "duration_ms": 4739,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-09T21:00:40+00:00",
+      "scanned_at": "2026-12-09T21:15:36+00:00",
       "files": 43
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-09T21:00:45+00:00",
+      "scanned_at": "2026-12-09T21:15:40+00:00",
       "files": 26045
     }
   ],
@@ -4028,13 +4028,13 @@
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
-          "prompts": 17,
-          "responses": 123,
-          "attention_h": 1.9,
-          "busy_h": 0.5,
-          "tokens_in": 614640,
-          "cache_read": 20359286,
-          "tokens_out": 112083
+          "prompts": 18,
+          "responses": 135,
+          "attention_h": 2.07,
+          "busy_h": 0.55,
+          "tokens_in": 640584,
+          "cache_read": 23541245,
+          "tokens_out": 131706
         },
         "FG-CryptoLabs/fg-crypto-portfolio": {
           "sessions": 0,
@@ -4058,14 +4058,14 @@
         }
       },
       "automated": {},
-      "attention_h": 3.08,
+      "attention_h": 3.25,
       "parallel": {
-        "any_busy_h": 1.14,
-        "agent_busy_h": 1.15,
+        "any_busy_h": 1.15,
+        "agent_busy_h": 1.16,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 257,
+        "claude-opus-5-5": 269,
         "claude-haiku-5-5": 13
       }
     }
