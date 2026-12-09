@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T22:00:42Z",
+  "generated_at": "2026-12-09T22:15:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T22:00:45Z",
-    "duration_ms": 2567,
+    "run_id": "2026-12-09T22:15:44Z",
+    "duration_ms": 4549,
     "mock": false
   },
   "method": {
@@ -2742,6 +2742,24 @@
       "status": "allowed_warning",
       "five_hour_resets": 1796864400,
       "seven_day_resets": 1797256800
+    },
+    {
+      "t": "2026-12-09T22:15:39Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1796872200,
+      "seven_day_resets": 1797098400
+    },
+    {
+      "t": "2026-12-09T22:15:39Z",
+      "account": "B",
+      "five_hour": 0.4,
+      "seven_day": 0.9,
+      "status": "allowed_warning",
+      "five_hour_resets": 1796857800,
+      "seven_day_resets": 1797224400
     }
   ],
   "days": [
@@ -7890,10 +7908,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 40,
-          "tokens_out": 11596,
-          "cache_read": 6596322,
-          "cache_write": 550867,
+          "tokens_in": 42,
+          "tokens_out": 12627,
+          "cache_read": 7158075,
+          "cache_write": 551276,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -7920,10 +7938,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 348,
-          "tokens_out": 138139,
-          "cache_read": 28565932,
-          "cache_write": 281745,
+          "tokens_in": 352,
+          "tokens_out": 138471,
+          "cache_read": 29184345,
+          "cache_write": 282810,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
