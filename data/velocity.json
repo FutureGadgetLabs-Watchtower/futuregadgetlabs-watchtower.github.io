@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-09T17:15:40Z",
+  "generated_at": "2026-12-09T17:30:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T17:15:40Z",
-    "duration_ms": 37771,
+    "run_id": "2026-12-09T17:30:45Z",
+    "duration_ms": 42894,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 1158,
-    "total_sets": 1175,
+    "total_sets": 1177,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1386,
+    "merge_commits": 1388,
     "bot_commits": 197,
-    "automated_commits": 1259,
+    "automated_commits": 1260,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -15822,7 +15822,7 @@
           "senior_high": 34.0,
           "judged": 1,
           "written": 885,
-          "reworked": 2
+          "reworked": 3
         },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 3,
@@ -16768,6 +16768,44 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 105,
+          "reworked": 0
+        },
+        "FG-CollectLabs/market-tracker-backend": {
+          "commits": 1,
+          "additions": 827,
+          "deletions": 10,
+          "claude": 1,
+          "hours": 0.3,
+          "prs": 1,
+          "code": 837,
+          "docs": 0,
+          "tests": 108,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 502,
+          "reworked": 0
+        },
+        "FG-CollectLabs/market-tracker-frontend": {
+          "commits": 1,
+          "additions": 225,
+          "deletions": 4,
+          "claude": 1,
+          "hours": 0.3,
+          "prs": 1,
+          "code": 229,
+          "docs": 0,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 187,
           "reworked": 0
         }
       }
