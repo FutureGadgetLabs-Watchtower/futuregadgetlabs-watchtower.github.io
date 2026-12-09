@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T19:45:43Z",
+  "generated_at": "2026-12-09T20:00:47Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T19:45:43Z",
-    "duration_ms": 4871,
+    "run_id": "2026-12-09T20:00:47Z",
+    "duration_ms": 4705,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-09T19:45:38+00:00",
-      "files": 41
+      "scanned_at": "2026-12-09T20:00:43+00:00",
+      "files": 42
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-09T19:45:43+00:00",
+      "scanned_at": "2026-12-09T20:00:47+00:00",
       "files": 26045
     }
   ],
@@ -4028,13 +4028,23 @@
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
-          "prompts": 13,
-          "responses": 43,
-          "attention_h": 1.42,
-          "busy_h": 0.12,
-          "tokens_in": 463428,
-          "cache_read": 5518386,
-          "tokens_out": 43298
+          "prompts": 14,
+          "responses": 105,
+          "attention_h": 1.59,
+          "busy_h": 0.3,
+          "tokens_in": 584114,
+          "cache_read": 16108633,
+          "tokens_out": 91340
+        },
+        "FG-CryptoLabs/fg-crypto-portfolio": {
+          "sessions": 0,
+          "prompts": 0,
+          "responses": 7,
+          "attention_h": 0.0,
+          "busy_h": 0.01,
+          "tokens_in": 23187,
+          "cache_read": 66638,
+          "tokens_out": 4900
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
@@ -4048,14 +4058,15 @@
         }
       },
       "automated": {},
-      "attention_h": 2.26,
+      "attention_h": 2.42,
       "parallel": {
-        "any_busy_h": 0.76,
-        "agent_busy_h": 0.76,
+        "any_busy_h": 0.83,
+        "agent_busy_h": 0.83,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 171
+        "claude-opus-5-5": 233,
+        "claude-haiku-5-5": 7
       }
     }
   ]
