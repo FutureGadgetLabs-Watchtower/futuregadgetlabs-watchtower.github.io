@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-09T20:45:44Z",
+  "generated_at": "2026-12-09T21:00:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-09T20:45:44Z",
-    "duration_ms": 4662,
+    "run_id": "2026-12-09T21:00:45Z",
+    "duration_ms": 4616,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-09T20:45:40+00:00",
+      "scanned_at": "2026-12-09T21:00:40+00:00",
       "files": 43
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-09T20:45:44+00:00",
+      "scanned_at": "2026-12-09T21:00:45+00:00",
       "files": 26045
     }
   ],
@@ -4018,13 +4018,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 11,
-          "attention_h": 0.4,
-          "busy_h": 0.06,
-          "tokens_in": 540364,
-          "cache_read": 5330957,
-          "tokens_out": 8955
+          "prompts": 6,
+          "responses": 15,
+          "attention_h": 0.59,
+          "busy_h": 0.07,
+          "tokens_in": 543606,
+          "cache_read": 7497443,
+          "tokens_out": 11829
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
@@ -4058,14 +4058,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.89,
+      "attention_h": 3.08,
       "parallel": {
-        "any_busy_h": 1.13,
-        "agent_busy_h": 1.14,
+        "any_busy_h": 1.14,
+        "agent_busy_h": 1.15,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 253,
+        "claude-opus-5-5": 257,
         "claude-haiku-5-5": 13
       }
     }
