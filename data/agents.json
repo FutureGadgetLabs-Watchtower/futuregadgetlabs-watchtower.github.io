@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T05:00:43Z",
+  "generated_at": "2026-12-10T05:15:40Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-10T05:00:43Z",
-    "duration_ms": 8077,
+    "run_id": "2026-12-10T05:15:40Z",
+    "duration_ms": 4932,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-10T05:00:35+00:00",
+      "scanned_at": "2026-12-10T05:15:35+00:00",
       "files": 43
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-10T05:00:43+00:00",
+      "scanned_at": "2026-12-10T05:15:40+00:00",
       "files": 26045
     }
   ],
@@ -4021,7 +4021,7 @@
           "prompts": 22,
           "responses": 79,
           "attention_h": 2.23,
-          "busy_h": 0.49,
+          "busy_h": 0.66,
           "tokens_in": 1296008,
           "cache_read": 45165627,
           "tokens_out": 81858
@@ -4068,15 +4068,50 @@
         }
       },
       "automated": {},
-      "attention_h": 5.2,
+      "attention_h": 5.32,
       "parallel": {
-        "any_busy_h": 2.22,
-        "agent_busy_h": 2.39,
+        "any_busy_h": 2.51,
+        "agent_busy_h": 2.71,
         "peak": 3
       },
       "models": {
         "claude-opus-5-5": 414,
         "claude-haiku-5-5": 13
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "interactive": {
+        "FG-CollectShop/fg-collect-storefront": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 18,
+          "attention_h": 0.07,
+          "busy_h": 0.1,
+          "tokens_in": 18026,
+          "cache_read": 12269934,
+          "tokens_out": 13403
+        },
+        "FG-CollectLabs/infra": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 2,
+          "attention_h": 0.11,
+          "busy_h": 0.08,
+          "tokens_in": 1832,
+          "cache_read": 676977,
+          "tokens_out": 695
+        }
+      },
+      "automated": {},
+      "attention_h": 0.07,
+      "parallel": {
+        "any_busy_h": 0,
+        "agent_busy_h": 0,
+        "peak": 0
+      },
+      "models": {
+        "claude-opus-5-5": 20
       }
     }
   ]
