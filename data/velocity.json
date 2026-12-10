@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-10T04:15:33Z",
+  "generated_at": "2026-12-10T04:30:40Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-10T04:15:33Z",
-    "duration_ms": 30987,
+    "run_id": "2026-12-10T04:30:40Z",
+    "duration_ms": 37950,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1164,
-    "total_sets": 1181,
+    "judged_sets": 1162,
+    "total_sets": 1184,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1400,
+    "merge_commits": 1404,
     "bot_commits": 198,
-    "automated_commits": 1303,
+    "automated_commits": 1304,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -13287,7 +13287,7 @@
           "senior_high": 8.5,
           "judged": 1,
           "written": 237,
-          "reworked": 10
+          "reworked": 12
         },
         "FG-CollectShop/fg-collect-core": {
           "commits": 1,
@@ -14667,7 +14667,7 @@
           "senior_high": 120.0,
           "judged": 2,
           "written": 2629,
-          "reworked": 247
+          "reworked": 249
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 13,
@@ -15822,7 +15822,7 @@
           "senior_high": 34.0,
           "judged": 1,
           "written": 885,
-          "reworked": 3
+          "reworked": 30
         },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 3,
@@ -15941,7 +15941,7 @@
           "senior_high": 50.0,
           "judged": 1,
           "written": 2046,
-          "reworked": 43
+          "reworked": 49
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 8,
@@ -16245,7 +16245,7 @@
           "senior_high": 11.5,
           "judged": 2,
           "written": 150,
-          "reworked": 7
+          "reworked": 8
         },
         "FG-CollectShop/fg-collect-infra": {
           "commits": 1,
@@ -16733,79 +16733,79 @@
       "date": "2026-12-09",
       "by_project": {
         "FG-CollectShop/fg-collect-admin": {
-          "commits": 2,
-          "additions": 330,
-          "deletions": 1,
-          "claude": 2,
-          "hours": 0.92,
-          "prs": 2,
-          "code": 331,
+          "commits": 3,
+          "additions": 351,
+          "deletions": 3,
+          "claude": 3,
+          "hours": 1.13,
+          "prs": 3,
+          "code": 354,
           "docs": 0,
           "tests": 0,
-          "sets": 1,
+          "sets": 2,
           "unclassified": 0,
           "senior": 10.0,
           "senior_low": 6.0,
           "senior_high": 15.0,
           "judged": 1,
-          "written": 279,
+          "written": 299,
           "reworked": 0
         },
         "FG-CollectShop/fg-collect-core": {
-          "commits": 2,
-          "additions": 856,
-          "deletions": 0,
-          "claude": 2,
-          "hours": 0.92,
-          "prs": 2,
-          "code": 856,
+          "commits": 3,
+          "additions": 869,
+          "deletions": 3,
+          "claude": 3,
+          "hours": 1.13,
+          "prs": 3,
+          "code": 872,
           "docs": 0,
           "tests": 169,
-          "sets": 1,
+          "sets": 2,
           "unclassified": 0,
           "senior": 10.0,
           "senior_low": 6.0,
           "senior_high": 16.0,
           "judged": 1,
-          "written": 560,
+          "written": 573,
           "reworked": 0
         },
         "FG-CollectLabs/market-tracker-backend": {
-          "commits": 2,
-          "additions": 836,
-          "deletions": 15,
-          "claude": 2,
-          "hours": 1.08,
-          "prs": 2,
-          "code": 851,
+          "commits": 3,
+          "additions": 1180,
+          "deletions": 45,
+          "claude": 3,
+          "hours": 1.33,
+          "prs": 3,
+          "code": 1225,
           "docs": 0,
-          "tests": 108,
+          "tests": 198,
           "sets": 1,
           "unclassified": 0,
-          "senior": 16.0,
-          "senior_low": 10.0,
-          "senior_high": 24.0,
-          "judged": 1,
-          "written": 510,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 776,
           "reworked": 0
         },
         "FG-CollectLabs/market-tracker-frontend": {
-          "commits": 1,
-          "additions": 225,
-          "deletions": 4,
-          "claude": 1,
-          "hours": 0.54,
-          "prs": 1,
-          "code": 229,
+          "commits": 2,
+          "additions": 239,
+          "deletions": 5,
+          "claude": 2,
+          "hours": 0.88,
+          "prs": 2,
+          "code": 244,
           "docs": 0,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
-          "senior": 6.5,
-          "senior_low": 4.0,
-          "senior_high": 10.0,
-          "judged": 1,
-          "written": 187,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 198,
           "reworked": 0
         },
         "FG-CryptoLabs/fg-crypto-portfolio": {
@@ -16813,7 +16813,7 @@
           "additions": 960,
           "deletions": 64,
           "claude": 6,
-          "hours": 1.73,
+          "hours": 2.65,
           "prs": 8,
           "code": 963,
           "docs": 61,
@@ -16832,7 +16832,7 @@
           "additions": 464,
           "deletions": 22,
           "claude": 2,
-          "hours": 0.58,
+          "hours": 0.88,
           "prs": 2,
           "code": 458,
           "docs": 24,
@@ -16845,6 +16845,25 @@
           "judged": 1,
           "written": 381,
           "reworked": 1
+        },
+        "FG-CollectLabs/grading-predictor-backend": {
+          "commits": 1,
+          "additions": 302,
+          "deletions": 15,
+          "claude": 1,
+          "hours": 0.21,
+          "prs": 1,
+          "code": 316,
+          "docs": 1,
+          "tests": 58,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 223,
+          "reworked": 0
         }
       }
     }
