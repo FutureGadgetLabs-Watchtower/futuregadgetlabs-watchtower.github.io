@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T23:00:35Z",
+  "generated_at": "2026-12-12T23:15:34Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-12T23:00:35Z",
-    "duration_ms": 4308,
+    "run_id": "2026-12-12T23:15:34Z",
+    "duration_ms": 4478,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-12T23:00:31+00:00",
+      "scanned_at": "2026-12-12T23:15:30+00:00",
       "files": 43
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-12T23:00:35+00:00",
+      "scanned_at": "2026-12-12T23:15:34+00:00",
       "files": 26045
     }
   ],
@@ -4119,44 +4119,44 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 36,
-          "attention_h": 0.26,
-          "busy_h": 0.28,
-          "tokens_in": 808900,
-          "cache_read": 26013312,
-          "tokens_out": 34814
+          "prompts": 4,
+          "responses": 40,
+          "attention_h": 0.42,
+          "busy_h": 0.3,
+          "tokens_in": 1621553,
+          "cache_read": 28491737,
+          "tokens_out": 36559
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 16,
-          "attention_h": 0.28,
+          "prompts": 3,
+          "responses": 17,
+          "attention_h": 0.45,
           "busy_h": 0.05,
-          "tokens_in": 130356,
-          "cache_read": 1990742,
-          "tokens_out": 11299
+          "tokens_in": 263181,
+          "cache_read": 2001668,
+          "tokens_out": 13274
         },
         "FG-CollectLabs/infra": {
           "sessions": 1,
-          "prompts": 2,
-          "responses": 14,
-          "attention_h": 0.3,
-          "busy_h": 0.04,
-          "tokens_in": 289149,
-          "cache_read": 3468874,
-          "tokens_out": 10278
+          "prompts": 3,
+          "responses": 16,
+          "attention_h": 0.47,
+          "busy_h": 0.05,
+          "tokens_in": 583895,
+          "cache_read": 3784019,
+          "tokens_out": 10672
         }
       },
       "automated": {},
-      "attention_h": 0.53,
+      "attention_h": 0.73,
       "parallel": {
-        "any_busy_h": 0.28,
-        "agent_busy_h": 0.34,
-        "peak": 2
+        "any_busy_h": 0.29,
+        "agent_busy_h": 0.37,
+        "peak": 3
       },
       "models": {
-        "claude-opus-5-5": 63
+        "claude-opus-5-5": 70
       }
     }
   ]
