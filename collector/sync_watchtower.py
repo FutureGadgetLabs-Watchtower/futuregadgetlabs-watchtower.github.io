@@ -1400,7 +1400,14 @@ SUBS_DEFAULTS: dict[str, Any] = {
     "meter_days": 30,            # meter history published
     "maintenance_projects": r"(^|/)([\w.-]*infra[\w.-]*|homelab|ops)$",  # coding sessions in these repos count as maintenance
     "source_projects": {},       # worker source name -> project, for ledger lines that leave project out
+    "efficiency_days": 7,        # window the Suggestions tab reviews
+    # "<source>/<purpose>": jobs a day the app said to expect (from the worker REGISTRY). Volume well above it is flagged.
+    "expected_per_day": {},
 }
+# Bump when the fields kept from worker ledgers change: the stored copy is then rebuilt from the containers' ledgers.
+LEDGER_KEEP_VERSION = 2
+LEDGER_KEEP = ("ts", "account", "source", "project", "category", "purpose", "model", "model_requested", "effort", "provider",
+               "tokens", "cost_usd", "duration_s", "turns", "images", "status")
 CATEGORIES = ("development", "workflow", "maintenance")
 
 # Runs on a worker container: reads its account's usage meter with one tiny Haiku call. Returns the account's
@@ -1467,6 +1474,192 @@ def _norm_util(u: Any) -> float | None:
     return round(u / 100 if u > 1.5 else u, 4)
 
 
+# How heavily usage counts against a subscription limit, relative to one Haiku input token. Anthropic doesn't publish
+# limits per token, so these are API price ratios: an estimate of relative weight, not a measurement.
+LOAD_TOKEN_WEIGHTS = {"input": 1.0, "cache_write": 1.25, "cache_read": 0.1, "output": 5.0}
+
+
+def model_weight(r: dict) -> float:
+    if str(r.get("provider") or "").startswith("open-weight") or r.get("model_requested") in ("open-weight", "cheap"):
+        return 0.0  # never touches a subscription
+    m = f"{r.get('model') or ''} {r.get('model_requested') or ''}".lower()
+    return 5.0 if "opus" in m else 3.0 if "sonnet" in m else 1.0
+
+
+def job_load(r: dict) -> float:
+    t = r.get("tokens") or {}
+    return model_weight(r) * sum(w * (t.get(k) or 0) for k, w in LOAD_TOKEN_WEIGHTS.items())
+
+
+def efficiency_report(ledger: list[dict], samples: list[dict], scfg: dict, tz: ZoneInfo, now: dt.datetime) -> dict:
+    """The Suggestions tab: per-purpose job stats over the last N days, and rule-based suggestions to use fewer
+    subscription tokens. Every suggestion carries its evidence and, where it can be estimated, the share of the
+    window's weighted load it would save."""
+    win = int(scfg["efficiency_days"])
+    today = now.astimezone(tz).date()
+    start, prev_start = today - dt.timedelta(days=win - 1), today - dt.timedelta(days=2 * win - 1)
+    cur: dict[tuple, list] = defaultdict(list)
+    prev: Counter = Counter()
+    for r in ledger:
+        try:
+            day = parse_iso(r["ts"]).astimezone(tz).date()
+        except (KeyError, ValueError, TypeError):
+            continue
+        key = (r.get("source") or "?", r.get("purpose") or "job")
+        if day >= start:
+            cur[key].append({**r, "_day": day.isoformat()})
+        elif day >= prev_start:
+            prev[key] += 1
+
+    def avg(rs, f):
+        vals = [f(r) for r in rs]
+        vals = [v for v in vals if isinstance(v, (int, float))]
+        return sum(vals) / len(vals) if vals else 0.0
+
+    tok = lambda k: (lambda r: (r.get("tokens") or {}).get(k) or 0)
+    total_load = sum(job_load(r) for rs in cur.values() for r in rs) or 1.0
+    total_out = sum(tok("output")(r) for rs in cur.values() for r in rs) or 1
+    purposes = []
+    for (src, purpose), rs in cur.items():
+        per_day = Counter(r["_day"] for r in rs)
+        status = Counter(r.get("status") or "?" for r in rs)
+        models = Counter(str(r.get("model_requested") or "?") for r in rs)
+        load = sum(job_load(r) for r in rs)
+        purposes.append({
+            "source": src, "purpose": purpose,
+            "project": Counter(r.get("project") or src for r in rs).most_common(1)[0][0],
+            "jobs": len(rs), "per_day": round(len(rs) / win, 1), "peak_day": max(per_day.values()),
+            "prev_jobs": prev.get((src, purpose), 0),
+            "expected_per_day": scfg["expected_per_day"].get(f"{src}/{purpose}"),
+            "ok": status.get("ok", 0), "released": status.get("released", 0),
+            "failed": sum(v for k, v in status.items() if k not in ("ok", "released")),
+            "model": models.most_common(1)[0][0], "effort": Counter(str(r.get("effort") or "") for r in rs).most_common(1)[0][0],
+            "open_weight_share": round(sum(model_weight(r) == 0 for r in rs) / len(rs), 3),
+            "avg_turns": round(avg(rs, lambda r: r.get("turns")), 1), "avg_images": round(avg(rs, lambda r: r.get("images")), 1),
+            "avg_input": round(avg(rs, tok("input"))), "avg_output": round(avg(rs, tok("output"))),
+            "avg_cache_read": round(avg(rs, tok("cache_read"))), "avg_cache_write": round(avg(rs, tok("cache_write"))),
+            "avg_duration_s": round(avg(rs, lambda r: r.get("duration_s")), 1),
+            "load": round(load), "load_share": round(load / total_load, 4),
+            "output_share": round(sum(tok("output")(r) for r in rs) / total_out, 4),
+        })
+    purposes.sort(key=lambda p: -p["load"])
+
+    sugg = []
+
+    def add(rule, sev, p, title, detail, action, saving=None):
+        sugg.append({"rule": rule, "severity": sev, "source": p["source"] if p else None, "purpose": p["purpose"] if p else None,
+                     "project": p["project"] if p else None, "title": title, "detail": detail, "action": action,
+                     "saving_share": round(min(saving, total_load) / total_load, 4) if saving else None})
+
+    for p in purposes:
+        n, w = p["jobs"], (3.0 if "sonnet" in p["model"] else 5.0 if "opus" in p["model"] else 1.0)
+        claude_jobs = n * (1 - p["open_weight_share"])
+        name = f"{p['source']} · {p['purpose']}"
+        exp = p["expected_per_day"]
+        if exp and p["peak_day"] > 2 * exp:
+            over = max(0.0, p["per_day"] - exp) * win
+            add("over_expected", "high", p, f"{name} runs {p['peak_day'] / exp:.0f}× the volume its app declared",
+                f"Up to {p['peak_day']} jobs a day (average {p['per_day']}) against an expected {exp}.",
+                "Check the app for re-queued or duplicate jobs and enforce the daily cap it declared; if the estimate "
+                "was wrong, update it in the worker REGISTRY.", over * p["load"] / n)
+        elif not exp and p["prev_jobs"] >= 20 and n >= 2 * p["prev_jobs"]:
+            add("growth", "low", p, f"{name} doubled week over week", f"{n} jobs, up from {p['prev_jobs']} the week before.",
+                "Confirm the growth is intended, and record an expected daily volume for it.")
+        if claude_jobs and p["avg_output"] >= 2000 and p["load_share"] >= 0.02:
+            target = 1000
+            add("output_heavy", "high" if p["output_share"] >= 0.2 else "medium", p, f"Trim the output of {name}",
+                f"Averages {p['avg_output']:,} output tokens a job, {p['output_share']:.0%} of all job output. Output "
+                "weighs about 5× input against limits.",
+                "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, "
+                "and say 'answer only, no explanation' in the prompt.",
+                (p["avg_output"] - target) * 5 * w * claude_jobs)
+        if claude_jobs and p["avg_images"] >= 1.5 and p["avg_turns"] >= p["avg_images"] + 2:
+            add("image_turns", "medium", p, f"Read all images of {name} in one turn",
+                f"{p['avg_images']} images take {p['avg_turns']} turns on average, and every turn re-reads the whole "
+                f"context ({p['avg_cache_read']:,} cache-read tokens a job).",
+                "Tell the model to open every image with parallel Read calls in its first turn, and send images no "
+                "larger than the task needs (about 1000 px on the long side is plenty for most checks).",
+                p["avg_cache_read"] * 0.1 * w * (1 - 3 / p["avg_turns"]) * claude_jobs)
+        if claude_jobs and p["avg_input"] >= 30000:
+            add("fresh_input", "high" if p["load_share"] >= 0.05 else "medium", p, f"Pre-digest the input of {name}",
+                f"Each run reads {p['avg_input']:,} uncached input tokens over {p['avg_turns']} turns, most likely web "
+                "pages or tool output.",
+                "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools "
+                "the job needs; keep fixed instructions at the start of the prompt so they cache.",
+                (p["avg_input"] - 10000) * w * claude_jobs)
+        if n >= 10 and p["released"] / n >= 0.1:
+            add("released", "medium", p, f"{name} keeps running into usage limits",
+                f"{p['released']} of {n} jobs were handed back because the account hit a limit.",
+                "Schedule it away from the busiest hours, lower its volume, or move it to the cheap path.")
+        if n >= 10 and p["failed"] / n >= 0.05:
+            wasted = sum(job_load(r) for r in cur[(p["source"], p["purpose"])] if r.get("status") not in ("ok", "released"))
+            add("failures", "medium", p, f"{name} fails {p['failed'] / n:.0%} of the time",
+                f"{p['failed']} of {n} jobs failed or timed out after using tokens.",
+                "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
+                wasted)
+        if claude_jobs >= 50 and w == 1.0 and p["avg_images"] == 0 and p["ok"] / n >= 0.95:
+            add("cheap_candidate", "medium", p, f"Try {name} on the open-weight path",
+                f"{n} text-only Haiku jobs with a {p['ok'] / n:.0%} success rate: a good fit for a free or cheap model.",
+                "Run a sample with model \"open-weight\" (or \"cheap\") next to Haiku and compare the answers before switching.",
+                p["load"] * 0.9)
+        if claude_jobs >= 5 and w >= 3 and p["avg_output"] < 1500 and p["avg_turns"] <= 3 and p["avg_images"] == 0:
+            add("smaller_model", "low", p, f"Try Haiku for {name}",
+                f"Short answers ({p['avg_output']:,} output tokens) in {p['avg_turns']} turns on {p['model']}.",
+                "Compare a sample on Haiku; if the answers hold up, switch.", p["load"] * (1 - 1 / w))
+
+    # Accounts that ran out of their weekly limit in the window.
+    win_start = iso(dt.datetime.combine(start, dt.time(), tz).astimezone(dt.timezone.utc))
+    for label in sorted({x["account"] for x in samples}):
+        mine = sorted((x for x in samples if x["account"] == label and (x.get("t") or "") >= win_start
+                       and x.get("seven_day") is not None), key=lambda x: x["t"])
+        episodes, cur_ep = [], None  # [first full sample, last full sample, first sample below again or None]
+        for x in mine:
+            if x["seven_day"] >= 0.95:
+                if cur_ep is None:
+                    cur_ep = [x, x, None]
+                    episodes.append(cur_ep)
+                cur_ep[1] = x
+            elif cur_ep is not None:
+                cur_ep[2], cur_ep = x, None
+        if not episodes:
+            continue
+        fmt = lambda t: parse_iso(t).astimezone(tz).strftime("%a %b %-d %H:%M")
+
+        def span(ep):
+            first, last, below = ep
+            if below:
+                return f"from {fmt(first['t'])} until {fmt(below['t'])}"
+            resets = max((y.get("seven_day_resets") or 0) for y in mine if y["t"] >= first["t"])
+            end = dt.datetime.fromtimestamp(resets, tz) if resets else None
+            return f"from {fmt(first['t'])}" + (f", still full; resets about {end:%a %b %-d %H:%M}" if end and end > now
+                                                 else f" until about {end:%a %b %-d %H:%M}" if end else ", still full")
+        top = ", ".join(f"{p['source']} · {p['purpose']} {p['load_share']:.0%}" for p in purposes[:3])
+        add("weekly_limit", "high", None,
+            f"Account {label} ran out of its weekly limit" + (f" {len(episodes)} times" if len(episodes) > 1 else ""),
+            "At 95% or more " + "; and ".join(span(e) for e in episodes) + ". While an account is full, its jobs move to "
+            "the other accounts, and coding on it stops too.",
+            f"The biggest job loads in this window: {top}. Cap per-purpose daily volume on Claude, or move volume to "
+            "cheaper models.")
+
+    # Drop suggestions whose estimated saving is negligible; keep the ones that have no estimate (limits, growth).
+    sugg = [x for x in sugg if x["saving_share"] is None or x["saving_share"] >= 0.002]
+    rank = {"high": 0, "medium": 1, "low": 2}
+    sugg.sort(key=lambda x: (rank[x["severity"]], -(x["saving_share"] or 0)))
+    return {
+        "window_days": win, "from": start.isoformat(), "to": today.isoformat(),
+        "totals": {"jobs": sum(p["jobs"] for p in purposes), "load": round(total_load if purposes else 0),
+                   "output": total_out if purposes else 0,
+                   "open_weight_share": round(sum(p["jobs"] * p["open_weight_share"] for p in purposes)
+                                              / max(1, sum(p["jobs"] for p in purposes)), 3)},
+        "method": ("Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token "
+                   "equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; "
+                   "open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and "
+                   "every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers."),
+        "purposes": purposes,
+        "suggestions": sugg,
+    }
+
+
 def collect_subscriptions(cfg: Config, started: float) -> dict:
     scfg = {**SUBS_DEFAULTS, **cfg.targets.get("subscriptions", {})}
     vcfg = {**VELOCITY_DEFAULTS, **cfg.targets.get("velocity", {})}
@@ -1480,6 +1673,12 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
 
     # 1. Job ledgers from the worker containers (new lines only), which also carry meter samples.
     offsets = read_json(store / "ledger_offsets.json", {}) or {}
+    if (read_json(store / "ledger_keep_version.json", {}) or {}).get("v") != LEDGER_KEEP_VERSION:
+        # The kept fields changed: re-read every ledger from the start. Meter samples are de-duplicated below.
+        log.info("subscriptions: rebuilding the stored worker ledger (kept fields v%d)", LEDGER_KEEP_VERSION)
+        offsets = {}
+        ledger_path.write_text("")
+        write_json_atomic(store / "ledger_keep_version.json", {"v": LEDGER_KEEP_VERSION})
     new_lines = []
     for host in scfg["ledger_hosts"]:
         try:
@@ -1494,8 +1693,7 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
             except ValueError:
                 continue
             # Keep only the fields we publish from; nothing else from the line is stored.
-            keep = {k: r.get(k) for k in ("ts", "account", "source", "project", "category", "purpose", "model", "provider",
-                                          "tokens", "cost_usd", "duration_s", "status")}
+            keep = {k: r.get(k) for k in LEDGER_KEEP}
             keep["host"] = host
             new_lines.append(keep)
             m = r.get("meter") or {}
@@ -1533,7 +1731,9 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
                             "src": "probe"})
     write_json_atomic(store / "accounts.json", fp_label)
     cutoff = iso(now - dt.timedelta(days=max(scfg["meter_days"], 35)))
-    samples = sorted((x for x in samples if (x.get("t") or "") >= cutoff), key=lambda x: x["t"])
+    seen: set = set()
+    samples = sorted((x for x in samples if (x.get("t") or "") >= cutoff
+                      and not ((k := (x["t"], x["account"], x.get("src"))) in seen or seen.add(k))), key=lambda x: x["t"])
     _write_jsonl(meter_path, samples)
 
     # 3. Usage by day x account x project x category x source.
@@ -1639,6 +1839,7 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
         "meter": [{k: x.get(k) for k in ("t", "account", "five_hour", "seven_day", "status", "five_hour_resets", "seven_day_resets")}
                   for x in samples if x["t"] >= meter_cut],
         "days": [{"date": d, "rows": days[d]} for d in sorted(days)],
+        "efficiency": efficiency_report(_read_jsonl(ledger_path), samples, scfg, tz, now),
     }
 
 
