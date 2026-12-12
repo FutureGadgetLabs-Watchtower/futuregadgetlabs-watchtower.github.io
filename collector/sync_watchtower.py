@@ -28,6 +28,7 @@ import os
 import re
 import socket
 import ssl
+import shlex
 import subprocess
 import sys
 import time
@@ -1450,7 +1451,9 @@ print(json.dumps({"lines": out, "offsets": new}))
 
 
 def _ssh_python(host: str, script: str, *args: str, timeout: int = 180) -> dict:
-    p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", host, "python3", "-", *args],
+    # ssh joins its arguments into one remote shell command, so each one is shell-quoted: unquoted, the JSON offsets
+    # lost their double quotes and every ledger read after the first failed (2026-12-07 to 2026-12-12).
+    p = subprocess.run(["ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", host, "python3", "-", *map(shlex.quote, args)],
                        input=script, capture_output=True, text=True, timeout=timeout)
     if p.returncode != 0:
         raise RuntimeError(p.stderr.strip()[-300:])
