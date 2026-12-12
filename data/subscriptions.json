@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-12T22:45:34Z",
+  "generated_at": "2026-12-12T23:00:35Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-12T22:45:35Z",
-    "duration_ms": 979,
+    "run_id": "2026-12-12T23:00:38Z",
+    "duration_ms": 2514,
     "mock": false
   },
   "method": {
@@ -81411,6 +81411,42 @@
       "status": "rejected",
       "five_hour_resets": 1797116400,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-12T23:00:19Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.1,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-12T23:00:26Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.1,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-12T23:00:34Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.1,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-12T23:00:35Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1797134400,
+      "seven_day_resets": 1797256800
     }
   ],
   "days": [
@@ -88219,13 +88255,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "cert_read",
-          "tokens_in": 500,
-          "tokens_out": 78786,
-          "cache_read": 1312767,
-          "cache_write": 505888,
-          "jobs": 65,
+          "tokens_in": 524,
+          "tokens_out": 82440,
+          "cache_read": 1374261,
+          "cache_write": 536835,
+          "jobs": 68,
           "sessions": 0,
-          "cost_usd": 0.1537
+          "cost_usd": 0.1624
         },
         {
           "account": "C",
