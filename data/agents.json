@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T19:30:47Z",
+  "generated_at": "2026-12-13T19:45:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-13T19:30:47Z",
-    "duration_ms": 4324,
+    "run_id": "2026-12-13T19:45:36Z",
+    "duration_ms": 4289,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-13T19:30:43+00:00",
+      "scanned_at": "2026-12-13T19:45:32+00:00",
       "files": 43
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-13T19:30:47+00:00",
+      "scanned_at": "2026-12-13T19:45:36+00:00",
       "files": 26045
     }
   ],
@@ -4174,13 +4174,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 13,
-          "responses": 261,
-          "attention_h": 0.75,
-          "busy_h": 1.15,
-          "tokens_in": 855156,
-          "cache_read": 48453641,
-          "tokens_out": 222924
+          "prompts": 17,
+          "responses": 304,
+          "attention_h": 0.9,
+          "busy_h": 1.29,
+          "tokens_in": 923470,
+          "cache_read": 56885689,
+          "tokens_out": 261664
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -4191,17 +4191,27 @@
           "tokens_in": 282831,
           "cache_read": 8061265,
           "tokens_out": 57579
+        },
+        "FG-CollectLabs/infra": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 18,
+          "attention_h": 0.17,
+          "busy_h": 0.02,
+          "tokens_in": 266972,
+          "cache_read": 4402361,
+          "tokens_out": 5902
         }
       },
       "automated": {},
-      "attention_h": 0.88,
+      "attention_h": 1.11,
       "parallel": {
-        "any_busy_h": 1.11,
-        "agent_busy_h": 1.14,
+        "any_busy_h": 1.33,
+        "agent_busy_h": 1.43,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 290
+        "claude-opus-5-5": 351
       }
     }
   ]
