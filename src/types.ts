@@ -196,6 +196,61 @@ export interface SubscriptionsData extends Envelope {
     seven_day_resets?: number | null
   }[]
   days: { date: string; rows: SubscriptionRow[] }[]
+  /** the Suggestions tab: worker-job efficiency over the last N days (absent before collector support) */
+  efficiency?: EfficiencyReport
+}
+
+export interface EfficiencyPurpose {
+  source: string
+  purpose: string
+  project: string
+  jobs: number
+  per_day: number
+  peak_day: number
+  prev_jobs: number
+  expected_per_day: number | null
+  ok: number
+  released: number
+  paused?: number
+  failed: number
+  hashed?: number
+  duplicates?: number
+  model: string
+  effort: string
+  open_weight_share: number
+  avg_turns: number
+  avg_images: number
+  avg_input: number
+  avg_output: number
+  avg_cache_read: number
+  avg_cache_write: number
+  avg_duration_s: number
+  load: number
+  load_share: number
+  output_share: number
+}
+
+export interface EfficiencySuggestion {
+  rule: string
+  severity: 'high' | 'medium' | 'low'
+  source: string | null
+  purpose: string | null
+  project: string | null
+  title: string
+  detail: string
+  action: string
+  /** estimated share of the window's weighted load this would save; null when it can't be estimated */
+  saving_share: number | null
+}
+
+export interface EfficiencyReport {
+  window_days: number
+  from: string
+  to: string
+  totals: { jobs: number; load: number; output: number; open_weight_share: number }
+  method: string
+  purposes: EfficiencyPurpose[]
+  suggestions: EfficiencySuggestion[]
 }
 
 export type ChangeType = 'feature' | 'fix' | 'perf' | 'infra' | 'security' | 'docs' | 'breaking'

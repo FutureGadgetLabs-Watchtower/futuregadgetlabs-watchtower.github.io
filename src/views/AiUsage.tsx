@@ -17,6 +17,7 @@ import { compact, num, shortDate } from '../lib/format'
 import { axisProps, ChartTooltip, gridProps, Legend, SERIES } from '../components/charts'
 import { PageHead, Panel, Segmented, Stat } from '../components/ui'
 import { Subscriptions } from './Subscriptions'
+import { Suggestions } from './Suggestions'
 
 const { production: prod, engineering: eng } = aiUsage
 
@@ -233,7 +234,7 @@ function Engineering() {
 }
 
 export function AiUsage() {
-  const [tab, setTab] = useState<'subs' | 'prod' | 'eng'>('subs')
+  const [tab, setTab] = useState<'subs' | 'suggest' | 'prod' | 'eng'>('subs')
   return (
     <div>
       <PageHead code="05" title="AI & agent usage telemetry">
@@ -247,18 +248,19 @@ export function AiUsage() {
           onChange={setTab}
           options={[
             { value: 'subs', label: 'Subscription utilization' },
+            { value: 'suggest', label: 'Suggestions' },
             { value: 'prod', label: 'In-app (sample)' },
             { value: 'eng', label: 'Engineering (sample)' },
           ]}
         />
       </div>
-      {tab !== 'subs' && (
+      {(tab === 'prod' || tab === 'eng') && (
         <p className="mb-4 text-xs text-ink-3">
           Sample data ({shortDate(aiUsage.period.from)} – {shortDate(aiUsage.period.to)}): this tab fills from the worker job ledger once the
           workers write it.
         </p>
       )}
-      {tab === 'subs' ? <Subscriptions /> : tab === 'prod' ? <Production /> : <Engineering />}
+      {tab === 'subs' ? <Subscriptions /> : tab === 'suggest' ? <Suggestions /> : tab === 'prod' ? <Production /> : <Engineering />}
     </div>
   )
 }
