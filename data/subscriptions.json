@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T08:45:33Z",
+  "generated_at": "2026-12-13T09:00:35Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-13T08:45:35Z",
-    "duration_ms": 2454,
+    "run_id": "2026-12-13T09:00:37Z",
+    "duration_ms": 2495,
     "mock": false
   },
   "method": {
@@ -81789,6 +81789,60 @@
       "status": "rejected",
       "five_hour_resets": 1797152400,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-13T09:00:17Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.35,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T09:00:19Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.35,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T09:00:26Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.35,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T09:00:27Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.35,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T09:00:29Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.35,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T09:00:35Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1797170400,
+      "seven_day_resets": 1797256800
     }
   ],
   "days": [
@@ -88687,6 +88741,21 @@
         },
         {
           "account": "C",
+          "project": "FG-CollectShop/fg-collect-core",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "sticky_note_read",
+          "tokens_in": 108,
+          "tokens_out": 5060,
+          "cache_read": 53339,
+          "cache_write": 26697,
+          "jobs": 6,
+          "sessions": 0,
+          "cost_usd": 0.0841
+        },
+        {
+          "account": "C",
           "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
           "category": "maintenance",
           "cost_center": "rnd",
@@ -88708,9 +88777,9 @@
     "from": "2026-12-07",
     "to": "2026-12-13",
     "totals": {
-      "jobs": 9534,
-      "load": 255142782,
-      "output": 21444304,
+      "jobs": 9540,
+      "load": 255206895,
+      "output": 21449364,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -88741,8 +88810,8 @@
         "avg_cache_write": 11833,
         "avg_duration_s": 23.5,
         "load": 79976566,
-        "load_share": 0.3135,
-        "output_share": 0.4305
+        "load_share": 0.3134,
+        "output_share": 0.4304
       },
       {
         "source": "grading-predictor",
@@ -88770,7 +88839,7 @@
         "avg_cache_write": 2217,
         "avg_duration_s": 9.5,
         "load": 37550989,
-        "load_share": 0.1472,
+        "load_share": 0.1471,
         "output_share": 0.2228
       },
       {
@@ -88828,7 +88897,7 @@
         "avg_cache_write": 18677,
         "avg_duration_s": 94.9,
         "load": 30125035,
-        "load_share": 0.1181,
+        "load_share": 0.118,
         "output_share": 0.0334
       },
       {
@@ -88916,7 +88985,7 @@
         "avg_duration_s": 7.6,
         "load": 15116527,
         "load_share": 0.0592,
-        "output_share": 0.0451
+        "output_share": 0.045
       },
       {
         "source": "lot-eval",
@@ -89177,7 +89246,7 @@
         "avg_duration_s": 101.5,
         "load": 861418,
         "load_share": 0.0034,
-        "output_share": 0.0067
+        "output_share": 0.0066
       },
       {
         "source": "polyedge",
@@ -89410,6 +89479,35 @@
         "load": 79251,
         "load_share": 0.0003,
         "output_share": 0.0001
+      },
+      {
+        "source": "fg-collect",
+        "purpose": "sticky_note_read",
+        "project": "FG-CollectShop/fg-collect-core",
+        "jobs": 6,
+        "per_day": 0.9,
+        "peak_day": 6,
+        "prev_jobs": 0,
+        "expected_per_day": null,
+        "ok": 6,
+        "released": 0,
+        "paused": 0,
+        "failed": 0,
+        "hashed": 6,
+        "duplicates": 0,
+        "model": "claude-haiku-4-5",
+        "effort": "low",
+        "open_weight_share": 0.0,
+        "avg_turns": 3.0,
+        "avg_images": 1.0,
+        "avg_input": 18,
+        "avg_output": 843,
+        "avg_cache_read": 8890,
+        "avg_cache_write": 4450,
+        "avg_duration_s": 9.5,
+        "load": 64113,
+        "load_share": 0.0003,
+        "output_share": 0.0002
       },
       {
         "source": "fg-collect",
