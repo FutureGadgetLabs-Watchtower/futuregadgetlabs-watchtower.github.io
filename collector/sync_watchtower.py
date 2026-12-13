@@ -1405,9 +1405,9 @@ SUBS_DEFAULTS: dict[str, Any] = {
     "expected_per_day": {},
 }
 # Bump when the fields kept from worker ledgers change: the stored copy is then rebuilt from the containers' ledgers.
-LEDGER_KEEP_VERSION = 2
+LEDGER_KEEP_VERSION = 3
 LEDGER_KEEP = ("ts", "account", "source", "project", "category", "purpose", "model", "model_requested", "effort", "provider",
-               "tokens", "cost_usd", "duration_s", "turns", "images", "status")
+               "tokens", "cost_usd", "duration_s", "turns", "images", "status", "input_hash")
 CATEGORIES = ("development", "workflow", "maintenance")
 
 # Runs on a worker container: reads its account's usage meter with one tiny Haiku call. Returns the account's
@@ -1523,6 +1523,8 @@ def efficiency_report(ledger: list[dict], samples: list[dict], scfg: dict, tz: Z
     for (src, purpose), rs in cur.items():
         per_day = Counter(r["_day"] for r in rs)
         status = Counter(r.get("status") or "?" for r in rs)
+        hashed = [r["input_hash"] for r in rs if r.get("input_hash") and r.get("status") == "ok"]
+        dupes = len(hashed) - len(set(hashed))
         models = Counter(str(r.get("model_requested") or "?") for r in rs)
         load = sum(job_load(r) for r in rs)
         purposes.append({
@@ -1531,8 +1533,9 @@ def efficiency_report(ledger: list[dict], samples: list[dict], scfg: dict, tz: Z
             "jobs": len(rs), "per_day": round(len(rs) / win, 1), "peak_day": max(per_day.values()),
             "prev_jobs": prev.get((src, purpose), 0),
             "expected_per_day": scfg["expected_per_day"].get(f"{src}/{purpose}"),
-            "ok": status.get("ok", 0), "released": status.get("released", 0),
-            "failed": sum(v for k, v in status.items() if k not in ("ok", "released")),
+            "ok": status.get("ok", 0), "released": status.get("released", 0), "paused": status.get("paused", 0),
+            "failed": sum(v for k, v in status.items() if k not in ("ok", "released", "paused")),
+            "hashed": len(hashed), "duplicates": dupes,
             "model": models.most_common(1)[0][0], "effort": Counter(str(r.get("effort") or "") for r in rs).most_common(1)[0][0],
             "open_weight_share": round(sum(model_weight(r) == 0 for r in rs) / len(rs), 3),
             "avg_turns": round(avg(rs, lambda r: r.get("turns")), 1), "avg_images": round(avg(rs, lambda r: r.get("images")), 1),
@@ -1592,11 +1595,19 @@ def efficiency_report(ledger: list[dict], samples: list[dict], scfg: dict, tz: Z
                 f"{p['released']} of {n} jobs were handed back because the account hit a limit.",
                 "Schedule it away from the busiest hours, lower its volume, or move it to the cheap path.")
         if n >= 10 and p["failed"] / n >= 0.05:
-            wasted = sum(job_load(r) for r in cur[(p["source"], p["purpose"])] if r.get("status") not in ("ok", "released"))
+            wasted = sum(job_load(r) for r in cur[(p["source"], p["purpose"])] if r.get("status") not in ("ok", "released", "paused"))
             add("failures", "medium", p, f"{name} fails {p['failed'] / n:.0%} of the time",
                 f"{p['failed']} of {n} jobs failed or timed out after using tokens.",
                 "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
                 wasted)
+        if p["hashed"] >= 20 and p["duplicates"] / p["hashed"] >= 0.05:
+            add("duplicates", "high" if p["duplicates"] / p["hashed"] >= 0.2 else "medium", p,
+                f"{name} repeats identical jobs",
+                f"{p['duplicates']} of {p['hashed']} fingerprinted jobs had exactly the same input (prompt, schema, model "
+                "and images) as an earlier one.",
+                "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; "
+                "or ask for a worker-side result cache for this purpose.",
+                p["duplicates"] * p["load"] / n)
         if claude_jobs >= 50 and w == 1.0 and p["avg_images"] == 0 and p["ok"] / n >= 0.95:
             add("cheap_candidate", "medium", p, f"Try {name} on the open-weight path",
                 f"{n} text-only Haiku jobs with a {p['ok'] / n:.0%} success rate: a good fit for a free or cheap model.",

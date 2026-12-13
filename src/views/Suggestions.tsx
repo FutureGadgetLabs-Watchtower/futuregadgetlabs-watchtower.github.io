@@ -101,7 +101,7 @@ export function Suggestions() {
           <table className="w-full text-sm">
             <thead className="bg-panel">
               <tr className="border-b border-line text-left">
-                {['App · purpose', 'Model', 'Jobs/day', 'Peak', 'Expected', 'Turns', 'Images', 'Output/job', 'Fresh in/job', 'Load', 'OK'].map((h) => (
+                {['App · purpose', 'Model', 'Jobs/day', 'Peak', 'Expected', 'Turns', 'Images', 'Output/job', 'Fresh in/job', 'Load', 'OK', 'Dupes'].map((h) => (
                   <th key={h} className="label whitespace-nowrap px-3 py-2 font-normal">{h}</th>
                 ))}
               </tr>
@@ -127,6 +127,9 @@ export function Suggestions() {
                     <td className="px-3 py-1.5 font-mono tnum">{compact(p.avg_input + p.avg_cache_write)}</td>
                     <td className="px-3 py-1.5 font-mono tnum">{pct(p.load_share, p.load_share < 0.01 ? 1 : 0)}</td>
                     <td className="px-3 py-1.5 font-mono tnum">{pct(p.ok / p.jobs)}</td>
+                    <td className="px-3 py-1.5 font-mono tnum" title="identical inputs among fingerprinted jobs">
+                      {p.hashed ? pct((p.duplicates ?? 0) / p.hashed) : '—'}
+                    </td>
                   </tr>
                 )
               })}

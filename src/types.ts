@@ -211,7 +211,10 @@ export interface EfficiencyPurpose {
   expected_per_day: number | null
   ok: number
   released: number
+  paused?: number
   failed: number
+  hashed?: number
+  duplicates?: number
   model: string
   effort: string
   open_weight_share: number
