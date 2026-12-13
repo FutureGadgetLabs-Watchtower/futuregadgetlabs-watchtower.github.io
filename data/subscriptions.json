@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T04:45:34Z",
+  "generated_at": "2026-12-13T05:00:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-13T04:45:35Z",
-    "duration_ms": 1001,
+    "run_id": "2026-12-13T05:00:41Z",
+    "duration_ms": 2424,
     "mock": false
   },
   "method": {
@@ -81618,6 +81618,78 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:46:06Z",
+      "account": "C",
+      "five_hour": 0.82,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:46:07Z",
+      "account": "C",
+      "five_hour": 0.82,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:46:39Z",
+      "account": "C",
+      "five_hour": 0.82,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:47:35Z",
+      "account": "C",
+      "five_hour": 0.84,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:48:07Z",
+      "account": "C",
+      "five_hour": 0.85,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:49:07Z",
+      "account": "C",
+      "five_hour": 0.87,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T04:49:09Z",
+      "account": "C",
+      "five_hour": 0.87,
+      "seven_day": 0.33,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-13T05:00:39Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1797156000,
+      "seven_day_resets": 1797256800
     }
   ],
   "days": [
@@ -88261,10 +88333,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 224,
-          "tokens_out": 104174,
-          "cache_read": 87742577,
-          "cache_write": 2552703,
+          "tokens_in": 274,
+          "tokens_out": 138126,
+          "cache_read": 109497779,
+          "cache_write": 2599863,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -88306,10 +88378,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 352,
-          "tokens_out": 187103,
-          "cache_read": 29538845,
-          "cache_write": 1585225,
+          "tokens_in": 382,
+          "tokens_out": 201564,
+          "cache_read": 32033608,
+          "cache_write": 1604940,
           "jobs": 0,
           "sessions": 2,
           "cost_usd": 0.0
@@ -88381,13 +88453,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "outline_check",
-          "tokens_in": 4554,
-          "tokens_out": 881851,
-          "cache_read": 10594816,
-          "cache_write": 1293635,
-          "jobs": 616,
+          "tokens_in": 4570,
+          "tokens_out": 883722,
+          "cache_read": 10620294,
+          "cache_write": 1308472,
+          "jobs": 618,
           "sessions": 0,
-          "cost_usd": 0.8061
+          "cost_usd": 0.8102
         },
         {
           "account": "C",
@@ -88411,13 +88483,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "card_check",
-          "tokens_in": 3512,
-          "tokens_out": 516888,
-          "cache_read": 10943087,
-          "cache_write": 5252426,
-          "jobs": 458,
+          "tokens_in": 3560,
+          "tokens_out": 522448,
+          "cache_read": 11063647,
+          "cache_write": 5282136,
+          "jobs": 464,
           "sessions": 0,
-          "cost_usd": 1.4187
+          "cost_usd": 1.4286
         },
         {
           "account": "C",
@@ -88495,16 +88567,36 @@
           "cost_usd": 0.3057
         }
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "rows": [
+        {
+          "account": "C",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 2,
+          "tokens_out": 794,
+          "cache_read": 966053,
+          "cache_write": 245,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        }
+      ]
     }
   ],
   "efficiency": {
     "window_days": 7,
-    "from": "2026-12-06",
-    "to": "2026-12-12",
+    "from": "2026-12-07",
+    "to": "2026-12-13",
     "totals": {
-      "jobs": 9526,
-      "load": 255035275,
-      "output": 21436873,
+      "jobs": 9534,
+      "load": 255142782,
+      "output": 21444304,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -88535,23 +88627,23 @@
         "avg_cache_write": 11833,
         "avg_duration_s": 23.5,
         "load": 79976566,
-        "load_share": 0.3136,
-        "output_share": 0.4306
+        "load_share": 0.3135,
+        "output_share": 0.4305
       },
       {
         "source": "grading-predictor",
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 3037,
-        "per_day": 433.9,
+        "jobs": 3039,
+        "per_day": 434.1,
         "peak_day": 998,
         "prev_jobs": 0,
         "expected_per_day": 1000,
-        "ok": 3034,
+        "ok": 3036,
         "released": 3,
         "paused": 0,
         "failed": 0,
-        "hashed": 0,
+        "hashed": 2,
         "duplicates": 0,
         "model": "haiku",
         "effort": "low",
@@ -88559,28 +88651,28 @@
         "avg_turns": 3.9,
         "avg_images": 1.0,
         "avg_input": 7,
-        "avg_output": 1573,
-        "avg_cache_read": 17168,
-        "avg_cache_write": 2213,
+        "avg_output": 1572,
+        "avg_cache_read": 17165,
+        "avg_cache_write": 2217,
         "avg_duration_s": 9.5,
-        "load": 37520524,
-        "load_share": 0.1471,
+        "load": 37550989,
+        "load_share": 0.1472,
         "output_share": 0.2228
       },
       {
         "source": "grading-predictor",
         "purpose": "card_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 1565,
-        "per_day": 223.6,
+        "jobs": 1571,
+        "per_day": 224.4,
         "peak_day": 600,
         "prev_jobs": 0,
         "expected_per_day": null,
-        "ok": 1559,
+        "ok": 1565,
         "released": 6,
         "paused": 0,
         "failed": 0,
-        "hashed": 42,
+        "hashed": 48,
         "duplicates": 1,
         "model": "haiku",
         "effort": "low",
@@ -88588,13 +88680,13 @@
         "avg_turns": 7.3,
         "avg_images": 2.8,
         "avg_input": 8,
-        "avg_output": 1106,
-        "avg_cache_read": 23259,
-        "avg_cache_write": 11022,
+        "avg_output": 1105,
+        "avg_cache_read": 23247,
+        "avg_cache_write": 10999,
         "avg_duration_s": 7.8,
-        "load": 33868872,
-        "load_share": 0.1328,
-        "output_share": 0.0807
+        "load": 33945913,
+        "load_share": 0.133,
+        "output_share": 0.081
       },
       {
         "source": "fg-crypto",
@@ -88651,7 +88743,7 @@
         "avg_cache_write": 7844,
         "avg_duration_s": 8.0,
         "load": 15728822,
-        "load_share": 0.0617,
+        "load_share": 0.0616,
         "output_share": 0.0493
       },
       {
@@ -88709,7 +88801,7 @@
         "avg_cache_write": 7375,
         "avg_duration_s": 7.6,
         "load": 15116527,
-        "load_share": 0.0593,
+        "load_share": 0.0592,
         "output_share": 0.0451
       },
       {
@@ -88854,7 +88946,7 @@
         "avg_cache_write": 36774,
         "avg_duration_s": 25.2,
         "load": 1875185,
-        "load_share": 0.0074,
+        "load_share": 0.0073,
         "output_share": 0.0015
       },
       {
@@ -89245,7 +89337,7 @@
         "title": "Trim the output of grading-predictor · condition_check",
         "detail": "Averages 5,290 output tokens a job, 43% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1468
+        "saving_share": 0.1467
       },
       {
         "rule": "fresh_input",
@@ -89276,7 +89368,7 @@
         "purpose": null,
         "project": null,
         "title": "Account A ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Sun Dec 6 23:13 until Mon Dec 7 11:45; and from Thu Dec 10 01:14, still full; resets about Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Mon Dec 7 00:15 until Mon Dec 7 11:45; and from Thu Dec 10 01:14, still full; resets about Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 31%, grading-predictor · outline_check 15%, grading-predictor · card_check 13%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
@@ -89286,8 +89378,8 @@
         "source": null,
         "purpose": null,
         "project": null,
-        "title": "Account B ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Sun Dec 6 23:13 until Mon Dec 7 00:15; and from Thu Dec 10 11:36, still full; resets about Mon Dec 14 00:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "title": "Account B ran out of its weekly limit",
+        "detail": "At 95% or more from Thu Dec 10 11:36, still full; resets about Mon Dec 14 00:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 31%, grading-predictor · outline_check 15%, grading-predictor · card_check 13%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
@@ -89342,7 +89434,7 @@
         "purpose": "card_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
         "title": "Read all images of grading-predictor · card_check in one turn",
-        "detail": "2.8 images take 7.3 turns on average, and every turn re-reads the whole context (23,259 cache-read tokens a job).",
+        "detail": "2.8 images take 7.3 turns on average, and every turn re-reads the whole context (23,247 cache-read tokens a job).",
         "action": "Tell the model to open every image with parallel Read calls in its first turn, and send images no larger than the task needs (about 1000 px on the long side is plenty for most checks).",
         "saving_share": 0.0084
       },
@@ -89355,7 +89447,7 @@
         "title": "Read all images of grading-predictor · grade_check in one turn",
         "detail": "2.8 images take 6.0 turns on average, and every turn re-reads the whole context (20,400 cache-read tokens a job).",
         "action": "Tell the model to open every image with parallel Read calls in its first turn, and send images no larger than the task needs (about 1000 px on the long side is plenty for most checks).",
-        "saving_share": 0.0037
+        "saving_share": 0.0036
       },
       {
         "rule": "image_turns",
