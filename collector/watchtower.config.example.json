@@ -328,5 +328,16 @@
       "grading-predictor/photo_pick": 150
     },
     "efficiency_days": 7
+  },
+  "health": {
+    "backups": [
+      {
+        "id": "example-db",
+        "name": "example databases",
+        "path": "/path/to/last-run.json",
+        "max_age_hours": 48
+      }
+    ],
+    "telemetry_dir": "~/.local/state/fgl-watchtower/nodes"
   }
 }

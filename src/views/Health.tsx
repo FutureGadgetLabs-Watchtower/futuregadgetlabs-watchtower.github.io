@@ -3,6 +3,7 @@ import { health, orgs } from '../data'
 import { effectiveStatus, streak, timeAgo } from '../lib/format'
 import type { DisplayStatus, Service } from '../types'
 import { Bar, OrgTag, PageHead, Panel, Select, StatusBadge, statusDot } from '../components/ui'
+import { Infra } from './Infra'
 
 const ORDER: DisplayStatus[] = ['OFFLINE', 'DEGRADED', 'STALE', 'ONLINE']
 const KIND_LABEL: Record<Service['kind'], string> = {
@@ -74,6 +75,8 @@ export function Health({ now }: { now: number }) {
           </button>
         ))}
       </div>
+
+      <Infra />
 
       <div className="mt-5 grid gap-3 lg:grid-cols-2">
         {health.nodes.map((n) => (
