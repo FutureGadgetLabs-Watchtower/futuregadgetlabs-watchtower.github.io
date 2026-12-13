@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T04:00:31Z",
+  "generated_at": "2026-12-13T04:15:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-13T04:00:31Z",
-    "duration_ms": 30000,
+    "run_id": "2026-12-13T04:15:41Z",
+    "duration_ms": 37457,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 1173,
-    "total_sets": 1195,
+    "total_sets": 1200,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1416,
+    "merge_commits": 1421,
     "bot_commits": 201,
-    "automated_commits": 1591,
+    "automated_commits": 1592,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -13330,7 +13330,7 @@
           "senior_high": 148.0,
           "judged": 3,
           "written": 3777,
-          "reworked": 125
+          "reworked": 126
         },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 3,
@@ -15746,7 +15746,7 @@
           "senior_high": 50.0,
           "judged": 1,
           "written": 1875,
-          "reworked": 30
+          "reworked": 32
         },
         "FG-CollectLabs/market-tracker-frontend": {
           "commits": 4,
@@ -15941,7 +15941,7 @@
           "senior_high": 50.0,
           "judged": 1,
           "written": 2046,
-          "reworked": 49
+          "reworked": 156
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 8,
@@ -16302,7 +16302,7 @@
           "senior_high": 24.0,
           "judged": 1,
           "written": 465,
-          "reworked": 9
+          "reworked": 18
         },
         "FutureGadgetLabs-Watchtower/fgl-ai-worker": {
           "commits": 9,
@@ -16321,7 +16321,7 @@
           "senior_high": 32.5,
           "judged": 2,
           "written": 1058,
-          "reworked": 59
+          "reworked": 66
         },
         "FG-PolyLabs/polycompute-data": {
           "commits": 1,
@@ -16440,7 +16440,7 @@
           "senior_high": 16.0,
           "judged": 1,
           "written": 276,
-          "reworked": 0
+          "reworked": 11
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 13,
@@ -16725,7 +16725,7 @@
           "senior_high": 13.0,
           "judged": 1,
           "written": 177,
-          "reworked": 0
+          "reworked": 2
         }
       }
     },
@@ -16825,7 +16825,7 @@
           "senior_high": 34.0,
           "judged": 1,
           "written": 713,
-          "reworked": 12
+          "reworked": 13
         },
         "FG-PolyLabs/polyedge": {
           "commits": 2,
@@ -16863,7 +16863,7 @@
           "senior_high": 13.0,
           "judged": 1,
           "written": 243,
-          "reworked": 0
+          "reworked": 5
         }
       }
     },
@@ -16971,22 +16971,22 @@
       "date": "2026-12-12",
       "by_project": {
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
-          "commits": 1,
-          "additions": 4,
-          "deletions": 1,
-          "claude": 1,
-          "hours": 0.13,
-          "prs": 1,
-          "code": 5,
+          "commits": 3,
+          "additions": 32,
+          "deletions": 14,
+          "claude": 3,
+          "hours": 0.39,
+          "prs": 2,
+          "code": 46,
           "docs": 0,
           "tests": 0,
-          "sets": 1,
+          "sets": 2,
           "unclassified": 0,
           "senior": 1.5,
           "senior_low": 0.5,
           "senior_high": 3.0,
           "judged": 1,
-          "written": 4,
+          "written": 32,
           "reworked": 0
         },
         "FG-CollectShop/fg-collect-admin": {
@@ -16994,7 +16994,7 @@
           "additions": 186,
           "deletions": 83,
           "claude": 4,
-          "hours": 0.56,
+          "hours": 0.48,
           "prs": 4,
           "code": 269,
           "docs": 0,
@@ -17013,7 +17013,7 @@
           "additions": 239,
           "deletions": 17,
           "claude": 3,
-          "hours": 0.43,
+          "hours": 0.35,
           "prs": 3,
           "code": 256,
           "docs": 0,
@@ -17032,7 +17032,7 @@
           "additions": 404,
           "deletions": 0,
           "claude": 1,
-          "hours": 0.18,
+          "hours": 0.09,
           "prs": 1,
           "code": 404,
           "docs": 0,
@@ -17051,7 +17051,7 @@
           "additions": 780,
           "deletions": 0,
           "claude": 1,
-          "hours": 0.18,
+          "hours": 0.09,
           "prs": 1,
           "code": 780,
           "docs": 0,
@@ -17063,6 +17063,82 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 390,
+          "reworked": 0
+        },
+        "FG-CollectLabs/grading-predictor-backend": {
+          "commits": 3,
+          "additions": 928,
+          "deletions": 167,
+          "claude": 3,
+          "hours": 0.28,
+          "prs": 1,
+          "code": 1052,
+          "docs": 43,
+          "tests": 326,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 726,
+          "reworked": 2
+        },
+        "FG-CryptoLabs/fg-crypto-portfolio": {
+          "commits": 1,
+          "additions": 910,
+          "deletions": 14,
+          "claude": 1,
+          "hours": 0.09,
+          "prs": 2,
+          "code": 876,
+          "docs": 48,
+          "tests": 279,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 625,
+          "reworked": 0
+        },
+        "FG-CollectLabs/grading-predictor-frontend": {
+          "commits": 1,
+          "additions": 105,
+          "deletions": 23,
+          "claude": 1,
+          "hours": 0.09,
+          "prs": 1,
+          "code": 128,
+          "docs": 0,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 91,
+          "reworked": 0
+        },
+        "FutureGadgetLabs-Watchtower/fgl-ai-worker": {
+          "commits": 2,
+          "additions": 200,
+          "deletions": 25,
+          "claude": 2,
+          "hours": 0.26,
+          "prs": 0,
+          "code": 195,
+          "docs": 30,
+          "tests": 31,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 148,
           "reworked": 0
         }
       }
