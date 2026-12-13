@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-13T16:00:32Z",
+  "generated_at": "2026-12-13T16:15:32Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-13T16:00:32Z",
-    "duration_ms": 30437,
+    "run_id": "2026-12-13T16:15:32Z",
+    "duration_ms": 31044,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 1186,
-    "total_sets": 1206,
+    "total_sets": 1207,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1432,
+    "merge_commits": 1433,
     "bot_commits": 201,
-    "automated_commits": 1639,
+    "automated_commits": 1640,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -17025,7 +17025,7 @@
           "senior_high": 54.0,
           "judged": 3,
           "written": 741,
-          "reworked": 5
+          "reworked": 13
         },
         "FG-CollectLabs/market-tracker-frontend": {
           "commits": 3,
@@ -17147,22 +17147,22 @@
       "date": "2026-12-13",
       "by_project": {
         "FG-CollectShop/fg-collect-core": {
-          "commits": 3,
-          "additions": 1625,
-          "deletions": 29,
-          "claude": 3,
-          "hours": 0.4,
-          "prs": 3,
-          "code": 1654,
+          "commits": 5,
+          "additions": 2509,
+          "deletions": 39,
+          "claude": 5,
+          "hours": 0.71,
+          "prs": 5,
+          "code": 2548,
           "docs": 0,
-          "tests": 336,
+          "tests": 522,
           "sets": 1,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 1067,
+          "written": 1684,
           "reworked": 6
         },
         "FG-CollectShop/fg-collect-admin": {
@@ -17170,7 +17170,7 @@
           "additions": 342,
           "deletions": 5,
           "claude": 2,
-          "hours": 0.33,
+          "hours": 0.32,
           "prs": 2,
           "code": 347,
           "docs": 0,
@@ -17182,6 +17182,25 @@
           "senior_high": 0.0,
           "judged": 0,
           "written": 278,
+          "reworked": 0
+        },
+        "FG-CollectShop/fg-collect-infra": {
+          "commits": 1,
+          "additions": 37,
+          "deletions": 0,
+          "claude": 1,
+          "hours": 0.16,
+          "prs": 1,
+          "code": 4,
+          "docs": 33,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 4,
           "reworked": 0
         }
       }
