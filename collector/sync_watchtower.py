@@ -1028,6 +1028,271 @@ def pve_nodes(cfg: Config) -> list[dict]:
     return sorted(out, key=lambda x: x["id"])
 
 
+# ---------------------------------------------------------------------------------------------
+# Infrastructure health: Proxmox API, node telemetry, app hosts, backups, alerts
+# ---------------------------------------------------------------------------------------------
+
+HEALTH_DEFAULTS = {
+    "telemetry_dir": "~/.local/state/fgl-watchtower/nodes",  # where receive-telemetry.sh stores each node's JSON
+    "telemetry_stale_minutes": 15,
+    "thin_data_warn": 80, "thin_data_crit": 90, "thin_meta_warn": 70, "thin_meta_crit": 90, "overcommit_warn": 1.2,
+    "storage_warn": 80, "storage_crit": 90,
+    "root_warn": 80, "root_crit": 90, "trim_gap_warn": 25,
+    "guest_mem_warn": 95, "node_mem_warn": 90, "node_swap_warn": 50, "node_cpu_warn": 90, "node_root_warn": 85,
+    "docker_reclaimable_warn_gb": 10, "wal_warn_gb": 4,
+    "event_hours": 24,  # OOM kills and unexpected restarts stay flagged this long
+    # [{"id": "fg-collect-db", "name": "fg-collect databases", "path": "/mnt/.../last-run.json", "max_age_hours": 48}]
+    "backups": [],
+}
+PRIVATE_IP = re.compile(r"\b(10\.\d{1,3}|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b")
+EMAILISH = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+")
+
+
+def scrub(text: Any, limit: int = 300) -> str:
+    """Free text that may end up in public data/: no private addresses or emails."""
+    return EMAILISH.sub("<redacted>", PRIVATE_IP.sub("<lan>", str(text or "")))[:limit]
+
+
+def pve_resources(cfg: Config) -> list[dict]:
+    """/cluster/resources (nodes, guests, storage) from the API token, else pvesh. [] when neither works."""
+    if cfg.pve_api_url and cfg.pve_token_id:
+        ctx = None if cfg.pve_verify_tls else ssl._create_unverified_context()
+        hdr = {"Authorization": f"PVEAPIToken={cfg.pve_token_id}={cfg.pve_token_secret}"}
+        return http_json(f"{cfg.pve_api_url.rstrip('/')}/cluster/resources", headers=hdr, context=ctx)["data"]
+    try:
+        return json.loads(subprocess.run(["pvesh", "get", "/cluster/resources", "--output-format", "json"],
+                                         capture_output=True, text=True, check=True, timeout=30).stdout)
+    except (FileNotFoundError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return []
+
+
+def read_backup(b: dict, now: dt.datetime) -> dict:
+    out = {"id": b["id"], "name": b.get("name", b["id"]), "max_age_hours": b.get("max_age_hours", 48),
+           "ok": None, "at": None, "age_hours": None, "error": None, "files": [], "problem": None}
+    try:
+        d = json.loads(Path(os.path.expanduser(b["path"])).read_text())
+    except FileNotFoundError:
+        out["problem"] = "result file is missing"
+        return out
+    except (OSError, ValueError) as e:
+        out["problem"] = f"result file unreadable: {type(e).__name__}"
+        return out
+    out.update(ok=bool(d.get("ok")), at=d.get("at"), error=scrub(d.get("error")) if d.get("error") else None,
+               files=[{"name": scrub(f.get("name"), 40), "bytes": f.get("bytes")} for f in d.get("files") or []])
+    try:
+        age_h = (now - parse_iso(d["at"])).total_seconds() / 3600
+    except (KeyError, TypeError, ValueError):
+        age_h = None
+    out["age_hours"] = round(age_h, 1) if age_h is not None else None
+    if not out["ok"]:
+        out["problem"] = f"last run failed: {out['error'] or 'no error given'}"
+    elif age_h is None or age_h > out["max_age_hours"]:
+        out["problem"] = f"last successful run is {age_h:.0f} h old" if age_h is not None else "no run time recorded"
+    return out
+
+
+def infra_health(cfg: Config, now: dt.datetime, extra_alerts: list[dict] | None = None) -> dict:
+    """Storage, guests, app hosts and backups, with alerts by the thresholds in HEALTH_DEFAULTS."""
+    h = {**HEALTH_DEFAULTS, **cfg.targets.get("health", {})}
+    state_path = cfg.state_dir / "health_infra_state.json"
+    st = read_json(state_path, {}) or {}
+    alerts: list[dict] = list(extra_alerts or [])
+
+    def alert(aid, level, title, detail=""):
+        alerts.append({"id": aid, "level": level, "title": title, "detail": detail})
+
+    # Proxmox API: nodes, guests, storage.
+    try:
+        res = pve_resources(cfg)
+        api_ok = bool(res)
+    except Exception as e:  # noqa: BLE001
+        log.warning("health: proxmox API failed: %s", e)
+        res, api_ok = [], False
+    gb = 1024 ** 3
+    nodes, guests, storage = [], [], []
+    for r in res:
+        if r.get("type") == "node":
+            mem = r.get("mem", 0) / max(1, r.get("maxmem", 1))
+            nodes.append({"node": r["node"], "status": r.get("status"), "cpu_pct": round(r.get("cpu", 0) * 100, 1),
+                          "maxcpu": r.get("maxcpu"), "mem_pct": round(mem * 100, 1), "mem_total_gb": round(r.get("maxmem", 0) / gb),
+                          "root_pct": round(100 * r.get("disk", 0) / max(1, r.get("maxdisk", 1)), 1),
+                          "uptime_days": int(r.get("uptime", 0) // 86400)})
+        elif r.get("type") in ("lxc", "qemu"):
+            guests.append({"vmid": str(r.get("vmid")), "name": r.get("name"), "kind": r["type"], "node": r.get("node"),
+                           "status": r.get("status"), "uptime": r.get("uptime", 0), "cpu_pct": round(r.get("cpu", 0) * 100, 1),
+                           "cores": r.get("maxcpu"), "mem_pct": round(100 * r.get("mem", 0) / max(1, r.get("maxmem", 1)), 1),
+                           "mem_gb": round(r.get("maxmem", 0) / gb, 1)})
+        elif r.get("type") == "storage":
+            storage.append({"node": r.get("node"), "storage": r.get("storage"), "type": r.get("plugintype"),
+                            "status": r.get("status"), "shared": bool(r.get("shared")),
+                            "used_pct": round(100 * r.get("disk", 0) / r["maxdisk"], 1) if r.get("maxdisk") else None,
+                            "total_gb": round(r.get("maxdisk", 0) / gb)})
+    if not api_ok:
+        alert("pve-api", "warn", "Proxmox API not reachable", "Node, guest and storage stats are missing; set PVE_API_URL and a PVEAuditor token.")
+    for n in nodes:
+        alloc = sum(g["mem_gb"] for g in guests if g["node"] == n["node"] and g["status"] == "running")
+        n["guest_mem_alloc_pct"] = round(100 * alloc / max(1, n["mem_total_gb"]), 0)
+        n["guest_cores_alloc"] = sum(g["cores"] or 0 for g in guests if g["node"] == n["node"] and g["status"] == "running")
+        if n["status"] != "online":
+            alert(f"node-{n['node']}", "critical", f"{n['node']} is {n['status']}")
+            continue
+        if n["mem_pct"] >= h["node_mem_warn"]:
+            alert(f"node-mem-{n['node']}", "warn", f"{n['node']} memory at {n['mem_pct']:.0f}%")
+        if n["cpu_pct"] >= h["node_cpu_warn"]:
+            alert(f"node-cpu-{n['node']}", "warn", f"{n['node']} CPU at {n['cpu_pct']:.0f}%")
+        if n["root_pct"] >= h["node_root_warn"]:
+            alert(f"node-root-{n['node']}", "warn", f"{n['node']} root filesystem at {n['root_pct']:.0f}%")
+    for s_ in storage:
+        sid = f"storage-{s_['node']}-{s_['storage']}"
+        if s_["status"] != "available":
+            alert(sid, "critical", f"{s_['storage']} on {s_['node']} is {s_['status'] or 'unavailable'}",
+                  "Shared storage (NFS) not mounted or unreachable." if s_["shared"] else "")
+        elif s_["used_pct"] is not None and s_["type"] != "lvmthin":  # thin pools are judged by Data% below
+            lvl = "critical" if s_["used_pct"] >= h["storage_crit"] else "warn" if s_["used_pct"] >= h["storage_warn"] else None
+            if lvl:
+                alert(sid, lvl, f"{s_['storage']} on {s_['node']} at {s_['used_pct']:.0f}%")
+
+    # Guests: unexpected restarts and stops, memory at the limit (events stay flagged for event_hours).
+    events = [e for e in st.get("events", []) if (now - parse_iso(e["t"])).total_seconds() < h["event_hours"] * 3600]
+    prev = st.get("guests", {})
+    for g in guests:
+        p_ = prev.get(g["vmid"])
+        if p_ and p_["status"] == "running" and g["status"] == "running" and g["uptime"] < p_["uptime"]:
+            events.append({"t": iso(now), "vmid": g["vmid"], "kind": "restart", "name": g["name"]})
+        if p_ and p_["status"] == "running" and g["status"] != "running":
+            events.append({"t": iso(now), "vmid": g["vmid"], "kind": "stopped", "name": g["name"]})
+        if g["status"] == "running" and g["mem_pct"] >= h["guest_mem_warn"]:
+            alert(f"guest-mem-{g['vmid']}", "warn", f"CT {g['vmid']} {g['name']} memory at {g['mem_pct']:.0f}% of its limit")
+    if guests:
+        st["guests"] = {g["vmid"]: {"status": g["status"], "uptime": g["uptime"]} for g in guests}
+
+    # Node telemetry (thin pools, VG free, per-CT root state, OOM kills, Docker, Postgres).
+    tdir = Path(os.path.expanduser(h["telemetry_dir"]))
+    telemetry, pools, cts, docker_hosts = [], [], [], []
+    for f in sorted(tdir.glob("*.json")) if tdir.is_dir() else []:
+        try:
+            d = json.loads(f.read_text())
+        except (OSError, ValueError):
+            continue
+        age_min = (now.timestamp() - (d.get("ts") or 0)) / 60
+        telemetry.append({"node": f.stem, "age_minutes": round(age_min, 1), "last_fstrim": d.get("last_fstrim"),
+                          "volume_groups": [{"vg": v["vg"], "free_gb": round((v.get("free") or 0) / gb, 1),
+                                             "size_gb": round((v.get("size") or 0) / gb, 1)} for v in d.get("volume_groups", [])]})
+        if age_min > h["telemetry_stale_minutes"]:
+            alert(f"telemetry-{f.stem}", "warn", f"{f.stem} hasn't sent telemetry for {age_min:.0f} min",
+                  "Its storage and container checks are out of date. Check fgl-node-telemetry.timer on the node.")
+        for tp in d.get("thin_pools", []):
+            pool = {"node": f.stem, "pool": f"{tp['vg']}/{tp['pool']}", "size_gb": round((tp.get("size") or 0) / gb, 1),
+                    "data_pct": tp.get("data_pct"), "meta_pct": tp.get("meta_pct"), "overcommit": tp.get("overcommit")}
+            pools.append(pool)
+            pid = f"thin-{f.stem}-{tp['vg']}-{tp['pool']}"
+            dp, mp = pool["data_pct"] or 0, pool["meta_pct"] or 0
+            if dp >= h["thin_data_crit"] or mp >= h["thin_meta_crit"]:
+                alert(pid, "critical", f"Thin pool {pool['pool']} on {f.stem}: data {dp:.0f}%, meta {mp:.0f}%",
+                      "When it reaches 100%, every container on it gets write errors.")
+            elif dp >= h["thin_data_warn"] or mp >= h["thin_meta_warn"]:
+                alert(pid, "warn", f"Thin pool {pool['pool']} on {f.stem}: data {dp:.0f}%, meta {mp:.0f}%")
+            if (pool["overcommit"] or 0) > h["overcommit_warn"]:
+                alert(pid + "-overcommit", "warn", f"Thin pool {pool['pool']} on {f.stem} is overcommitted {pool['overcommit']:.2f}×",
+                      "Its volumes can grow past the pool. Move a disk or grow the pool, and trim regularly.")
+        for ct in d.get("containers", []):
+            vmid, name = ct["vmid"], next((g["name"] for g in guests if g["vmid"] == ct["vmid"]), "")
+            vols = ct.get("volumes") or []
+            thin = max((v.get("data_pct") or 0) for v in vols) if vols else None
+            row = {"node": f.stem, "vmid": vmid, "name": name, "status": ct.get("status"), "root_ro": ct.get("root_ro"),
+                   "root_used_pct": ct.get("root_used_pct"), "thin_pct": thin, "oom_kills": ct.get("oom_kills", 0)}
+            cts.append(row)
+            label = f"CT {vmid} {name}".strip()
+            if ct.get("root_ro"):
+                alert(f"ro-{vmid}", "critical", f"{label}: root filesystem is read-only", "Writes fail; check the thin pool and run fsck.")
+            ru = ct.get("root_used_pct")
+            if ru is not None:
+                lvl = "critical" if ru >= h["root_crit"] else "warn" if ru >= h["root_warn"] else None
+                if lvl:
+                    alert(f"root-{vmid}", lvl, f"{label}: root filesystem at {ru:.0f}%")
+                if thin is not None and thin - ru >= h["trim_gap_warn"]:
+                    alert(f"trim-{vmid}", "warn", f"{label} needs a trim",
+                          f"It uses {ru:.0f}% inside, but holds {thin:.0f}% of its thin volume: deleted space hasn't been returned.")
+            if ct.get("oom_kills"):
+                events.append({"t": iso(now), "vmid": vmid, "kind": "oom", "name": name, "count": ct["oom_kills"]})
+            dk = ct.get("docker")
+            if dk:
+                bad = [c for c in dk.get("containers", []) if c.get("state") == "restarting" or "unhealthy" in str(c.get("status"))]
+                rec = dk.get("df", {}).get("Images", {}).get("reclaimable") or ""
+                host = {"vmid": vmid, "name": name, "containers": len(dk.get("containers", [])), "problems":
+                        [{"name": scrub(c.get("name"), 60), "status": scrub(c.get("status"), 60)} for c in bad],
+                        "images_reclaimable": scrub(rec, 30), "dangling_images": dk.get("dangling_images"),
+                        "dangling_volumes": dk.get("dangling_volumes"),
+                        "postgres": [{k: x.get(k) for k in ("name", "running", "ready", "core_files", "wal_bytes", "db_bytes")}
+                                     for x in dk.get("postgres", [])]}
+                docker_hosts.append(host)
+                for c in bad:
+                    alert(f"docker-{vmid}-{c.get('name')}", "critical", f"{label}: container {c.get('name')} is {c.get('state')}",
+                          scrub(c.get("status")))
+                m = re.match(r"([\d.]+)\s*([KMGT]?B)", rec)
+                rec_gb = float(m.group(1)) * {"B": 1e-9, "KB": 1e-6, "MB": 1e-3, "GB": 1, "TB": 1e3}[m.group(2)] if m else 0
+                if rec_gb >= h["docker_reclaimable_warn_gb"]:
+                    alert(f"docker-images-{vmid}", "warn", f"{label}: {rec_gb:.0f} GB of reclaimable Docker images",
+                          "Prune old images after each deploy.")
+                for pg in host["postgres"]:
+                    pid = f"pg-{vmid}-{pg['name']}"
+                    if not pg.get("running") or pg.get("ready") is False:
+                        alert(pid, "critical", f"{label}: Postgres {pg['name']} is not accepting connections")
+                    if pg.get("core_files"):
+                        alert(pid + "-core", "critical", f"{label}: {pg['core_files']} core dump(s) in Postgres {pg['name']}'s data",
+                              "Postgres has been crashing; each dump fills the disk further.")
+                    if (pg.get("wal_bytes") or 0) >= h["wal_warn_gb"] * 1e9:
+                        alert(pid + "-wal", "warn", f"{label}: Postgres {pg['name']} WAL at {pg['wal_bytes'] / 1e9:.1f} GB")
+    for e in events:
+        what = {"restart": "restarted unexpectedly", "stopped": "stopped", "oom": f"had {e.get('count', 1)} OOM kill(s)"}[e["kind"]]
+        alert(f"event-{e['kind']}-{e['vmid']}", "warn", f"CT {e['vmid']} {e.get('name') or ''} {what}".replace("  ", " "),
+              f"At {e['t']}; flagged for {h['event_hours']} h.")
+    st["events"] = events
+
+    backups = [read_backup(b, now) for b in h["backups"]]
+    for b in backups:
+        if b["problem"]:
+            alert(f"backup-{b['id']}", "critical", f"Backup {b['name']}: {b['problem']}")
+
+    # One alert per id (events can repeat), worst first.
+    seen, uniq = set(), []
+    for a in alerts:
+        if a["id"] not in seen:
+            seen.add(a["id"])
+            uniq.append(a)
+    uniq.sort(key=lambda a: (a["level"] != "critical", a["id"]))
+    notify_changes(cfg, st, uniq, now)
+    write_json_atomic(state_path, st)
+    return {"api": api_ok, "alerts": uniq, "nodes": nodes, "storage": storage, "thin_pools": pools,
+            "telemetry": telemetry, "containers": cts, "guests": guests, "docker_hosts": docker_hosts, "backups": backups}
+
+
+def notify_changes(cfg: Config, st: dict, alerts: list[dict], now: dt.datetime) -> None:
+    """Post new, changed and resolved alerts to Discord (DISCORD_WEBHOOK_URL), once per change."""
+    before = st.get("alerts", {})
+    current = {a["id"]: a["level"] for a in alerts}
+    lines = []
+    for a in alerts:
+        if before.get(a["id"]) != a["level"]:
+            icon = "🔴" if a["level"] == "critical" else "🟡"
+            lines.append(f"{icon} **{a['level'].upper()}** {a['title']}" + (f"\n  {a['detail']}" if a["detail"] else ""))
+    for aid in before:
+        if aid not in current:
+            lines.append(f"✅ resolved: {st.get('titles', {}).get(aid, aid)}")
+    st["alerts"], st["titles"] = current, {a["id"]: a["title"] for a in alerts}
+    url = os.environ.get("DISCORD_WEBHOOK_URL", "")
+    if not lines or not url:
+        return
+    msg = "**Watchtower**\n" + "\n".join(lines)
+    for chunk in [msg[i:i + 1900] for i in range(0, len(msg), 1900)]:
+        req = urllib.request.Request(url, data=json.dumps({"content": chunk}).encode(), method="POST",
+                                     headers={"Content-Type": "application/json", "User-Agent": "DiscordBot (fgl-watchtower, 1)"})
+        try:
+            urllib.request.urlopen(req, timeout=15).read()
+        except Exception as e:  # noqa: BLE001 - alerts must never break the collector
+            log.warning("health: Discord post failed: %s", e)
+
+
 def collect_health(cfg: Config, started: float) -> dict:
     """Run every check and fold the result into rolling state (streaks, 30-day uptime, recent history).
 
@@ -1071,8 +1336,15 @@ def collect_health(cfg: Config, started: float) -> dict:
         nodes = []
     if not nodes:  # keep the last known node cards rather than blanking them
         nodes = (read_json(cfg.data_dir / "health.json", {}) or {}).get("nodes", [])
+    svc_alerts = [{"id": f"svc-{x['id']}", "level": "critical", "title": f"{x['name']} is offline", "detail": ""}
+                  for x in services if x["status"] == "OFFLINE"]
+    try:
+        infra = infra_health(cfg, t, svc_alerts)
+    except Exception as e:  # noqa: BLE001 - keep the service checks publishing if the infra part breaks
+        log.exception("health: infrastructure checks failed")
+        infra = {"error": scrub(e), "alerts": svc_alerts}
     return {"schema_version": SCHEMA_VERSION, "generated_at": iso(t), "collector": collector_meta(cfg, started),
-            "orgs": cfg.orgs, "nodes": nodes, "services": services}
+            "orgs": cfg.orgs, "nodes": nodes, "services": services, "infra": infra}
 
 
 # ---------------------------------------------------------------------------------------------

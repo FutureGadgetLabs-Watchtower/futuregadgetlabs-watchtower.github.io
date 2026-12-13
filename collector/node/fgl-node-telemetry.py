@@ -78,6 +78,69 @@ def oom_kills(since_s):
     return counts
 
 
+# Runs inside a container that has Docker (as root, via pct exec). Prints one JSON object. Postgres containers are
+# recognised by image name; their data directory is found from the container's mounts.
+DOCKER_PROBE = r"""
+command -v docker >/dev/null 2>&1 || { echo null; exit 0; }
+python3 - <<'PY' 2>/dev/null || echo null
+import json, subprocess, glob, os
+def sh(*a, t=30):
+    try:
+        p = subprocess.run(list(a), capture_output=True, text=True, timeout=t)
+        return p.stdout if p.returncode == 0 else ""
+    except Exception:
+        return ""
+ps = [json.loads(l) for l in sh("docker", "ps", "-a", "--format", "{{json .}}").splitlines() if l.strip()]
+conts = [{"name": c.get("Names"), "image": c.get("Image"), "state": c.get("State"), "status": c.get("Status")} for c in ps]
+df = {}
+for l in sh("docker", "system", "df", "--format", "{{json .}}").splitlines():
+    try:
+        d = json.loads(l)
+        df[d.get("Type")] = {"size": d.get("Size"), "reclaimable": d.get("Reclaimable")}
+    except ValueError:
+        pass
+dangling_images = len([x for x in sh("docker", "images", "-qf", "dangling=true").split() if x])
+dangling_volumes = len([x for x in sh("docker", "volume", "ls", "-qf", "dangling=true").split() if x])
+pg = []
+for c in ps:
+    if "postgres" not in (c.get("Image") or "").lower():
+        continue
+    name = c.get("Names")
+    info = {"name": name, "running": c.get("State") == "running"}
+    try:
+        mounts = json.loads(sh("docker", "inspect", "-f", "{{json .Mounts}}", name) or "[]")
+    except ValueError:
+        mounts = []
+    data = next((m.get("Source") for m in mounts if str(m.get("Destination", "")).startswith("/var/lib/postgresql")), None)
+    if data:
+        base = data if os.path.isdir(os.path.join(data, "pg_wal")) else os.path.join(data, "data")
+        info["core_files"] = len(glob.glob(os.path.join(base, "core*")))
+        wal = os.path.join(base, "pg_wal")
+        info["wal_bytes"] = sum(os.path.getsize(os.path.join(wal, f)) for f in os.listdir(wal)) if os.path.isdir(wal) else None
+    if info["running"]:
+        try:
+            info["ready"] = subprocess.run(["docker", "exec", name, "pg_isready", "-q"], capture_output=True, timeout=20).returncode == 0
+        except Exception:
+            info["ready"] = False
+        size = sh("docker", "exec", name, "sh", "-c",
+                  'psql -U "${POSTGRES_USER:-postgres}" -d "${POSTGRES_DB:-${POSTGRES_USER:-postgres}}" -Atc '
+                  '"select sum(pg_database_size(datname)) from pg_database"').strip()
+        info["db_bytes"] = int(size) if size.isdigit() else None
+    pg.append(info)
+print(json.dumps({"containers": conts, "df": df, "dangling_images": dangling_images,
+                  "dangling_volumes": dangling_volumes, "postgres": pg}))
+PY
+"""
+
+
+def docker_probe(vmid):
+    out = run(["pct", "exec", vmid, "--", "sh", "-c", DOCKER_PROBE], timeout=90).strip().splitlines()
+    try:
+        return json.loads(out[-1]) if out else None
+    except ValueError:
+        return None
+
+
 def containers(volumes, ooms):
     out = []
     for line in run(["pct", "list"]).splitlines()[1:]:
@@ -96,6 +159,7 @@ def containers(volumes, ooms):
                 ct["root_ro"] = "ro" in opts or any(o.startswith("emergency_ro") for o in opts)
                 if len(size_used) == 2 and size_used[0].isdigit():
                     ct["root_used_pct"] = round(100 * int(size_used[1]) / max(1, int(size_used[0])), 1)
+            ct["docker"] = docker_probe(vmid)
         out.append(ct)
     return out
 

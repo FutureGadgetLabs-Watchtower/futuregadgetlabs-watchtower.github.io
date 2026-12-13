@@ -65,6 +65,35 @@ export interface HealthData extends Envelope {
   orgs: Org[]
   nodes: PveNode[]
   services: Service[]
+  /** storage, guests, app hosts, backups and alerts (absent in older data) */
+  infra?: InfraHealth
+}
+
+export interface InfraAlert {
+  id: string
+  level: 'critical' | 'warn'
+  title: string
+  detail: string
+}
+
+export interface InfraHealth {
+  api?: boolean
+  error?: string
+  alerts: InfraAlert[]
+  nodes?: { node: string; status: string; cpu_pct: number; maxcpu: number; mem_pct: number; mem_total_gb: number; root_pct: number;
+    uptime_days: number; guest_mem_alloc_pct: number; guest_cores_alloc: number }[]
+  storage?: { node: string; storage: string; type: string; status: string; shared: boolean; used_pct: number | null; total_gb: number }[]
+  thin_pools?: { node: string; pool: string; size_gb: number; data_pct: number | null; meta_pct: number | null; overcommit: number | null }[]
+  telemetry?: { node: string; age_minutes: number; last_fstrim: number | null; volume_groups: { vg: string; free_gb: number; size_gb: number }[] }[]
+  containers?: { node: string; vmid: string; name: string; status: string; root_ro?: boolean; root_used_pct?: number | null;
+    thin_pct?: number | null; oom_kills: number }[]
+  guests?: { vmid: string; name: string; kind: string; node: string; status: string; uptime: number; cpu_pct: number; cores: number;
+    mem_pct: number; mem_gb: number }[]
+  docker_hosts?: { vmid: string; name: string; containers: number; problems: { name: string; status: string }[];
+    images_reclaimable: string; dangling_images: number; dangling_volumes: number;
+    postgres: { name: string; running: boolean; ready?: boolean | null; core_files?: number; wal_bytes?: number | null; db_bytes?: number | null }[] }[]
+  backups?: { id: string; name: string; ok: boolean | null; at: string | null; age_hours: number | null; max_age_hours: number;
+    error: string | null; files: { name: string; bytes: number }[]; problem: string | null }[]
 }
 
 /** One project's activity on one local day (velocity.json schema_version 2). */
