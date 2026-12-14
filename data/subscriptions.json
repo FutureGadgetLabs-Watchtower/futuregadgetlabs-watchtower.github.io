@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T10:45:37Z",
+  "generated_at": "2026-12-14T11:00:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T10:45:39Z",
-    "duration_ms": 1084,
+    "run_id": "2026-12-14T11:00:38Z",
+    "duration_ms": 2635,
     "mock": false
   },
   "method": {
@@ -114783,6 +114783,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T10:59:04Z",
+      "account": "C",
+      "five_hour": 0.01,
+      "seven_day": 0.79,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T11:00:36Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1797264000,
+      "seven_day_resets": 1797256800
     }
   ],
   "days": [
@@ -122186,13 +122204,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 47293,
-          "tokens_out": 5408,
-          "cache_read": 32053,
-          "cache_write": 19846,
-          "jobs": 2,
+          "tokens_in": 62513,
+          "tokens_out": 7275,
+          "cache_read": 48850,
+          "cache_write": 24158,
+          "jobs": 3,
           "sessions": 0,
-          "cost_usd": 0.1385
+          "cost_usd": 0.1781
         },
         {
           "account": "C",
@@ -122217,9 +122235,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 13259,
-      "load": 308823516,
-      "output": 27108597,
+      "jobs": 13260,
+      "load": 308918390,
+      "output": 27110464,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -122250,7 +122268,7 @@
         "avg_cache_write": 11387,
         "avg_duration_s": 21.0,
         "load": 104459834,
-        "load_share": 0.3383,
+        "load_share": 0.3381,
         "output_share": 0.4327
       },
       {
@@ -122279,7 +122297,7 @@
         "avg_cache_write": 2176,
         "avg_duration_s": 8.9,
         "load": 50294973,
-        "load_share": 0.1629,
+        "load_share": 0.1628,
         "output_share": 0.2319
       },
       {
@@ -122547,30 +122565,30 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 30,
-        "per_day": 4.3,
+        "jobs": 31,
+        "per_day": 4.4,
         "peak_day": 16,
         "prev_jobs": 2,
         "expected_per_day": null,
-        "ok": 30,
+        "ok": 31,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 9,
+        "hashed": 10,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.8,
         "avg_images": 0.0,
-        "avg_input": 24005,
-        "avg_output": 2349,
-        "avg_cache_read": 14870,
-        "avg_cache_write": 5605,
-        "avg_duration_s": 16.3,
-        "load": 3981745,
-        "load_share": 0.0129,
-        "output_share": 0.0026
+        "avg_input": 23721,
+        "avg_output": 2333,
+        "avg_cache_read": 14932,
+        "avg_cache_write": 5564,
+        "avg_duration_s": 16.2,
+        "load": 4076619,
+        "load_share": 0.0132,
+        "output_share": 0.0027
       },
       {
         "source": "fg-collect",
