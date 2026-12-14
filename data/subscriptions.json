@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T18:00:38Z",
+  "generated_at": "2026-12-14T18:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T18:00:39Z",
-    "duration_ms": 1093,
+    "run_id": "2026-12-14T18:15:39Z",
+    "duration_ms": 1085,
     "mock": false
   },
   "method": {
@@ -119247,6 +119247,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T18:07:51Z",
+      "account": "C",
+      "five_hour": 0.42,
+      "seven_day": 0.86,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -126860,13 +126869,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "scan_triage",
-          "tokens_in": 18,
-          "tokens_out": 15162,
+          "tokens_in": 27,
+          "tokens_out": 26207,
           "cache_read": 0,
-          "cache_write": 20141,
-          "jobs": 2,
+          "cache_write": 27825,
+          "jobs": 3,
           "sessions": 0,
-          "cost_usd": 0.1161
+          "cost_usd": 0.1867
         },
         {
           "account": "C",
@@ -126921,9 +126930,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 13849,
-      "load": 326754768,
-      "output": 28387208,
+      "jobs": 13850,
+      "load": 326819607,
+      "output": 28398253,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -126954,8 +126963,8 @@
         "avg_cache_write": 11297,
         "avg_duration_s": 20.6,
         "load": 106941212,
-        "load_share": 0.3273,
-        "output_share": 0.4207
+        "load_share": 0.3272,
+        "output_share": 0.4205
       },
       {
         "source": "grading-predictor",
@@ -126984,7 +126993,7 @@
         "avg_duration_s": 8.8,
         "load": 52615668,
         "load_share": 0.161,
-        "output_share": 0.231
+        "output_share": 0.2309
       },
       {
         "source": "grading-predictor",
@@ -127129,7 +127138,7 @@
         "avg_duration_s": 10.9,
         "load": 10514747,
         "load_share": 0.0322,
-        "output_share": 0.0074
+        "output_share": 0.0073
       },
       {
         "source": "fg-crypto",
@@ -127187,7 +127196,7 @@
         "avg_duration_s": 55.4,
         "load": 8019097,
         "load_share": 0.0245,
-        "output_share": 0.0035
+        "output_share": 0.0034
       },
       {
         "source": "grading-predictor",
@@ -127215,7 +127224,7 @@
         "avg_cache_write": 1882,
         "avg_duration_s": 4.2,
         "load": 7466986,
-        "load_share": 0.0229,
+        "load_share": 0.0228,
         "output_share": 0.0197
       },
       {
@@ -127244,7 +127253,7 @@
         "avg_cache_write": 6677,
         "avg_duration_s": 6.5,
         "load": 6160041,
-        "load_share": 0.0189,
+        "load_share": 0.0188,
         "output_share": 0.0147
       },
       {
@@ -127396,16 +127405,16 @@
         "source": "polyedge",
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 29,
-        "per_day": 4.1,
+        "jobs": 30,
+        "per_day": 4.3,
         "peak_day": 18,
         "prev_jobs": 4,
         "expected_per_day": null,
-        "ok": 29,
+        "ok": 30,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 20,
+        "hashed": 21,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -127413,13 +127422,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 9,
-        "avg_output": 11251,
+        "avg_output": 11244,
         "avg_cache_read": 0,
-        "avg_cache_write": 10314,
-        "avg_duration_s": 103.2,
-        "load": 2005585,
-        "load_share": 0.0061,
-        "output_share": 0.0115
+        "avg_cache_write": 10226,
+        "avg_duration_s": 103.1,
+        "load": 2070424,
+        "load_share": 0.0063,
+        "output_share": 0.0119
       },
       {
         "source": "fg-collect",
