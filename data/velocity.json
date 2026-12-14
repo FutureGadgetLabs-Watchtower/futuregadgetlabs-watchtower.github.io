@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-14T15:45:35Z",
+  "generated_at": "2026-12-14T16:00:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T15:45:35Z",
-    "duration_ms": 33636,
+    "run_id": "2026-12-14T16:00:45Z",
+    "duration_ms": 42912,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1199,
-    "total_sets": 1217,
+    "judged_sets": 1198,
+    "total_sets": 1219,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1451,
+    "merge_commits": 1453,
     "bot_commits": 202,
-    "automated_commits": 1734,
+    "automated_commits": 1735,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -16359,7 +16359,7 @@
           "senior_high": 40.0,
           "judged": 1,
           "written": 839,
-          "reworked": 5
+          "reworked": 8
         },
         "FG-CollectLabs/grading-predictor-frontend": {
           "commits": 1,
@@ -16844,7 +16844,7 @@
           "senior_high": 24.0,
           "judged": 1,
           "written": 381,
-          "reworked": 1
+          "reworked": 2
         },
         "FG-CollectLabs/grading-predictor-backend": {
           "commits": 2,
@@ -17266,41 +17266,60 @@
       "date": "2026-12-14",
       "by_project": {
         "FG-CollectShop/fg-collect-admin": {
-          "commits": 3,
-          "additions": 621,
-          "deletions": 11,
-          "claude": 3,
-          "hours": 0.5,
-          "prs": 3,
-          "code": 632,
+          "commits": 4,
+          "additions": 856,
+          "deletions": 26,
+          "claude": 4,
+          "hours": 0.57,
+          "prs": 4,
+          "code": 882,
           "docs": 0,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
-          "senior": 16.0,
-          "senior_low": 10.0,
-          "senior_high": 24.0,
-          "judged": 1,
-          "written": 518,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 714,
           "reworked": 1
         },
         "FG-CollectShop/fg-collect-core": {
-          "commits": 2,
-          "additions": 1350,
-          "deletions": 1,
-          "claude": 2,
-          "hours": 0.34,
-          "prs": 2,
-          "code": 1349,
+          "commits": 3,
+          "additions": 1825,
+          "deletions": 11,
+          "claude": 3,
+          "hours": 0.78,
+          "prs": 3,
+          "code": 1834,
           "docs": 0,
-          "tests": 115,
-          "sets": 1,
+          "tests": 165,
+          "sets": 2,
           "unclassified": 0,
           "senior": 18.0,
           "senior_low": 12.0,
           "senior_high": 26.0,
           "judged": 1,
-          "written": 972,
+          "written": 1323,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyedge": {
+          "commits": 1,
+          "additions": 238,
+          "deletions": 15,
+          "claude": 1,
+          "hours": 0.14,
+          "prs": 1,
+          "code": 238,
+          "docs": 13,
+          "tests": 49,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 189,
           "reworked": 0
         }
       }
