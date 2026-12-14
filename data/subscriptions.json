@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T14:15:38Z",
+  "generated_at": "2026-12-14T14:30:40Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T14:15:39Z",
-    "duration_ms": 1081,
+    "run_id": "2026-12-14T14:30:41Z",
+    "duration_ms": 1082,
     "mock": false
   },
   "method": {
@@ -124076,11 +124076,11 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_review",
-          "tokens_in": 7659,
-          "tokens_out": 9714,
+          "tokens_in": 57816,
+          "tokens_out": 73856,
           "cache_read": 0,
           "cache_write": 0,
-          "jobs": 1,
+          "jobs": 3,
           "sessions": 0,
           "cost_usd": 0.0
         },
@@ -124091,13 +124091,28 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_review",
-          "tokens_in": 9,
-          "tokens_out": 14056,
+          "tokens_in": 25399,
+          "tokens_out": 53284,
           "cache_read": 0,
           "cache_write": 11497,
-          "jobs": 1,
+          "jobs": 2,
           "sessions": 0,
           "cost_usd": 0.0933
+        },
+        {
+          "account": "C",
+          "project": "FG-CollectShop/fg-collect-core",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "price_review",
+          "tokens_in": 50437,
+          "tokens_out": 71692,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 0.0
         },
         {
           "account": "C",
@@ -124122,9 +124137,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 13492,
+      "jobs": 13497,
       "load": 320790215,
-      "output": 27515986,
+      "output": 27691048,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -124156,7 +124171,7 @@
         "avg_duration_s": 20.8,
         "load": 105539769,
         "load_share": 0.329,
-        "output_share": 0.4297
+        "output_share": 0.427
       },
       {
         "source": "grading-predictor",
@@ -124185,7 +124200,7 @@
         "avg_duration_s": 8.9,
         "load": 51250821,
         "load_share": 0.1598,
-        "output_share": 0.2324
+        "output_share": 0.231
       },
       {
         "source": "grading-predictor",
@@ -124214,7 +124229,7 @@
         "avg_duration_s": 7.5,
         "load": 42775523,
         "load_share": 0.1333,
-        "output_share": 0.0801
+        "output_share": 0.0796
       },
       {
         "source": "grading-predictor",
@@ -124243,7 +124258,7 @@
         "avg_duration_s": 7.3,
         "load": 19911420,
         "load_share": 0.0621,
-        "output_share": 0.0462
+        "output_share": 0.0459
       },
       {
         "source": "grading-predictor",
@@ -124272,7 +124287,7 @@
         "avg_duration_s": 7.8,
         "load": 18345790,
         "load_share": 0.0572,
-        "output_share": 0.045
+        "output_share": 0.0447
       },
       {
         "source": "polyedge",
@@ -124330,7 +124345,7 @@
         "avg_duration_s": 10.9,
         "load": 10514747,
         "load_share": 0.0328,
-        "output_share": 0.0076
+        "output_share": 0.0075
       },
       {
         "source": "fg-crypto",
@@ -124388,7 +124403,7 @@
         "avg_duration_s": 55.4,
         "load": 8019097,
         "load_share": 0.025,
-        "output_share": 0.0036
+        "output_share": 0.0035
       },
       {
         "source": "grading-predictor",
@@ -124417,7 +124432,7 @@
         "avg_duration_s": 4.3,
         "load": 7269478,
         "load_share": 0.0227,
-        "output_share": 0.0199
+        "output_share": 0.0198
       },
       {
         "source": "polyedge",
@@ -124475,7 +124490,7 @@
         "avg_duration_s": 6.4,
         "load": 5247383,
         "load_share": 0.0164,
-        "output_share": 0.0129
+        "output_share": 0.0128
       },
       {
         "source": "polyedge",
@@ -124533,7 +124548,7 @@
         "avg_duration_s": 14.2,
         "load": 3156001,
         "load_share": 0.0098,
-        "output_share": 0.0135
+        "output_share": 0.0134
       },
       {
         "source": "polyedge",
@@ -124562,7 +124577,7 @@
         "avg_duration_s": 26.9,
         "load": 2726888,
         "load_share": 0.0085,
-        "output_share": 0.0139
+        "output_share": 0.0138
       },
       {
         "source": "polyedge",
@@ -124620,7 +124635,7 @@
         "avg_duration_s": 105.7,
         "load": 1904580,
         "load_share": 0.0059,
-        "output_share": 0.0113
+        "output_share": 0.0112
       },
       {
         "source": "fg-collect",
@@ -124678,7 +124693,7 @@
         "avg_duration_s": 26.0,
         "load": 1812203,
         "load_share": 0.0056,
-        "output_share": 0.0084
+        "output_share": 0.0083
       },
       {
         "source": "polyedge",
@@ -124707,36 +124722,36 @@
         "avg_duration_s": 70.0,
         "load": 983127,
         "load_share": 0.0031,
-        "output_share": 0.001
+        "output_share": 0.0009
       },
       {
         "source": "fg-collect",
         "purpose": "price_review",
         "project": "FG-CollectShop/fg-collect-core",
-        "jobs": 49,
-        "per_day": 7.0,
+        "jobs": 54,
+        "per_day": 7.7,
         "peak_day": 10,
         "prev_jobs": 0,
         "expected_per_day": null,
-        "ok": 48,
+        "ok": 53,
         "released": 0,
         "paused": 0,
         "failed": 1,
-        "hashed": 11,
+        "hashed": 16,
         "duplicates": 0,
         "model": "open-weight",
         "effort": "low",
-        "open_weight_share": 0.857,
+        "open_weight_share": 0.87,
         "avg_turns": 2.0,
         "avg_images": 0.0,
-        "avg_input": 17962,
-        "avg_output": 26471,
+        "avg_input": 18632,
+        "avg_output": 27262,
         "avg_cache_read": 0,
-        "avg_cache_write": 1956,
+        "avg_cache_write": 1775,
         "avg_duration_s": 123.2,
         "load": 638696,
         "load_share": 0.002,
-        "output_share": 0.0471
+        "output_share": 0.0532
       },
       {
         "source": "fg-collect",
@@ -124823,7 +124838,7 @@
         "avg_duration_s": 29.3,
         "load": 319234,
         "load_share": 0.001,
-        "output_share": 0.0016
+        "output_share": 0.0015
       },
       {
         "source": "fg-collect",
@@ -124881,7 +124896,7 @@
         "avg_duration_s": 32.4,
         "load": 233271,
         "load_share": 0.0007,
-        "output_share": 0.0009
+        "output_share": 0.0008
       },
       {
         "source": "market-tracker",
