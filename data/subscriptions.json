@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T19:15:40Z",
+  "generated_at": "2026-12-14T19:30:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T19:15:41Z",
-    "duration_ms": 1072,
+    "run_id": "2026-12-14T19:30:42Z",
+    "duration_ms": 1091,
     "mock": false
   },
   "method": {
@@ -119751,6 +119751,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T19:16:26Z",
+      "account": "C",
+      "five_hour": 0.64,
+      "seven_day": 0.88,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T19:22:46Z",
+      "account": "C",
+      "five_hour": 0.66,
+      "seven_day": 0.88,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -127004,10 +127022,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 240,
-          "tokens_out": 127125,
-          "cache_read": 19072895,
-          "cache_write": 1045553,
+          "tokens_in": 274,
+          "tokens_out": 141650,
+          "cache_read": 23247050,
+          "cache_write": 1075878,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -127154,13 +127172,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 195879,
-          "tokens_out": 20787,
-          "cache_read": 124710,
-          "cache_write": 62391,
-          "jobs": 9,
+          "tokens_in": 209303,
+          "tokens_out": 22488,
+          "cache_read": 134558,
+          "cache_write": 66336,
+          "jobs": 10,
           "sessions": 0,
-          "cost_usd": 0.5037
+          "cost_usd": 0.5401
         },
         {
           "account": "C",
@@ -127364,13 +127382,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "scan_triage",
-          "tokens_in": 36,
-          "tokens_out": 41859,
+          "tokens_in": 45,
+          "tokens_out": 50314,
           "cache_read": 0,
-          "cache_write": 35323,
-          "jobs": 4,
+          "cache_write": 43435,
+          "jobs": 5,
           "sessions": 0,
-          "cost_usd": 0.28
+          "cost_usd": 0.3385
         },
         {
           "account": "C",
@@ -127409,13 +127427,13 @@
           "cost_center": "rnd",
           "source": "watchtower judge",
           "purpose": "engineering_hours_judge",
-          "tokens_in": 208167,
-          "tokens_out": 17097,
-          "cache_read": 784622,
-          "cache_write": 204552,
-          "jobs": 9,
+          "tokens_in": 214463,
+          "tokens_out": 17981,
+          "cache_read": 802313,
+          "cache_write": 212524,
+          "jobs": 10,
           "sessions": 0,
-          "cost_usd": 1.3535
+          "cost_usd": 1.404
         }
       ]
     }
@@ -127425,9 +127443,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 13914,
-      "load": 327820721,
-      "output": 28497885,
+      "jobs": 13916,
+      "load": 327956680,
+      "output": 28508041,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -127458,8 +127476,8 @@
         "avg_cache_write": 11284,
         "avg_duration_s": 20.5,
         "load": 107284343,
-        "load_share": 0.3273,
-        "output_share": 0.4201
+        "load_share": 0.3271,
+        "output_share": 0.4199
       },
       {
         "source": "grading-predictor",
@@ -127488,7 +127506,7 @@
         "avg_duration_s": 8.8,
         "load": 52949493,
         "load_share": 0.1615,
-        "output_share": 0.2315
+        "output_share": 0.2314
       },
       {
         "source": "grading-predictor",
@@ -127516,7 +127534,7 @@
         "avg_cache_write": 10926,
         "avg_duration_s": 7.5,
         "load": 42775523,
-        "load_share": 0.1305,
+        "load_share": 0.1304,
         "output_share": 0.0773
       },
       {
@@ -127574,7 +127592,7 @@
         "avg_cache_write": 7813,
         "avg_duration_s": 7.8,
         "load": 18345790,
-        "load_share": 0.056,
+        "load_share": 0.0559,
         "output_share": 0.0434
       },
       {
@@ -127777,37 +127795,37 @@
         "avg_cache_write": 36092,
         "avg_duration_s": 195.6,
         "load": 5295561,
-        "load_share": 0.0162,
+        "load_share": 0.0161,
         "output_share": 0.0027
       },
       {
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 37,
-        "per_day": 5.3,
+        "jobs": 38,
+        "per_day": 5.4,
         "peak_day": 16,
         "prev_jobs": 2,
         "expected_per_day": null,
-        "ok": 37,
+        "ok": 38,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 16,
+        "hashed": 17,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.7,
         "avg_images": 0.0,
-        "avg_input": 23479,
-        "avg_output": 2320,
-        "avg_cache_read": 14561,
-        "avg_cache_write": 5695,
-        "avg_duration_s": 16.2,
-        "load": 4845529,
-        "load_share": 0.0148,
-        "output_share": 0.003
+        "avg_input": 23214,
+        "avg_output": 2304,
+        "avg_cache_read": 14437,
+        "avg_cache_write": 5649,
+        "avg_duration_s": 16.1,
+        "load": 4929064,
+        "load_share": 0.015,
+        "output_share": 0.0031
       },
       {
         "source": "polyedge",
@@ -127900,16 +127918,16 @@
         "source": "polyedge",
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 31,
-        "per_day": 4.4,
+        "jobs": 32,
+        "per_day": 4.6,
         "peak_day": 18,
         "prev_jobs": 4,
         "expected_per_day": null,
-        "ok": 31,
+        "ok": 32,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 22,
+        "hashed": 23,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -127917,13 +127935,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 9,
-        "avg_output": 11387,
+        "avg_output": 11295,
         "avg_cache_read": 0,
-        "avg_cache_write": 10138,
-        "avg_duration_s": 104.3,
-        "load": 2158065,
-        "load_share": 0.0066,
-        "output_share": 0.0124
+        "avg_cache_write": 10075,
+        "avg_duration_s": 103.5,
+        "load": 2210489,
+        "load_share": 0.0067,
+        "output_share": 0.0127
       },
       {
         "source": "fg-collect",
@@ -128255,7 +128273,7 @@
         "title": "Trim the output of grading-predictor · condition_check",
         "detail": "Averages 4,590 output tokens a job, 42% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1428
+        "saving_share": 0.1427
       },
       {
         "rule": "weekly_limit",
@@ -128409,7 +128427,7 @@
         "title": "Trim the output of fg-crypto · yields_review",
         "detail": "Averages 32,975 output tokens a job, 0% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0059
+        "saving_share": 0.0058
       },
       {
         "rule": "image_turns",
