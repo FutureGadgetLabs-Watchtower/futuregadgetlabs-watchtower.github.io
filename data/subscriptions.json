@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T23:45:34Z",
+  "generated_at": "2026-12-14T00:00:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-13T23:45:35Z",
-    "duration_ms": 1050,
+    "run_id": "2026-12-14T00:00:39Z",
+    "duration_ms": 3277,
     "mock": false
   },
   "method": {
@@ -107349,6 +107349,42 @@
       "status": "rejected",
       "five_hour_resets": 1797221400,
       "seven_day_resets": 1797224400
+    },
+    {
+      "t": "2026-12-14T00:00:28Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.62,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T00:00:31Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.62,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T00:00:35Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.62,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T00:00:36Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1797224400,
+      "seven_day_resets": 1797256800
     }
   ],
   "days": [
@@ -114297,13 +114333,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "outline_check",
-          "tokens_in": 6778,
-          "tokens_out": 1145153,
-          "cache_read": 15631314,
-          "cache_write": 1844707,
-          "jobs": 881,
+          "tokens_in": 6786,
+          "tokens_out": 1146542,
+          "cache_read": 15644053,
+          "cache_write": 1852552,
+          "jobs": 882,
           "sessions": 0,
-          "cost_usd": 1.0985
+          "cost_usd": 1.1009
         },
         {
           "account": "C",
@@ -114357,13 +114393,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "photo_pick",
-          "tokens_in": 1652,
-          "tokens_out": 95556,
-          "cache_read": 2837773,
-          "cache_write": 402884,
-          "jobs": 219,
+          "tokens_in": 1676,
+          "tokens_out": 96622,
+          "cache_read": 2875268,
+          "cache_write": 412102,
+          "jobs": 222,
           "sessions": 0,
-          "cost_usd": 0.1569
+          "cost_usd": 0.1597
         },
         {
           "account": "C",
@@ -114568,9 +114604,9 @@
     "from": "2026-12-07",
     "to": "2026-12-13",
     "totals": {
-      "jobs": 12603,
-      "load": 328101967,
-      "output": 27231121,
+      "jobs": 12607,
+      "load": 328140627,
+      "output": 27233576,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -114601,23 +114637,23 @@
         "avg_cache_write": 11556,
         "avg_duration_s": 21.8,
         "load": 100975255,
-        "load_share": 0.3078,
+        "load_share": 0.3077,
         "output_share": 0.4209
       },
       {
         "source": "grading-predictor",
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 3920,
-        "per_day": 560.0,
+        "jobs": 3921,
+        "per_day": 560.1,
         "peak_day": 998,
         "prev_jobs": 0,
         "expected_per_day": 1000,
-        "ok": 3917,
+        "ok": 3918,
         "released": 3,
         "paused": 0,
         "failed": 0,
-        "hashed": 883,
+        "hashed": 884,
         "duplicates": 47,
         "model": "haiku",
         "effort": "low",
@@ -114626,12 +114662,12 @@
         "avg_images": 1.0,
         "avg_input": 7,
         "avg_output": 1511,
-        "avg_cache_read": 17295,
-        "avg_cache_write": 2189,
+        "avg_cache_read": 17294,
+        "avg_cache_write": 2191,
         "avg_duration_s": 9.0,
-        "load": 47152548,
-        "load_share": 0.1437,
-        "output_share": 0.2175
+        "load": 47170581,
+        "load_share": 0.1438,
+        "output_share": 0.2176
       },
       {
         "source": "grading-predictor",
@@ -114659,7 +114695,7 @@
         "avg_cache_write": 10924,
         "avg_duration_s": 7.5,
         "load": 43395751,
-        "load_share": 0.1323,
+        "load_share": 0.1322,
         "output_share": 0.082
       },
       {
@@ -114811,16 +114847,16 @@
         "source": "grading-predictor",
         "purpose": "photo_pick",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 1121,
-        "per_day": 160.1,
+        "jobs": 1124,
+        "per_day": 160.6,
         "peak_day": 300,
         "prev_jobs": 0,
         "expected_per_day": 150,
-        "ok": 1118,
+        "ok": 1121,
         "released": 3,
         "paused": 0,
         "failed": 0,
-        "hashed": 245,
+        "hashed": 248,
         "duplicates": 0,
         "model": "haiku",
         "effort": "low",
@@ -114830,9 +114866,9 @@
         "avg_input": 7,
         "avg_output": 439,
         "avg_cache_read": 12448,
-        "avg_cache_write": 1801,
+        "avg_cache_write": 1805,
         "avg_duration_s": 4.3,
-        "load": 6388298,
+        "load": 6408924,
         "load_share": 0.0195,
         "output_share": 0.0181
       },
@@ -115427,7 +115463,7 @@
         "title": "Trim the output of grading-predictor · condition_check",
         "detail": "Averages 4,932 output tokens a job, 42% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1393
+        "saving_share": 0.1392
       },
       {
         "rule": "fresh_input",
@@ -115570,7 +115606,7 @@
         "title": "Read all images of grading-predictor · grade_check in one turn",
         "detail": "2.8 images take 6.1 turns on average, and every turn re-reads the whole context (20,494 cache-read tokens a job).",
         "action": "Tell the model to open every image with parallel Read calls in its first turn, and send images no larger than the task needs (about 1000 px on the long side is plenty for most checks).",
-        "saving_share": 0.0039
+        "saving_share": 0.0038
       },
       {
         "rule": "image_turns",
