@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T13:45:36Z",
+  "generated_at": "2026-12-14T14:00:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T13:45:37Z",
-    "duration_ms": 1092,
+    "run_id": "2026-12-14T14:00:43Z",
+    "duration_ms": 4163,
     "mock": false
   },
   "method": {
@@ -116610,6 +116610,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T14:00:39Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 0.0,
+      "status": "allowed",
+      "five_hour_resets": 1797274800,
+      "seven_day_resets": 1797861600
     }
   ],
   "days": [
@@ -124913,7 +124922,7 @@
         "purpose": null,
         "project": null,
         "title": "Account A ran out of its weekly limit",
-        "detail": "At 95% or more from Thu Dec 10 01:14, still full; resets about Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Thu Dec 10 01:14 until Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 33%, grading-predictor · outline_check 16%, grading-predictor · card_check 13%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
