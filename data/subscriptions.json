@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T23:00:38Z",
+  "generated_at": "2026-12-14T23:15:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T23:00:39Z",
-    "duration_ms": 1080,
+    "run_id": "2026-12-14T23:15:40Z",
+    "duration_ms": 3239,
     "mock": false
   },
   "method": {
@@ -122946,6 +122946,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T23:11:54Z",
+      "account": "A",
+      "five_hour": 0.62,
+      "seven_day": 0.07,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T23:15:37Z",
+      "account": "C",
+      "five_hour": 0.87,
+      "seven_day": 0.99,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797298800,
+      "seven_day_resets": 1797703200
     }
   ],
   "days": [
@@ -130229,10 +130247,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 118,
-          "tokens_out": 61625,
-          "cache_read": 8258380,
-          "cache_write": 488775,
+          "tokens_in": 132,
+          "tokens_out": 66566,
+          "cache_read": 9232427,
+          "cache_write": 496588,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -130653,7 +130671,7 @@
           "tokens_out": 313939,
           "cache_read": 0,
           "cache_write": 333697,
-          "jobs": 36,
+          "jobs": 37,
           "sessions": 0,
           "cost_usd": 2.2373
         },
@@ -130664,13 +130682,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "scan_triage_bulk",
-          "tokens_in": 250,
-          "tokens_out": 309595,
+          "tokens_in": 259,
+          "tokens_out": 313199,
           "cache_read": 23429,
-          "cache_write": 334732,
-          "jobs": 33,
+          "cache_write": 340919,
+          "jobs": 34,
           "sessions": 0,
-          "cost_usd": 2.22
+          "cost_usd": 2.2504
         },
         {
           "account": "C",
@@ -130755,9 +130773,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 14323,
-      "load": 339648644,
-      "output": 29855798,
+      "jobs": 14325,
+      "load": 339674406,
+      "output": 29859402,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -131085,16 +131103,16 @@
         "source": "polyedge",
         "purpose": "scan_triage_bulk",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 90,
-        "per_day": 12.9,
-        "peak_day": 90,
+        "jobs": 92,
+        "per_day": 13.1,
+        "peak_day": 92,
         "prev_jobs": 0,
         "expected_per_day": null,
-        "ok": 75,
+        "ok": 76,
         "released": 0,
         "paused": 0,
-        "failed": 15,
-        "hashed": 75,
+        "failed": 16,
+        "hashed": 76,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -131102,13 +131120,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 8,
-        "avg_output": 9560,
-        "avg_cache_read": 260,
-        "avg_cache_write": 10235,
-        "avg_duration_s": 103.8,
-        "load": 5456420,
+        "avg_output": 9391,
+        "avg_cache_read": 255,
+        "avg_cache_write": 10080,
+        "avg_duration_s": 103.0,
+        "load": 5482183,
         "load_share": 0.0161,
-        "output_share": 0.0288
+        "output_share": 0.0289
       },
       {
         "source": "polyedge",
@@ -131645,7 +131663,7 @@
         "purpose": null,
         "project": null,
         "title": "Account C ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Tue Dec 8 01:15 until Sat Dec 12 13:00; and from Mon Dec 14 17:03, still full. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Tue Dec 8 01:15 until Sat Dec 12 13:00; and from Mon Dec 14 17:03, still full; resets about Sat Dec 19 13:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 32%, grading-predictor · outline_check 16%, grading-predictor · card_check 13%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
@@ -131799,7 +131817,7 @@
         "purpose": "scan_triage_bulk",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · scan_triage_bulk fails 17% of the time",
-        "detail": "15 of 90 jobs failed or timed out after using tokens.",
+        "detail": "16 of 92 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
