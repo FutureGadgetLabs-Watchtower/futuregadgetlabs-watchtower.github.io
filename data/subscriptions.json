@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T16:00:49Z",
+  "generated_at": "2026-12-14T16:15:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-14T16:00:50Z",
-    "duration_ms": 1083,
+    "run_id": "2026-12-14T16:15:40Z",
+    "duration_ms": 1059,
     "mock": false
   },
   "method": {
@@ -117816,6 +117816,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T16:05:24Z",
+      "account": "C",
+      "five_hour": 0.12,
+      "seven_day": 0.84,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-14T16:10:23Z",
+      "account": "C",
+      "five_hour": 0.12,
+      "seven_day": 0.84,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -125219,13 +125237,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 166418,
-          "tokens_out": 17136,
-          "cache_read": 105776,
-          "cache_write": 53847,
-          "jobs": 7,
+          "tokens_in": 181078,
+          "tokens_out": 19102,
+          "cache_read": 115595,
+          "cache_write": 58761,
+          "jobs": 8,
           "sessions": 0,
-          "cost_usd": 0.4298
+          "cost_usd": 0.4702
         },
         {
           "account": "C",
@@ -125454,6 +125472,21 @@
         },
         {
           "account": "C",
+          "project": "FG-CollectLabs/market-tracker-backend",
+          "category": "maintenance",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "data_triage",
+          "tokens_in": 2,
+          "tokens_out": 7911,
+          "cache_read": 0,
+          "cache_write": 8884,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0057
+        },
+        {
+          "account": "C",
           "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
           "category": "maintenance",
           "cost_center": "rnd",
@@ -125475,9 +125508,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 13665,
-      "load": 323718047,
-      "output": 28082819,
+      "jobs": 13667,
+      "load": 323863553,
+      "output": 28092696,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -125508,8 +125541,8 @@
         "avg_cache_write": 11321,
         "avg_duration_s": 20.7,
         "load": 106226514,
-        "load_share": 0.3281,
-        "output_share": 0.4231
+        "load_share": 0.328,
+        "output_share": 0.4229
       },
       {
         "source": "grading-predictor",
@@ -125537,8 +125570,8 @@
         "avg_cache_write": 2169,
         "avg_duration_s": 8.8,
         "load": 51944479,
-        "load_share": 0.1605,
-        "output_share": 0.2307
+        "load_share": 0.1604,
+        "output_share": 0.2306
       },
       {
         "source": "grading-predictor",
@@ -125567,7 +125600,7 @@
         "avg_duration_s": 7.5,
         "load": 42775523,
         "load_share": 0.1321,
-        "output_share": 0.0785
+        "output_share": 0.0784
       },
       {
         "source": "grading-predictor",
@@ -125624,7 +125657,7 @@
         "avg_cache_write": 7813,
         "avg_duration_s": 7.8,
         "load": 18345790,
-        "load_share": 0.0567,
+        "load_share": 0.0566,
         "output_share": 0.0441
       },
       {
@@ -125834,30 +125867,30 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 35,
-        "per_day": 5.0,
+        "jobs": 36,
+        "per_day": 5.1,
         "peak_day": 16,
         "prev_jobs": 2,
         "expected_per_day": null,
-        "ok": 35,
+        "ok": 36,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 14,
+        "hashed": 15,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.8,
         "avg_images": 0.0,
-        "avg_input": 23979,
-        "avg_output": 2348,
-        "avg_cache_read": 14852,
-        "avg_cache_write": 5776,
-        "avg_duration_s": 16.4,
-        "load": 4664661,
-        "load_share": 0.0144,
-        "output_share": 0.0029
+        "avg_input": 23720,
+        "avg_output": 2338,
+        "avg_cache_read": 14712,
+        "avg_cache_write": 5752,
+        "avg_duration_s": 16.3,
+        "load": 4759504,
+        "load_share": 0.0147,
+        "output_share": 0.003
       },
       {
         "source": "fg-collect",
@@ -125972,7 +126005,7 @@
         "avg_cache_write": 10225,
         "avg_duration_s": 104.9,
         "load": 1959174,
-        "load_share": 0.0061,
+        "load_share": 0.006,
         "output_share": 0.0114
       },
       {
@@ -126208,6 +126241,35 @@
         "output_share": 0.0046
       },
       {
+        "source": "market-tracker",
+        "purpose": "data_triage",
+        "project": "FG-CollectLabs/market-tracker-backend",
+        "jobs": 4,
+        "per_day": 0.6,
+        "peak_day": 1,
+        "prev_jobs": 0,
+        "expected_per_day": null,
+        "ok": 4,
+        "released": 0,
+        "paused": 0,
+        "failed": 0,
+        "hashed": 2,
+        "duplicates": 0,
+        "model": "haiku",
+        "effort": "low",
+        "open_weight_share": 0.0,
+        "avg_turns": 4.0,
+        "avg_images": 0.0,
+        "avg_input": 15719,
+        "avg_output": 7828,
+        "avg_cache_read": 12128,
+        "avg_cache_write": 11927,
+        "avg_duration_s": 32.4,
+        "load": 283933,
+        "load_share": 0.0009,
+        "output_share": 0.0011
+      },
+      {
         "source": "fg-collect",
         "purpose": "receipt_extract",
         "project": "FG-CollectShop/fg-collect-core",
@@ -126233,37 +126295,8 @@
         "avg_cache_write": 3030,
         "avg_duration_s": 45.7,
         "load": 242857,
-        "load_share": 0.0008,
-        "output_share": 0.0019
-      },
-      {
-        "source": "market-tracker",
-        "purpose": "data_triage",
-        "project": "FG-CollectLabs/market-tracker-backend",
-        "jobs": 3,
-        "per_day": 0.4,
-        "peak_day": 1,
-        "prev_jobs": 0,
-        "expected_per_day": null,
-        "ok": 3,
-        "released": 0,
-        "paused": 0,
-        "failed": 0,
-        "hashed": 1,
-        "duplicates": 0,
-        "model": "haiku",
-        "effort": "low",
-        "open_weight_share": 0.0,
-        "avg_turns": 4.7,
-        "avg_images": 0.0,
-        "avg_input": 20958,
-        "avg_output": 7801,
-        "avg_cache_read": 16171,
-        "avg_cache_write": 12941,
-        "avg_duration_s": 32.4,
-        "load": 233271,
         "load_share": 0.0007,
-        "output_share": 0.0008
+        "output_share": 0.0019
       },
       {
         "source": "market-tracker",
@@ -126360,7 +126393,7 @@
         "title": "Pre-digest the input of fg-crypto · yields_review",
         "detail": "Each run reads 626,593 uncached input tokens over 28.8 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.0229
+        "saving_share": 0.0228
       },
       {
         "rule": "image_turns",
