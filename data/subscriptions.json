@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T03:45:36Z",
+  "generated_at": "2026-12-15T04:00:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T03:45:37Z",
-    "duration_ms": 1106,
+    "run_id": "2026-12-15T04:00:38Z",
+    "duration_ms": 1084,
     "mock": false
   },
   "method": {
@@ -126510,6 +126510,78 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:37Z",
+      "account": "B",
+      "five_hour": 0.03,
+      "seven_day": 0.06,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:38Z",
+      "account": "B",
+      "five_hour": 0.03,
+      "seven_day": 0.06,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:38Z",
+      "account": "A",
+      "five_hour": 0.73,
+      "seven_day": 0.19,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:41Z",
+      "account": "B",
+      "five_hour": 0.03,
+      "seven_day": 0.06,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:41Z",
+      "account": "A",
+      "five_hour": 0.73,
+      "seven_day": 0.19,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:43Z",
+      "account": "A",
+      "five_hour": 0.73,
+      "seven_day": 0.19,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:45:47Z",
+      "account": "B",
+      "five_hour": 0.03,
+      "seven_day": 0.06,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T03:46:11Z",
+      "account": "B",
+      "five_hour": 0.03,
+      "seven_day": 0.06,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -133898,13 +133970,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "outline_check",
-          "tokens_in": 3416,
-          "tokens_out": 581439,
-          "cache_read": 7820351,
-          "cache_write": 939544,
-          "jobs": 442,
+          "tokens_in": 3456,
+          "tokens_out": 589933,
+          "cache_read": 7910611,
+          "cache_write": 952090,
+          "jobs": 447,
           "sessions": 0,
-          "cost_usd": 0.5572
+          "cost_usd": 0.5648
         },
         {
           "account": "C",
@@ -134093,13 +134165,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "outline_check",
-          "tokens_in": 1276,
-          "tokens_out": 221166,
-          "cache_read": 2953072,
-          "cache_write": 350003,
-          "jobs": 168,
+          "tokens_in": 1300,
+          "tokens_out": 225106,
+          "cache_read": 3006760,
+          "cache_write": 357808,
+          "jobs": 171,
           "sessions": 0,
-          "cost_usd": 0.2102
+          "cost_usd": 0.2143
         },
         {
           "account": "B",
@@ -134394,9 +134466,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 14780,
-      "load": 349172498,
-      "output": 30590777,
+      "jobs": 14788,
+      "load": 349274566,
+      "output": 30603211,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -134427,23 +134499,23 @@
         "avg_cache_write": 11153,
         "avg_duration_s": 19.9,
         "load": 111551784,
-        "load_share": 0.3195,
-        "output_share": 0.4033
+        "load_share": 0.3194,
+        "output_share": 0.4032
       },
       {
         "source": "grading-predictor",
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 4847,
-        "per_day": 692.4,
+        "jobs": 4855,
+        "per_day": 693.6,
         "peak_day": 998,
         "prev_jobs": 62,
         "expected_per_day": 1000,
-        "ok": 4844,
+        "ok": 4852,
         "released": 3,
         "paused": 0,
         "failed": 0,
-        "hashed": 1872,
+        "hashed": 1880,
         "duplicates": 257,
         "model": "haiku",
         "effort": "low",
@@ -134452,12 +134524,12 @@
         "avg_images": 1.0,
         "avg_input": 7,
         "avg_output": 1461,
-        "avg_cache_read": 17392,
-        "avg_cache_write": 2164,
+        "avg_cache_read": 17393,
+        "avg_cache_write": 2165,
         "avg_duration_s": 8.7,
-        "load": 56981598,
-        "load_share": 0.1632,
-        "output_share": 0.2315
+        "load": 57083666,
+        "load_share": 0.1634,
+        "output_share": 0.2318
       },
       {
         "source": "grading-predictor",
@@ -134630,7 +134702,7 @@
         "avg_cache_write": 34010,
         "avg_duration_s": 84.1,
         "load": 10109546,
-        "load_share": 0.029,
+        "load_share": 0.0289,
         "output_share": 0.0043
       },
       {
@@ -135037,7 +135109,7 @@
         "avg_duration_s": 123.2,
         "load": 638696,
         "load_share": 0.0018,
-        "output_share": 0.051
+        "output_share": 0.0509
       },
       {
         "source": "fg-collect",
@@ -135253,7 +135325,7 @@
         "title": "Trim the output of grading-predictor · condition_check",
         "detail": "Averages 4,427 output tokens a job, 40% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1368
+        "saving_share": 0.1367
       },
       {
         "rule": "weekly_limit",
@@ -135361,7 +135433,7 @@
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
         "title": "grading-predictor · outline_check repeats identical jobs",
-        "detail": "257 of 1872 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
+        "detail": "257 of 1880 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
         "action": "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; or ask for a worker-side result cache for this purpose.",
         "saving_share": 0.0087
       },
@@ -135396,7 +135468,7 @@
         "title": "Trim the output of polyedge · opus_review",
         "detail": "Averages 10,428 output tokens a job, 0% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0068
+        "saving_share": 0.0067
       },
       {
         "rule": "output_heavy",
