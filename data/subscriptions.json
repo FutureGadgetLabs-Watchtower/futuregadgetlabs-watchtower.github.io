@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T18:47:02Z",
+  "generated_at": "2026-12-15T19:00:44Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T18:47:04Z",
-    "duration_ms": 1137,
+    "run_id": "2026-12-15T19:00:49Z",
+    "duration_ms": 5194,
     "mock": false
   },
   "method": {
@@ -132153,6 +132153,24 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797372600,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-15T19:00:44Z",
+      "account": "B",
+      "five_hour": 0.69,
+      "seven_day": 0.29,
+      "status": "allowed",
+      "five_hour_resets": 1797370800,
+      "seven_day_resets": 1797829200
+    },
+    {
+      "t": "2026-12-15T19:00:44Z",
+      "account": "A",
+      "five_hour": 1.01,
+      "seven_day": 0.45,
+      "status": "rejected",
+      "five_hour_resets": 1797367200,
+      "seven_day_resets": 1797861600
     }
   ],
   "days": [
@@ -140101,10 +140119,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 296,
-          "tokens_out": 117819,
-          "cache_read": 22642288,
-          "cache_write": 676642,
+          "tokens_in": 302,
+          "tokens_out": 119356,
+          "cache_read": 23086635,
+          "cache_write": 677191,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -140180,7 +140198,7 @@
           "tokens_out": 1576,
           "cache_read": 5509,
           "cache_write": 7185,
-          "jobs": 1,
+          "jobs": 2,
           "sessions": 0,
           "cost_usd": 0.0472
         },
@@ -140402,7 +140420,7 @@
     "from": "2026-12-09",
     "to": "2026-12-15",
     "totals": {
-      "jobs": 13651,
+      "jobs": 13652,
       "load": 321143114,
       "output": 28541599,
       "open_weight_share": 0.004
@@ -140877,15 +140895,15 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 28,
-        "per_day": 4.0,
+        "jobs": 29,
+        "per_day": 4.1,
         "peak_day": 15,
         "prev_jobs": 18,
         "expected_per_day": null,
         "ok": 28,
         "released": 0,
         "paused": 0,
-        "failed": 0,
+        "failed": 1,
         "hashed": 23,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
@@ -140893,10 +140911,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 3.3,
         "avg_images": 0.0,
-        "avg_input": 17867,
-        "avg_output": 1867,
-        "avg_cache_read": 10923,
-        "avg_cache_write": 5830,
+        "avg_input": 17251,
+        "avg_output": 1803,
+        "avg_cache_read": 10547,
+        "avg_cache_write": 5629,
         "avg_duration_s": 13.1,
         "load": 2989025,
         "load_share": 0.0093,
