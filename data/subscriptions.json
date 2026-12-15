@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T09:45:37Z",
+  "generated_at": "2026-12-15T10:00:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T09:45:38Z",
-    "duration_ms": 1126,
+    "run_id": "2026-12-15T10:00:39Z",
+    "duration_ms": 1114,
     "mock": false
   },
   "method": {
@@ -130200,6 +130200,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T09:45:41Z",
+      "account": "A",
+      "five_hour": 0.31,
+      "seven_day": 0.24,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -138298,13 +138307,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "outline_check",
-          "tokens_in": 688,
-          "tokens_out": 125701,
-          "cache_read": 1578606,
-          "cache_write": 199611,
-          "jobs": 88,
+          "tokens_in": 696,
+          "tokens_out": 127154,
+          "cache_read": 1596907,
+          "cache_write": 201932,
+          "jobs": 89,
           "sessions": 0,
-          "cost_usd": 0.1186
+          "cost_usd": 0.12
         },
         {
           "account": "A",
@@ -138359,9 +138368,9 @@
     "from": "2026-12-09",
     "to": "2026-12-15",
     "totals": {
-      "jobs": 13324,
-      "load": 313921440,
-      "output": 27279157,
+      "jobs": 13325,
+      "load": 313933445,
+      "output": 27280610,
       "open_weight_share": 0.003
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -138399,16 +138408,16 @@
         "source": "grading-predictor",
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 4528,
-        "per_day": 646.9,
+        "jobs": 4529,
+        "per_day": 647.0,
         "peak_day": 998,
         "prev_jobs": 569,
         "expected_per_day": 1000,
-        "ok": 4528,
+        "ok": 4529,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 2060,
+        "hashed": 2061,
         "duplicates": 259,
         "model": "haiku",
         "effort": "low",
@@ -138420,9 +138429,9 @@
         "avg_cache_read": 17423,
         "avg_cache_write": 2150,
         "avg_duration_s": 8.5,
-        "load": 52635675,
+        "load": 52647680,
         "load_share": 0.1677,
-        "output_share": 0.2386
+        "output_share": 0.2387
       },
       {
         "source": "grading-predictor",
@@ -139337,7 +139346,7 @@
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
         "title": "grading-predictor · outline_check repeats identical jobs",
-        "detail": "259 of 2060 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
+        "detail": "259 of 2061 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
         "action": "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; or ask for a worker-side result cache for this purpose.",
         "saving_share": 0.0096
       },
