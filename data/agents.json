@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T20:45:38Z",
+  "generated_at": "2026-12-15T21:00:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T20:45:38Z",
-    "duration_ms": 4526,
+    "run_id": "2026-12-15T21:00:41Z",
+    "duration_ms": 4860,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-15T20:45:34+00:00",
+      "scanned_at": "2026-12-15T21:00:36+00:00",
       "files": 45
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-15T20:45:38+00:00",
+      "scanned_at": "2026-12-15T21:00:40+00:00",
       "files": 26046
     }
   ],
@@ -4295,34 +4295,34 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
-          "prompts": 13,
-          "responses": 217,
-          "attention_h": 1.27,
-          "busy_h": 0.74,
-          "tokens_in": 1056703,
-          "cache_read": 29671559,
-          "tokens_out": 184100
+          "prompts": 15,
+          "responses": 240,
+          "attention_h": 1.6,
+          "busy_h": 0.84,
+          "tokens_in": 1479994,
+          "cache_read": 33982656,
+          "tokens_out": 212723
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 24,
-          "attention_h": 0.39,
-          "busy_h": 0.09,
-          "tokens_in": 174118,
-          "cache_read": 1965041,
-          "tokens_out": 34276
+          "prompts": 4,
+          "responses": 39,
+          "attention_h": 0.56,
+          "busy_h": 0.13,
+          "tokens_in": 334173,
+          "cache_read": 4229086,
+          "tokens_out": 49440
         }
       },
       "automated": {},
-      "attention_h": 2.06,
+      "attention_h": 2.23,
       "parallel": {
         "any_busy_h": 1.16,
-        "agent_busy_h": 1.4,
-        "peak": 3
+        "agent_busy_h": 1.63,
+        "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 472,
+        "claude-opus-5-5": 510,
         "claude-haiku-5-5": 6
       }
     }
