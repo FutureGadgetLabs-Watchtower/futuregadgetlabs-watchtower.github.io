@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T18:15:41Z",
+  "generated_at": "2026-12-15T18:32:48Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T18:15:44Z",
-    "duration_ms": 3623,
+    "run_id": "2026-12-15T18:32:49Z",
+    "duration_ms": 1109,
     "mock": false
   },
   "method": {
@@ -140081,6 +140081,21 @@
       "rows": [
         {
           "account": "B",
+          "project": "FG-CollectShop/fg-collect-storefront",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 22,
+          "tokens_out": 10917,
+          "cache_read": 509232,
+          "cache_write": 223091,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "B",
           "project": "local:FG-CryptoLabs",
           "category": "development",
           "cost_center": "rnd",
@@ -140101,10 +140116,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 114,
-          "tokens_out": 57661,
-          "cache_read": 10021068,
-          "cache_write": 587979,
+          "tokens_in": 120,
+          "tokens_out": 62187,
+          "cache_read": 10512908,
+          "cache_write": 593748,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -140116,10 +140131,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 224,
-          "tokens_out": 77531,
-          "cache_read": 14478820,
-          "cache_write": 725975,
+          "tokens_in": 348,
+          "tokens_out": 140935,
+          "cache_read": 22092576,
+          "cache_write": 949965,
           "jobs": 0,
           "sessions": 3,
           "cost_usd": 0.0
@@ -140326,11 +140341,11 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_review",
-          "tokens_in": 51054,
-          "tokens_out": 97241,
+          "tokens_in": 103254,
+          "tokens_out": 163705,
           "cache_read": 0,
           "cache_write": 10763,
-          "jobs": 3,
+          "jobs": 5,
           "sessions": 0,
           "cost_usd": 0.0774
         },
@@ -140356,13 +140371,13 @@
           "cost_center": "rnd",
           "source": "watchtower judge",
           "purpose": "engineering_hours_judge",
-          "tokens_in": 235705,
-          "tokens_out": 9883,
-          "cache_read": 704480,
-          "cache_write": 296056,
-          "jobs": 7,
+          "tokens_in": 244516,
+          "tokens_out": 11906,
+          "cache_read": 754172,
+          "cache_write": 313781,
+          "jobs": 8,
           "sessions": 0,
-          "cost_usd": 1.6591
+          "cost_usd": 1.7689
         }
       ]
     }
@@ -140372,9 +140387,9 @@
     "from": "2026-12-09",
     "to": "2026-12-15",
     "totals": {
-      "jobs": 13589,
+      "jobs": 13591,
       "load": 321143114,
-      "output": 28475135,
+      "output": 28541599,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -140406,7 +140421,7 @@
         "avg_duration_s": 19.0,
         "load": 100468644,
         "load_share": 0.3128,
-        "output_share": 0.3854
+        "output_share": 0.3845
       },
       {
         "source": "grading-predictor",
@@ -140435,7 +140450,7 @@
         "avg_duration_s": 8.5,
         "load": 53325086,
         "load_share": 0.166,
-        "output_share": 0.2315
+        "output_share": 0.231
       },
       {
         "source": "grading-predictor",
@@ -140464,7 +140479,7 @@
         "avg_duration_s": 7.3,
         "load": 37113069,
         "load_share": 0.1156,
-        "output_share": 0.0674
+        "output_share": 0.0672
       },
       {
         "source": "grading-predictor",
@@ -140551,7 +140566,7 @@
         "avg_duration_s": 7.6,
         "load": 13749481,
         "load_share": 0.0428,
-        "output_share": 0.0327
+        "output_share": 0.0326
       },
       {
         "source": "polyedge",
@@ -140580,7 +140595,7 @@
         "avg_duration_s": 103.7,
         "load": 12534651,
         "load_share": 0.039,
-        "output_share": 0.0697
+        "output_share": 0.0696
       },
       {
         "source": "lot-eval",
@@ -140609,7 +140624,7 @@
         "avg_duration_s": 10.6,
         "load": 10376844,
         "load_share": 0.0323,
-        "output_share": 0.0071
+        "output_share": 0.007
       },
       {
         "source": "grading-predictor",
@@ -140638,7 +140653,7 @@
         "avg_duration_s": 6.5,
         "load": 9780201,
         "load_share": 0.0305,
-        "output_share": 0.0234
+        "output_share": 0.0233
       },
       {
         "source": "polyedge",
@@ -140725,7 +140740,7 @@
         "avg_duration_s": 4.1,
         "load": 6661347,
         "load_share": 0.0207,
-        "output_share": 0.0173
+        "output_share": 0.0172
       },
       {
         "source": "polyedge",
@@ -140992,30 +141007,30 @@
         "source": "fg-collect",
         "purpose": "price_review",
         "project": "FG-CollectShop/fg-collect-core",
-        "jobs": 53,
-        "per_day": 7.6,
+        "jobs": 55,
+        "per_day": 7.9,
         "peak_day": 10,
         "prev_jobs": 9,
         "expected_per_day": null,
-        "ok": 52,
+        "ok": 54,
         "released": 0,
         "paused": 0,
         "failed": 1,
-        "hashed": 24,
+        "hashed": 26,
         "duplicates": 0,
         "model": "open-weight",
         "effort": "low",
-        "open_weight_share": 0.868,
+        "open_weight_share": 0.873,
         "avg_turns": 2.0,
         "avg_images": 0.0,
-        "avg_input": 18993,
-        "avg_output": 28140,
+        "avg_input": 19251,
+        "avg_output": 28326,
         "avg_cache_read": 0,
-        "avg_cache_write": 1796,
+        "avg_cache_write": 1730,
         "avg_duration_s": 125.3,
         "load": 644962,
         "load_share": 0.002,
-        "output_share": 0.0524
+        "output_share": 0.0546
       },
       {
         "source": "fg-collect",
@@ -141229,7 +141244,7 @@
         "purpose": "condition_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
         "title": "Trim the output of grading-predictor · condition_check",
-        "detail": "Averages 4,223 output tokens a job, 39% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 4,223 output tokens a job, 38% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
         "saving_share": 0.1304
       },
