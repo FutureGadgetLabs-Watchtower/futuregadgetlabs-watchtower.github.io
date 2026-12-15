@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T00:45:37Z",
+  "generated_at": "2026-12-15T01:00:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T00:45:38Z",
-    "duration_ms": 1110,
+    "run_id": "2026-12-15T01:00:39Z",
+    "duration_ms": 1096,
     "mock": false
   },
   "method": {
@@ -124899,6 +124899,33 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T00:45:38Z",
+      "account": "A",
+      "five_hour": 0.01,
+      "seven_day": 0.1,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T00:45:42Z",
+      "account": "A",
+      "five_hour": 0.01,
+      "seven_day": 0.1,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-15T00:45:46Z",
+      "account": "A",
+      "five_hour": 0.01,
+      "seven_day": 0.1,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -132467,13 +132494,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "outline_check",
-          "tokens_in": 1112,
-          "tokens_out": 182686,
-          "cache_read": 2565893,
-          "cache_write": 300545,
-          "jobs": 145,
+          "tokens_in": 1124,
+          "tokens_out": 188665,
+          "cache_read": 2600409,
+          "cache_write": 304425,
+          "jobs": 148,
           "sessions": 0,
-          "cost_usd": 0.1772
+          "cost_usd": 0.1813
         },
         {
           "account": "B",
@@ -132768,9 +132795,9 @@
     "from": "2026-12-08",
     "to": "2026-12-14",
     "totals": {
-      "jobs": 14570,
-      "load": 346151710,
-      "output": 30312907,
+      "jobs": 14573,
+      "load": 346189919,
+      "output": 30318886,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -132808,16 +132835,16 @@
         "source": "grading-predictor",
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
-        "jobs": 4760,
-        "per_day": 680.0,
+        "jobs": 4763,
+        "per_day": 680.4,
         "peak_day": 998,
         "prev_jobs": 62,
         "expected_per_day": 1000,
-        "ok": 4757,
+        "ok": 4760,
         "released": 3,
         "paused": 0,
         "failed": 0,
-        "hashed": 1785,
+        "hashed": 1788,
         "duplicates": 257,
         "model": "haiku",
         "effort": "low",
@@ -132826,12 +132853,12 @@
         "avg_images": 1.0,
         "avg_input": 7,
         "avg_output": 1461,
-        "avg_cache_read": 17392,
-        "avg_cache_write": 2164,
+        "avg_cache_read": 17388,
+        "avg_cache_write": 2163,
         "avg_duration_s": 8.7,
-        "load": 55954010,
-        "load_share": 0.1616,
-        "output_share": 0.2294
+        "load": 55992219,
+        "load_share": 0.1617,
+        "output_share": 0.2295
       },
       {
         "source": "grading-predictor",
@@ -133735,7 +133762,7 @@
         "purpose": "outline_check",
         "project": "FG-CollectLabs/grading-predictor-backend",
         "title": "grading-predictor · outline_check repeats identical jobs",
-        "detail": "257 of 1785 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
+        "detail": "257 of 1788 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
         "action": "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; or ask for a worker-side result cache for this purpose.",
         "saving_share": 0.0087
       },
