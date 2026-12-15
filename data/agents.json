@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T22:00:44Z",
+  "generated_at": "2026-12-15T22:15:43Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-15T22:00:44Z",
-    "duration_ms": 4038,
+    "run_id": "2026-12-15T22:15:43Z",
+    "duration_ms": 4284,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-15T22:00:40+00:00",
+      "scanned_at": "2026-12-15T22:15:38+00:00",
       "files": 47
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-15T22:00:44+00:00",
+      "scanned_at": "2026-12-15T22:15:43+00:00",
       "files": 26046
     }
   ],
@@ -4266,22 +4266,22 @@
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
           "prompts": 6,
-          "responses": 126,
+          "responses": 152,
           "attention_h": 0.56,
-          "busy_h": 0.43,
-          "tokens_in": 489194,
-          "cache_read": 20118019,
-          "tokens_out": 121567
+          "busy_h": 0.56,
+          "tokens_in": 544456,
+          "cache_read": 27199691,
+          "tokens_out": 166160
         },
         "local:FG-CryptoLabs": {
           "sessions": 1,
           "prompts": 15,
-          "responses": 201,
+          "responses": 224,
           "attention_h": 1.44,
-          "busy_h": 0.65,
-          "tokens_in": 798928,
-          "cache_read": 29849063,
-          "tokens_out": 162855
+          "busy_h": 0.79,
+          "tokens_in": 836224,
+          "cache_read": 33190832,
+          "tokens_out": 183537
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -4315,13 +4315,13 @@
         },
         "FG-CollectLabs/infra": {
           "sessions": 3,
-          "prompts": 22,
-          "responses": 370,
-          "attention_h": 2.29,
-          "busy_h": 1.32,
-          "tokens_in": 1727087,
-          "cache_read": 59924346,
-          "tokens_out": 311151
+          "prompts": 25,
+          "responses": 383,
+          "attention_h": 2.56,
+          "busy_h": 1.45,
+          "tokens_in": 1733924,
+          "cache_read": 61719205,
+          "tokens_out": 315675
         },
         "FG-Liquidator/infra": {
           "sessions": 1,
@@ -4335,14 +4335,14 @@
         }
       },
       "automated": {},
-      "attention_h": 2.99,
+      "attention_h": 3.11,
       "parallel": {
-        "any_busy_h": 1.99,
-        "agent_busy_h": 2.87,
+        "any_busy_h": 2.04,
+        "agent_busy_h": 2.92,
         "peak": 5
       },
       "models": {
-        "claude-opus-5-5": 812,
+        "claude-opus-5-5": 874,
         "claude-haiku-5-5": 6
       }
     }
