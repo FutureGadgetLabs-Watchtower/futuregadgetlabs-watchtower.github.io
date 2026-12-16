@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T00:30:36Z",
+  "generated_at": "2026-12-16T00:45:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-16T00:30:37Z",
-    "duration_ms": 1145,
+    "run_id": "2026-12-16T00:45:37Z",
+    "duration_ms": 1119,
     "mock": false
   },
   "method": {
@@ -132315,6 +132315,15 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797390600,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-16T00:43:40Z",
+      "account": "A",
+      "five_hour": 0.76,
+      "seven_day": 0.53,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -140633,6 +140642,21 @@
         },
         {
           "account": "A",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "price_move_recheck",
+          "tokens_in": 13743,
+          "tokens_out": 1590,
+          "cache_read": 5634,
+          "cache_write": 7299,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.047
+        },
+        {
+          "account": "A",
           "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
           "category": "maintenance",
           "cost_center": "rnd",
@@ -140654,9 +140678,9 @@
     "from": "2026-12-09",
     "to": "2026-12-15",
     "totals": {
-      "jobs": 13666,
-      "load": 321143114,
-      "output": 28555408,
+      "jobs": 13667,
+      "load": 321237254,
+      "output": 28556998,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -140688,7 +140712,7 @@
         "avg_duration_s": 19.0,
         "load": 100468644,
         "load_share": 0.3128,
-        "output_share": 0.3844
+        "output_share": 0.3843
       },
       {
         "source": "grading-predictor",
@@ -140717,7 +140741,7 @@
         "avg_duration_s": 8.5,
         "load": 53325086,
         "load_share": 0.166,
-        "output_share": 0.2309
+        "output_share": 0.2308
       },
       {
         "source": "grading-predictor",
@@ -140745,7 +140769,7 @@
         "avg_cache_write": 10829,
         "avg_duration_s": 7.3,
         "load": 37113069,
-        "load_share": 0.1156,
+        "load_share": 0.1155,
         "output_share": 0.0672
       },
       {
@@ -140919,7 +140943,7 @@
         "avg_cache_write": 6577,
         "avg_duration_s": 6.5,
         "load": 9780201,
-        "load_share": 0.0305,
+        "load_share": 0.0304,
         "output_share": 0.0233
       },
       {
@@ -140977,7 +141001,7 @@
         "avg_cache_write": 327715,
         "avg_duration_s": 234.5,
         "load": 8175475,
-        "load_share": 0.0255,
+        "load_share": 0.0254,
         "output_share": 0.0026
       },
       {
@@ -141129,30 +141153,30 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 29,
-        "per_day": 4.1,
+        "jobs": 30,
+        "per_day": 4.3,
         "peak_day": 15,
         "prev_jobs": 18,
         "expected_per_day": null,
-        "ok": 28,
+        "ok": 29,
         "released": 0,
         "paused": 0,
         "failed": 1,
-        "hashed": 23,
+        "hashed": 24,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.3,
         "avg_images": 0.0,
-        "avg_input": 17251,
-        "avg_output": 1803,
-        "avg_cache_read": 10547,
-        "avg_cache_write": 5629,
+        "avg_input": 17134,
+        "avg_output": 1796,
+        "avg_cache_read": 10383,
+        "avg_cache_write": 5685,
         "avg_duration_s": 13.1,
-        "load": 2989025,
-        "load_share": 0.0093,
-        "output_share": 0.0018
+        "load": 3083165,
+        "load_share": 0.0096,
+        "output_share": 0.0019
       },
       {
         "source": "polyedge",
