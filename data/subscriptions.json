@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T11:00:40Z",
+  "generated_at": "2026-12-16T11:15:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-16T11:00:41Z",
-    "duration_ms": 1108,
+    "run_id": "2026-12-16T11:15:40Z",
+    "duration_ms": 3454,
     "mock": false
   },
   "method": {
@@ -132666,6 +132666,24 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797424800,
       "seven_day_resets": 1797861600
+    },
+    {
+      "t": "2026-12-16T11:01:54Z",
+      "account": "B",
+      "five_hour": 0.02,
+      "seven_day": 0.44,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T11:15:37Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.99,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797426600,
+      "seven_day_resets": 1797703200
     }
   ],
   "days": [
@@ -141054,13 +141072,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "market_recheck",
-          "tokens_in": 29781,
-          "tokens_out": 3431,
-          "cache_read": 17590,
-          "cache_write": 7923,
-          "jobs": 2,
+          "tokens_in": 43179,
+          "tokens_out": 4885,
+          "cache_read": 33645,
+          "cache_write": 11642,
+          "jobs": 3,
           "sessions": 0,
-          "cost_usd": 0.0704
+          "cost_usd": 0.1067
         }
       ]
     }
@@ -141070,9 +141088,9 @@
     "from": "2026-12-10",
     "to": "2026-12-16",
     "totals": {
-      "jobs": 10450,
-      "load": 248844196,
-      "output": 21741073,
+      "jobs": 10451,
+      "load": 248924962,
+      "output": 21742527,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -141103,7 +141121,7 @@
         "avg_cache_write": 10735,
         "avg_duration_s": 17.5,
         "load": 73118784,
-        "load_share": 0.2938,
+        "load_share": 0.2937,
         "output_share": 0.3602
       },
       {
@@ -141132,7 +141150,7 @@
         "avg_cache_write": 2122,
         "avg_duration_s": 8.1,
         "load": 40557283,
-        "load_share": 0.163,
+        "load_share": 0.1629,
         "output_share": 0.2272
       },
       {
@@ -141364,7 +141382,7 @@
         "avg_cache_write": 327715,
         "avg_duration_s": 234.5,
         "load": 8175475,
-        "load_share": 0.0329,
+        "load_share": 0.0328,
         "output_share": 0.0034
       },
       {
@@ -141393,7 +141411,7 @@
         "avg_cache_write": 11924,
         "avg_duration_s": 10.5,
         "load": 7354790,
-        "load_share": 0.0296,
+        "load_share": 0.0295,
         "output_share": 0.0062
       },
       {
@@ -141632,29 +141650,29 @@
         "source": "polyedge",
         "purpose": "market_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 12,
-        "per_day": 1.7,
+        "jobs": 13,
+        "per_day": 1.9,
         "peak_day": 9,
         "prev_jobs": 8,
         "expected_per_day": null,
-        "ok": 12,
+        "ok": 13,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 12,
+        "hashed": 13,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.2,
         "avg_images": 0.0,
-        "avg_input": 17401,
-        "avg_output": 1769,
-        "avg_cache_read": 10299,
-        "avg_cache_write": 4327,
+        "avg_input": 17093,
+        "avg_output": 1744,
+        "avg_cache_read": 10742,
+        "avg_cache_write": 4280,
         "avg_duration_s": 12.4,
-        "load": 1176575,
-        "load_share": 0.0047,
+        "load": 1257342,
+        "load_share": 0.0051,
         "output_share": 0.001
       },
       {
