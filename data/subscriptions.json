@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T04:30:36Z",
+  "generated_at": "2026-12-16T04:45:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-16T04:30:37Z",
-    "duration_ms": 1114,
+    "run_id": "2026-12-16T04:45:39Z",
+    "duration_ms": 3321,
     "mock": false
   },
   "method": {
@@ -132450,6 +132450,24 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797408600,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-16T04:41:08Z",
+      "account": "B",
+      "five_hour": 0.11,
+      "seven_day": 0.44,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T04:45:36Z",
+      "account": "A",
+      "five_hour": 0.21,
+      "seven_day": 0.55,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797405000,
+      "seven_day_resets": 1797861600
     }
   ],
   "days": [
@@ -140383,10 +140401,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 736,
-          "tokens_out": 301346,
-          "cache_read": 66046031,
-          "cache_write": 882057,
+          "tokens_in": 738,
+          "tokens_out": 302879,
+          "cache_read": 66367290,
+          "cache_write": 884694,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -140503,13 +140521,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 28604,
-          "tokens_out": 3585,
-          "cache_read": 11555,
-          "cache_write": 15486,
-          "jobs": 3,
+          "tokens_in": 43667,
+          "tokens_out": 5494,
+          "cache_read": 17419,
+          "cache_write": 22671,
+          "jobs": 4,
           "sessions": 0,
-          "cost_usd": 0.1001
+          "cost_usd": 0.15
         },
         {
           "account": "B",
@@ -140804,9 +140822,9 @@
     "from": "2026-12-09",
     "to": "2026-12-15",
     "totals": {
-      "jobs": 13672,
-      "load": 322633262,
-      "output": 28604709,
+      "jobs": 13673,
+      "load": 322735789,
+      "output": 28606618,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -140837,7 +140855,7 @@
         "avg_cache_write": 10989,
         "avg_duration_s": 19.0,
         "load": 100468644,
-        "load_share": 0.3114,
+        "load_share": 0.3113,
         "output_share": 0.3837
       },
       {
@@ -140866,8 +140884,8 @@
         "avg_cache_write": 2149,
         "avg_duration_s": 8.5,
         "load": 53325086,
-        "load_share": 0.1653,
-        "output_share": 0.2305
+        "load_share": 0.1652,
+        "output_share": 0.2304
       },
       {
         "source": "grading-predictor",
@@ -141011,7 +141029,7 @@
         "avg_cache_write": 7649,
         "avg_duration_s": 103.7,
         "load": 12534651,
-        "load_share": 0.0389,
+        "load_share": 0.0388,
         "output_share": 0.0694
       },
       {
@@ -141250,29 +141268,29 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 31,
-        "per_day": 4.4,
+        "jobs": 32,
+        "per_day": 4.6,
         "peak_day": 15,
         "prev_jobs": 18,
         "expected_per_day": null,
-        "ok": 30,
+        "ok": 31,
         "released": 0,
         "paused": 0,
         "failed": 1,
-        "hashed": 25,
+        "hashed": 26,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.3,
         "avg_images": 0.0,
-        "avg_input": 17027,
-        "avg_output": 1803,
-        "avg_cache_read": 10243,
-        "avg_cache_write": 5769,
-        "avg_duration_s": 13.1,
-        "load": 3187766,
-        "load_share": 0.0099,
+        "avg_input": 16966,
+        "avg_output": 1806,
+        "avg_cache_read": 10106,
+        "avg_cache_write": 5814,
+        "avg_duration_s": 13.0,
+        "load": 3290293,
+        "load_share": 0.0102,
         "output_share": 0.002
       },
       {
@@ -141718,7 +141736,7 @@
         "title": "Pre-digest the input of polyedge · automation_opus_confirm",
         "detail": "Each run reads 134,838 uncached input tokens over 11.9 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.0252
+        "saving_share": 0.0251
       },
       {
         "rule": "image_turns",
@@ -141729,7 +141747,7 @@
         "title": "Read all images of grading-predictor · condition_check in one turn",
         "detail": "4.0 images take 7.5 turns on average, and every turn re-reads the whole context (37,970 cache-read tokens a job).",
         "action": "Tell the model to open every image with parallel Read calls in its first turn, and send images no larger than the task needs (about 1000 px on the long side is plenty for most checks).",
-        "saving_share": 0.0184
+        "saving_share": 0.0183
       },
       {
         "rule": "fresh_input",
