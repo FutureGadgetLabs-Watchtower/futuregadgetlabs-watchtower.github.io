@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T10:15:37Z",
+  "generated_at": "2026-12-16T10:30:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-16T10:15:41Z",
-    "duration_ms": 3272,
+    "run_id": "2026-12-16T10:30:40Z",
+    "duration_ms": 1122,
     "mock": false
   },
   "method": {
@@ -132648,6 +132648,15 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797426600,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-16T10:22:33Z",
+      "account": "B",
+      "five_hour": 0.02,
+      "seven_day": 0.44,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -141021,13 +141030,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 87211,
-          "tokens_out": 9612,
-          "cache_read": 47989,
-          "cache_write": 25541,
-          "jobs": 4,
+          "tokens_in": 102098,
+          "tokens_out": 11552,
+          "cache_read": 57205,
+          "cache_write": 30190,
+          "jobs": 5,
           "sessions": 0,
-          "cost_usd": 0.2024
+          "cost_usd": 0.2409
         },
         {
           "account": "B",
@@ -141052,9 +141061,9 @@
     "from": "2026-12-10",
     "to": "2026-12-16",
     "totals": {
-      "jobs": 10449,
-      "load": 248750236,
-      "output": 21739133,
+      "jobs": 10450,
+      "load": 248844196,
+      "output": 21741073,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -141085,7 +141094,7 @@
         "avg_cache_write": 10735,
         "avg_duration_s": 17.5,
         "load": 73118784,
-        "load_share": 0.2939,
+        "load_share": 0.2938,
         "output_share": 0.3602
       },
       {
@@ -141115,7 +141124,7 @@
         "avg_duration_s": 8.1,
         "load": 40557283,
         "load_share": 0.163,
-        "output_share": 0.2273
+        "output_share": 0.2272
       },
       {
         "source": "grading-predictor",
@@ -141288,7 +141297,7 @@
         "avg_cache_write": 13019,
         "avg_duration_s": 52.7,
         "load": 8547084,
-        "load_share": 0.0344,
+        "load_share": 0.0343,
         "output_share": 0.0048
       },
       {
@@ -141440,30 +141449,30 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 31,
-        "per_day": 4.4,
+        "jobs": 32,
+        "per_day": 4.6,
         "peak_day": 15,
         "prev_jobs": 23,
         "expected_per_day": null,
-        "ok": 30,
+        "ok": 31,
         "released": 0,
         "paused": 0,
         "failed": 1,
-        "hashed": 30,
+        "hashed": 31,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.4,
         "avg_images": 0.0,
-        "avg_input": 17997,
-        "avg_output": 1921,
-        "avg_cache_read": 10311,
-        "avg_cache_write": 6138,
+        "avg_input": 17900,
+        "avg_output": 1922,
+        "avg_cache_read": 10277,
+        "avg_cache_write": 6092,
         "avg_duration_s": 13.7,
-        "load": 3376650,
-        "load_share": 0.0136,
-        "output_share": 0.0027
+        "load": 3470610,
+        "load_share": 0.0139,
+        "output_share": 0.0028
       },
       {
         "source": "fg-collect",
@@ -142010,7 +142019,7 @@
         "title": "grading-predictor · outline_check repeats identical jobs",
         "detail": "259 of 2123 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
         "action": "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; or ask for a worker-side result cache for this purpose.",
-        "saving_share": 0.0118
+        "saving_share": 0.0117
       },
       {
         "rule": "fresh_input",
@@ -142076,7 +142085,7 @@
         "title": "Read all images of grading-predictor · grade_check in one turn",
         "detail": "2.8 images take 6.2 turns on average, and every turn re-reads the whole context (20,780 cache-read tokens a job).",
         "action": "Tell the model to open every image with parallel Read calls in its first turn, and send images no larger than the task needs (about 1000 px on the long side is plenty for most checks).",
-        "saving_share": 0.0028
+        "saving_share": 0.0027
       },
       {
         "rule": "image_turns",
