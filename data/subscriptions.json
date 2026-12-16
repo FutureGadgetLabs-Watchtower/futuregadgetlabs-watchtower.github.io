@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T02:30:39Z",
+  "generated_at": "2026-12-16T02:45:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-16T02:30:40Z",
-    "duration_ms": 1120,
+    "run_id": "2026-12-16T02:45:42Z",
+    "duration_ms": 3191,
     "mock": false
   },
   "method": {
@@ -132378,6 +132378,24 @@
       "status": "allowed",
       "five_hour_resets": 1797388800,
       "seven_day_resets": 1797829200
+    },
+    {
+      "t": "2026-12-16T02:40:32Z",
+      "account": "B",
+      "five_hour": 0.0,
+      "seven_day": 0.43,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T02:45:39Z",
+      "account": "A",
+      "five_hour": 0.14,
+      "seven_day": 0.55,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797405000,
+      "seven_day_resets": 1797861600
     }
   ],
   "days": [
@@ -140431,13 +140449,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 14763,
-          "tokens_out": 1576,
-          "cache_read": 5509,
-          "cache_write": 7185,
-          "jobs": 2,
+          "tokens_in": 28604,
+          "tokens_out": 3585,
+          "cache_read": 11555,
+          "cache_write": 15486,
+          "jobs": 3,
           "sessions": 0,
-          "cost_usd": 0.0472
+          "cost_usd": 0.1001
         },
         {
           "account": "B",
@@ -140732,9 +140750,9 @@
     "from": "2026-12-09",
     "to": "2026-12-15",
     "totals": {
-      "jobs": 13668,
-      "load": 321735003,
-      "output": 28572022,
+      "jobs": 13669,
+      "load": 321839603,
+      "output": 28574031,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -140765,7 +140783,7 @@
         "avg_cache_write": 10989,
         "avg_duration_s": 19.0,
         "load": 100468644,
-        "load_share": 0.3123,
+        "load_share": 0.3122,
         "output_share": 0.3841
       },
       {
@@ -140823,7 +140841,7 @@
         "avg_cache_write": 10829,
         "avg_duration_s": 7.3,
         "load": 37113069,
-        "load_share": 0.1154,
+        "load_share": 0.1153,
         "output_share": 0.0672
       },
       {
@@ -140881,7 +140899,7 @@
         "avg_cache_write": 14767,
         "avg_duration_s": 71.8,
         "load": 14432848,
-        "load_share": 0.0449,
+        "load_share": 0.0448,
         "output_share": 0.0056
       },
       {
@@ -140939,7 +140957,7 @@
         "avg_cache_write": 7649,
         "avg_duration_s": 103.7,
         "load": 12534651,
-        "load_share": 0.039,
+        "load_share": 0.0389,
         "output_share": 0.0695
       },
       {
@@ -140968,7 +140986,7 @@
         "avg_cache_write": 11251,
         "avg_duration_s": 10.6,
         "load": 10376844,
-        "load_share": 0.0323,
+        "load_share": 0.0322,
         "output_share": 0.007
       },
       {
@@ -141171,8 +141189,37 @@
         "avg_cache_write": 4101,
         "avg_duration_s": 25.3,
         "load": 3941805,
-        "load_share": 0.0123,
+        "load_share": 0.0122,
         "output_share": 0.019
+      },
+      {
+        "source": "polyedge",
+        "purpose": "price_move_recheck",
+        "project": "FG-PolyLabs/polyedge",
+        "jobs": 31,
+        "per_day": 4.4,
+        "peak_day": 15,
+        "prev_jobs": 18,
+        "expected_per_day": null,
+        "ok": 30,
+        "released": 0,
+        "paused": 0,
+        "failed": 1,
+        "hashed": 25,
+        "duplicates": 0,
+        "model": "claude-sonnet-5-5",
+        "effort": "medium",
+        "open_weight_share": 0.0,
+        "avg_turns": 3.3,
+        "avg_images": 0.0,
+        "avg_input": 17027,
+        "avg_output": 1803,
+        "avg_cache_read": 10243,
+        "avg_cache_write": 5769,
+        "avg_duration_s": 13.1,
+        "load": 3187766,
+        "load_share": 0.0099,
+        "output_share": 0.002
       },
       {
         "source": "fg-collect",
@@ -141202,35 +141249,6 @@
         "load": 3156001,
         "load_share": 0.0098,
         "output_share": 0.013
-      },
-      {
-        "source": "polyedge",
-        "purpose": "price_move_recheck",
-        "project": "FG-PolyLabs/polyedge",
-        "jobs": 30,
-        "per_day": 4.3,
-        "peak_day": 15,
-        "prev_jobs": 18,
-        "expected_per_day": null,
-        "ok": 29,
-        "released": 0,
-        "paused": 0,
-        "failed": 1,
-        "hashed": 24,
-        "duplicates": 0,
-        "model": "claude-sonnet-5-5",
-        "effort": "medium",
-        "open_weight_share": 0.0,
-        "avg_turns": 3.3,
-        "avg_images": 0.0,
-        "avg_input": 17134,
-        "avg_output": 1796,
-        "avg_cache_read": 10383,
-        "avg_cache_write": 5685,
-        "avg_duration_s": 13.1,
-        "load": 3083165,
-        "load_share": 0.0096,
-        "output_share": 0.0019
       },
       {
         "source": "polyedge",
@@ -141591,7 +141609,7 @@
         "title": "Trim the output of grading-predictor · condition_check",
         "detail": "Averages 4,223 output tokens a job, 38% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1302
+        "saving_share": 0.1301
       },
       {
         "rule": "weekly_limit",
@@ -141701,7 +141719,7 @@
         "title": "grading-predictor · outline_check repeats identical jobs",
         "detail": "259 of 2123 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
         "action": "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; or ask for a worker-side result cache for this purpose.",
-        "saving_share": 0.0094
+        "saving_share": 0.0093
       },
       {
         "rule": "fresh_input",
