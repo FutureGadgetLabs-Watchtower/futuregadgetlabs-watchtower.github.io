@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-16T18:45:45Z",
+  "generated_at": "2026-12-16T19:00:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-16T18:45:46Z",
-    "duration_ms": 1107,
+    "run_id": "2026-12-16T19:00:46Z",
+    "duration_ms": 1106,
     "mock": false
   },
   "method": {
@@ -133035,6 +133035,42 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T18:45:46Z",
+      "account": "B",
+      "five_hour": 0.1,
+      "seven_day": 0.51,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T18:45:46Z",
+      "account": "A",
+      "five_hour": 0.16,
+      "seven_day": 0.59,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T18:46:03Z",
+      "account": "B",
+      "five_hour": 0.1,
+      "seven_day": 0.51,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-16T18:46:31Z",
+      "account": "A",
+      "five_hour": 0.17,
+      "seven_day": 0.59,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -141393,10 +141429,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 438,
-          "tokens_out": 167894,
-          "cache_read": 43297769,
-          "cache_write": 672784,
+          "tokens_in": 552,
+          "tokens_out": 198781,
+          "cache_read": 50689653,
+          "cache_write": 787675,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -141513,13 +141549,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "sticky_note_read",
-          "tokens_in": 216,
-          "tokens_out": 13782,
-          "cache_read": 118890,
-          "cache_write": 38329,
-          "jobs": 12,
+          "tokens_in": 252,
+          "tokens_out": 16796,
+          "cache_read": 139452,
+          "cache_write": 43444,
+          "jobs": 14,
           "sessions": 0,
-          "cost_usd": 0.1577
+          "cost_usd": 0.1851
         },
         {
           "account": "A",
@@ -141543,13 +141579,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "sticky_note_read",
-          "tokens_in": 18,
-          "tokens_out": 1049,
-          "cache_read": 5854,
-          "cache_write": 7656,
-          "jobs": 1,
+          "tokens_in": 72,
+          "tokens_out": 10007,
+          "cache_read": 32521,
+          "cache_write": 20020,
+          "jobs": 4,
           "sessions": 0,
-          "cost_usd": 0.0212
+          "cost_usd": 0.0934
         },
         {
           "account": "A",
@@ -141574,9 +141610,9 @@
     "from": "2026-12-10",
     "to": "2026-12-16",
     "totals": {
-      "jobs": 10474,
-      "load": 251144724,
-      "output": 21840277,
+      "jobs": 10479,
+      "load": 251231245,
+      "output": 21852249,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -141607,8 +141643,8 @@
         "avg_cache_write": 10735,
         "avg_duration_s": 17.5,
         "load": 73118784,
-        "load_share": 0.2911,
-        "output_share": 0.3586
+        "load_share": 0.291,
+        "output_share": 0.3584
       },
       {
         "source": "grading-predictor",
@@ -141636,8 +141672,8 @@
         "avg_cache_write": 2122,
         "avg_duration_s": 8.1,
         "load": 40557283,
-        "load_share": 0.1615,
-        "output_share": 0.2262
+        "load_share": 0.1614,
+        "output_share": 0.2261
       },
       {
         "source": "grading-predictor",
@@ -141666,7 +141702,7 @@
         "avg_duration_s": 6.7,
         "load": 24109113,
         "load_share": 0.096,
-        "output_share": 0.0577
+        "output_share": 0.0576
       },
       {
         "source": "polyedge",
@@ -141724,7 +141760,7 @@
         "avg_duration_s": 103.8,
         "load": 12610054,
         "load_share": 0.0502,
-        "output_share": 0.0915
+        "output_share": 0.0914
       },
       {
         "source": "grading-predictor",
@@ -141868,7 +141904,7 @@
         "avg_cache_write": 327715,
         "avg_duration_s": 234.5,
         "load": 8175475,
-        "load_share": 0.0326,
+        "load_share": 0.0325,
         "output_share": 0.0034
       },
       {
@@ -141991,30 +142027,30 @@
         "source": "fg-collect",
         "purpose": "sticky_note_read",
         "project": "FG-CollectShop/fg-collect-core",
-        "jobs": 276,
-        "per_day": 39.4,
+        "jobs": 281,
+        "per_day": 40.1,
         "peak_day": 263,
         "prev_jobs": 0,
         "expected_per_day": null,
-        "ok": 276,
+        "ok": 281,
         "released": 0,
         "paused": 0,
         "failed": 0,
-        "hashed": 276,
-        "duplicates": 5,
+        "hashed": 281,
+        "duplicates": 8,
         "model": "claude-haiku-4-5",
         "effort": "low",
         "open_weight_share": 0.0,
         "avg_turns": 3.1,
         "avg_images": 1.0,
         "avg_input": 19,
-        "avg_output": 1400,
-        "avg_cache_read": 10868,
-        "avg_cache_write": 3082,
-        "avg_duration_s": 14.1,
-        "load": 3300345,
-        "load_share": 0.0131,
-        "output_share": 0.0177
+        "avg_output": 1418,
+        "avg_cache_read": 10843,
+        "avg_cache_write": 3089,
+        "avg_duration_s": 14.2,
+        "load": 3386867,
+        "load_share": 0.0135,
+        "output_share": 0.0182
       },
       {
         "source": "polyedge",
