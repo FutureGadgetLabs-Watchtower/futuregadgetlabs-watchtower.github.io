@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T13:45:38Z",
+  "generated_at": "2026-12-17T14:00:51Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T13:45:39Z",
-    "duration_ms": 1110,
+    "run_id": "2026-12-17T14:00:52Z",
+    "duration_ms": 1123,
     "mock": false
   },
   "method": {
@@ -142493,6 +142493,21 @@
           "cost_usd": 0.3236
         },
         {
+          "account": "B",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "automation_opus_confirm",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
           "account": "A",
           "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
           "category": "maintenance",
@@ -142515,7 +142530,7 @@
     "from": "2026-12-11",
     "to": "2026-12-17",
     "totals": {
-      "jobs": 8507,
+      "jobs": 8508,
       "load": 215644571,
       "output": 17697917,
       "open_weight_share": 0.004
@@ -142613,15 +142628,15 @@
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 20,
-        "per_day": 2.9,
+        "jobs": 21,
+        "per_day": 3.0,
         "peak_day": 10,
         "prev_jobs": 0,
         "expected_per_day": null,
         "ok": 19,
         "released": 0,
         "paused": 0,
-        "failed": 1,
+        "failed": 2,
         "hashed": 19,
         "duplicates": 0,
         "model": "claude-opus-5-5",
@@ -142629,10 +142644,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 10.2,
         "avg_images": 0.0,
-        "avg_input": 110968,
-        "avg_output": 10826,
-        "avg_cache_read": 57795,
-        "avg_cache_write": 13498,
+        "avg_input": 105683,
+        "avg_output": 10311,
+        "avg_cache_read": 55043,
+        "avg_cache_write": 12855,
         "avg_duration_s": 59.4,
         "load": 17038230,
         "load_share": 0.079,
@@ -143383,9 +143398,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Pre-digest the input of polyedge · automation_opus_confirm",
-        "detail": "Each run reads 110,968 uncached input tokens over 10.2 turns, most likely web pages or tool output.",
+        "detail": "Each run reads 105,683 uncached input tokens over 10.2 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.0468
+        "saving_share": 0.0466
       },
       {
         "rule": "weekly_limit",
@@ -143438,9 +143453,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · automation_opus_confirm",
-        "detail": "Averages 10,826 output tokens a job, 1% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 10,311 output tokens a job, 1% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0228
+        "saving_share": 0.0227
       },
       {
         "rule": "fresh_input",
@@ -143580,8 +143595,8 @@
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "title": "polyedge · automation_opus_confirm fails 5% of the time",
-        "detail": "1 of 20 jobs failed or timed out after using tokens.",
+        "title": "polyedge · automation_opus_confirm fails 10% of the time",
+        "detail": "2 of 21 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
