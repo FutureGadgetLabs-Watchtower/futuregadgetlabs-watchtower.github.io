@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T07:30:37Z",
+  "generated_at": "2026-12-17T07:45:40Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T07:30:42Z",
-    "duration_ms": 5009,
+    "run_id": "2026-12-17T07:45:41Z",
+    "duration_ms": 1117,
     "mock": false
   },
   "method": {
@@ -133548,6 +133548,15 @@
       "status": "allowed",
       "five_hour_resets": 1797496800,
       "seven_day_resets": 1797829200
+    },
+    {
+      "t": "2026-12-17T07:34:11Z",
+      "account": "A",
+      "five_hour": 0.14,
+      "seven_day": 0.65,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -142206,6 +142215,21 @@
         },
         {
           "account": "A",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "cross_venue_check",
+          "tokens_in": 10,
+          "tokens_out": 4238,
+          "cache_read": 0,
+          "cache_write": 5249,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0317
+        },
+        {
+          "account": "A",
           "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
           "category": "maintenance",
           "cost_center": "rnd",
@@ -142227,9 +142251,9 @@
     "from": "2026-12-11",
     "to": "2026-12-17",
     "totals": {
-      "jobs": 8493,
-      "load": 213496741,
-      "output": 17620443,
+      "jobs": 8494,
+      "load": 213524503,
+      "output": 17624681,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -142290,7 +142314,7 @@
         "avg_duration_s": 7.6,
         "load": 30166832,
         "load_share": 0.1413,
-        "output_share": 0.2055
+        "output_share": 0.2054
       },
       {
         "source": "grading-predictor",
@@ -142702,16 +142726,16 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 182,
-        "per_day": 26.0,
+        "jobs": 183,
+        "per_day": 26.1,
         "peak_day": 60,
         "prev_jobs": 125,
         "expected_per_day": null,
-        "ok": 122,
+        "ok": 123,
         "released": 0,
         "paused": 0,
         "failed": 60,
-        "hashed": 122,
+        "hashed": 123,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -142719,13 +142743,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 7,
-        "avg_output": 1872,
+        "avg_output": 1885,
         "avg_cache_read": 0,
-        "avg_cache_write": 3599,
-        "avg_duration_s": 23.4,
-        "load": 2523105,
-        "load_share": 0.0118,
-        "output_share": 0.0193
+        "avg_cache_write": 3608,
+        "avg_duration_s": 23.5,
+        "load": 2550866,
+        "load_share": 0.0119,
+        "output_share": 0.0196
       },
       {
         "source": "polyedge",
@@ -143174,7 +143198,7 @@
         "title": "Read all images of grading-predictor · condition_check in one turn",
         "detail": "4.0 images take 7.3 turns on average, and every turn re-reads the whole context (33,087 cache-read tokens a job).",
         "action": "Tell the model to open every image with parallel Read calls in its first turn, and send images no larger than the task needs (about 1000 px on the long side is plenty for most checks).",
-        "saving_share": 0.0147
+        "saving_share": 0.0146
       },
       {
         "rule": "duplicates",
@@ -143315,7 +143339,7 @@
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · cross_venue_check fails 33% of the time",
-        "detail": "60 of 182 jobs failed or timed out after using tokens.",
+        "detail": "60 of 183 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
