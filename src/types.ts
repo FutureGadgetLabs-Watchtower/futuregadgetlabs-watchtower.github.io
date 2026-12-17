@@ -351,3 +351,85 @@ export interface AiUsageData extends Envelope {
     highlights: string[]
   }
 }
+
+// ---- factory.json: each suite's software-factory ledger (collector module `factory`) ----
+
+export interface FactoryTokens {
+  input: number
+  output: number
+  cache_write: number
+  cache_read: number
+}
+export interface FactorySpend {
+  runs: number
+  errors: number
+  tokens: FactoryTokens
+  /** API-equivalent dollars: a yardstick, not a bill */
+  api_usd: number
+  model_minutes: number
+}
+export interface FactoryRequest {
+  issue_repo: string
+  issue: number
+  app: string
+  kind: string | null
+  status: string
+  /** title, url, prs and rework_of exist only when the suite's titles is true */
+  title?: string
+  url?: string
+  prs?: string[]
+  rework_of?: string
+  created_at: string | null
+  approved_at: string | null
+  first_pr_at: string | null
+  merged_at: string | null
+  estimate_hours_upfront: number | null
+  estimate_hours_final: number | null
+  delivered_hours: number
+  estimate_source: string | null
+  spend: FactorySpend
+  by_phase: Record<string, FactorySpend>
+  by_role: Record<string, FactorySpend>
+  fix_rounds: number
+  revisions: number
+  first_pass: boolean
+  owner_touches: number | null
+  retries: number
+  lead_hours: number | null
+  approval_wait_hours: number | null
+  review_wait_hours: number | null
+}
+export interface FactoryMonth {
+  month: string
+  merged: number
+  delivered_hours: number
+  spend: FactorySpend
+  rework_api_usd: number
+  rework_share: number
+  api_usd_per_delivered_hour: number | null
+  first_pass_rate: number | null
+  median_lead_hours: number | null
+  owner_touches: number | null
+}
+/** One UTC day's usage for one app and role */
+export interface FactoryDay extends FactorySpend {
+  date: string
+  app: string
+  role: string
+}
+export interface FactorySuite {
+  suite: string
+  status: 'ok' | 'missing'
+  titles: boolean
+  error: string | null
+  /** the ledger's own generated_at; null when missing */
+  generated_at: string | null
+  engine: string | null
+  months: FactoryMonth[]
+  days: FactoryDay[]
+  requests: FactoryRequest[]
+}
+export interface FactoryData extends Envelope {
+  method: Record<string, string>
+  suites: FactorySuite[]
+}

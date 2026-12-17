@@ -322,7 +322,7 @@ export function Subscriptions() {
             </table>
           </div>
         </Panel>
-        <Panel title="Top job purposes" kicker="worker jobs and the judge">
+        <Panel title="Top job purposes" kicker="worker jobs, factories and the judge">
           {purposes.size ? (
             <ul className="space-y-2 text-sm">
               {[...purposes.values()].sort((a, b) => b.tokens - a.tokens).slice(0, 10).map((q) => (

@@ -1660,6 +1660,256 @@ def collect_agents(cfg: Config, started: float) -> dict:
 
 
 # ---------------------------------------------------------------------------------------------
+# Factory ledgers: what each suite's software factory delivered and spent (read-only git fetch)
+# ---------------------------------------------------------------------------------------------
+
+FACTORY_DEFAULTS: dict[str, Any] = {
+    "ref": "main",
+    "path": "factory/ledger/ledger.json",
+    "titles": False,   # only a JSON true publishes request titles, urls, PRs and rework_of
+    "ssh_key": "",     # a read-only deploy key on this host, used alone (overrides GIT_SSH_COMMAND)
+    "account": "?",    # subscription label for the AI view
+    "project": "",     # AI-view project; default Org/repo from the remote
+}
+FACTORY_FETCH_TIMEOUT = 45  # fetch + show stay under 60 s per suite
+FACTORY_SHOW_TIMEOUT = 10
+FACTORY_TITLE_KEYS = ("title", "url", "prs", "rework_of")
+_MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
+_DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+class LedgerError(Exception):
+    """A fetch or parse failure. The message is a fixed, public-safe string: never git's stderr."""
+
+
+def project_from_remote(remote: str) -> str:
+    """Org/repo from git@host:Org/repo.git, ssh://host/Org/repo.git, https://host/Org/repo or a local path."""
+    tail = re.split(r"[:/]", remote.rstrip("/"))
+    parts = [p for p in tail if p]
+    if len(parts) < 2:
+        return ""
+    repo = parts[-1].removesuffix(".git")
+    return f"{parts[-2]}/{repo}" if repo else ""
+
+
+def suite_slug(suite: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]", "_", suite)[:64] or "_"
+
+
+def factory_entries(cfg: Config) -> list[dict]:
+    out, seen = [], set()
+    for e in cfg.targets.get("factory_ledgers") or []:
+        if not isinstance(e, dict):
+            continue
+        if not e.get("suite"):
+            if not all(str(k).startswith("_") for k in e):
+                log.warning("factory: skipping a factory_ledgers entry without a suite name")
+            continue
+        suite = str(e["suite"])
+        if suite in seen:
+            log.warning("factory: duplicate suite %s ignored", suite)
+            continue
+        seen.add(suite)
+        ent = {**FACTORY_DEFAULTS, **{k: v for k, v in e.items() if not str(k).startswith("_")}}
+        ent["suite"] = suite
+        ent["remote"] = str(ent.get("remote") or "")
+        ent["titles"] = ent.get("titles") is True
+        ent["account"] = str(ent.get("account") or "?")
+        ent["project"] = str(ent.get("project") or "") or project_from_remote(ent["remote"]) or suite
+        out.append(ent)
+    return out
+
+
+def factory_git_env(entry: dict) -> dict:
+    """The env for this entry's git: its own key alone, or plain ssh (and ~/.ssh/config) when it has none.
+
+    The systemd unit's GIT_SSH_COMMAND (the Watchtower deploy key) is never used for a factory remote.
+    """
+    env = {k: v for k, v in os.environ.items() if k not in ("GIT_SSH_COMMAND", "GIT_SSH")}
+    env["GIT_TERMINAL_PROMPT"] = "0"
+    if entry.get("ssh_key"):
+        key = os.path.expanduser(str(entry["ssh_key"]))
+        env["GIT_SSH_COMMAND"] = (f"ssh -i {shlex.quote(key)} -o IdentitiesOnly=yes -o BatchMode=yes "
+                                  "-o ConnectTimeout=15")
+    return env
+
+
+def _factory_git(bare: Path, args: list[str], env: dict, timeout: float) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", f"--git-dir={bare}", *args], capture_output=True, text=True, env=env, timeout=timeout)
+
+
+def fetch_factory_ledger(cfg: Config, entry: dict) -> dict:
+    """Read <ref>:<path> from the entry's remote into a private bare repo under the state dir. Read-only."""
+    remote, ref, path = entry.get("remote", ""), str(entry.get("ref") or ""), str(entry.get("path") or "")
+    if not remote or not ref or not path or any(x.startswith("-") for x in (remote, ref, path)):
+        raise LedgerError("bad config entry")
+    bare = cfg.state_dir / "factory" / "git" / f"{suite_slug(entry['suite'])}.git"
+    env = factory_git_env(entry)
+    try:
+        if not (bare / "HEAD").exists():
+            bare.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["git", "init", "--bare", "-q", str(bare)], capture_output=True, text=True, env=env,
+                           timeout=FACTORY_SHOW_TIMEOUT, check=True)
+        # The remote is passed on the command line only: it is never written to git config.
+        p = _factory_git(bare, ["fetch", "--depth=1", "--no-tags", "--quiet", remote, f"+{ref}:refs/watchtower/ledger"],
+                         env, FACTORY_FETCH_TIMEOUT)
+        if p.returncode != 0:
+            log.debug("factory: %s: git fetch: %s", entry["suite"], scrub(p.stderr))
+            raise LedgerError(f"fetch failed (git exit {p.returncode})")
+        p = _factory_git(bare, ["show", f"refs/watchtower/ledger:{path}"], env, FACTORY_SHOW_TIMEOUT)
+        if p.returncode != 0:
+            log.debug("factory: %s: git show: %s", entry["suite"], scrub(p.stderr))
+            raise LedgerError("ledger file not found at ref")
+    except subprocess.TimeoutExpired:
+        raise LedgerError("fetch timed out") from None
+    except FileNotFoundError:
+        raise LedgerError("git not available") from None
+    except subprocess.CalledProcessError as e:
+        raise LedgerError(f"fetch failed (git exit {e.returncode})") from None
+    try:
+        raw = json.loads(p.stdout)
+    except ValueError:
+        raise LedgerError("ledger is not valid JSON") from None
+    if not isinstance(raw, dict):
+        raise LedgerError("ledger is not valid JSON")
+    sv = raw.get("schema_version")
+    if sv != 1 or isinstance(sv, bool):
+        raise LedgerError(f"unsupported schema_version {sv if isinstance(sv, int) and not isinstance(sv, bool) else '?'}")
+    try:
+        parse_iso(str(raw.get("generated_at")))
+        if not isinstance(raw.get("generated_at"), str):
+            raise ValueError
+    except (ValueError, TypeError):
+        raise LedgerError("ledger has no valid generated_at") from None
+    return raw
+
+
+def _s(v: Any, limit: int = 300) -> str | None:
+    return scrub(v, limit) if isinstance(v, str) else None
+
+
+def _n(v: Any) -> float | int | None:
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    return v if v == v and v not in (float("inf"), float("-inf")) else None
+
+
+def _i(v: Any) -> int | None:
+    return v if isinstance(v, int) and not isinstance(v, bool) else None
+
+
+def _tokens(v: Any) -> dict:
+    v = v if isinstance(v, dict) else {}
+    return {k: _i(v.get(k)) or 0 for k in ("input", "output", "cache_write", "cache_read")}
+
+
+def _spend(v: Any) -> dict:
+    v = v if isinstance(v, dict) else {}
+    return {"runs": _i(v.get("runs")) or 0, "errors": _i(v.get("errors")) or 0, "tokens": _tokens(v.get("tokens")),
+            "api_usd": _n(v.get("api_usd")) or 0, "model_minutes": _n(v.get("model_minutes")) or 0}
+
+
+def _spend_map(v: Any) -> dict:
+    if not isinstance(v, dict):
+        return {}
+    return {scrub(k, 60): _spend(x) for k, x in list(v.items())[:20] if isinstance(k, str)}
+
+
+def _https(v: Any) -> str | None:
+    return scrub(v, 500) if isinstance(v, str) and v.startswith("https://") else None
+
+
+def _norm_request(r: dict, titles: bool) -> dict:
+    out = {
+        "issue_repo": _s(r.get("issue_repo")), "issue": _i(r.get("issue")), "app": _s(r.get("app")),
+        "kind": _s(r.get("kind")), "status": _s(r.get("status")),
+        **{k: _s(r.get(k)) for k in ("created_at", "approved_at", "first_pr_at", "merged_at")},
+        "estimate_hours_upfront": _n(r.get("estimate_hours_upfront")),
+        "estimate_hours_final": _n(r.get("estimate_hours_final")),
+        "delivered_hours": _n(r.get("delivered_hours")) or 0, "estimate_source": _s(r.get("estimate_source")),
+        "spend": _spend(r.get("spend")), "by_phase": _spend_map(r.get("by_phase")), "by_role": _spend_map(r.get("by_role")),
+        "fix_rounds": _i(r.get("fix_rounds")) or 0, "revisions": _i(r.get("revisions")) or 0,
+        "first_pass": r.get("first_pass") is True, "owner_touches": _i(r.get("owner_touches")),
+        "retries": _i(r.get("retries")) or 0,
+        **{k: _n(r.get(k)) for k in ("lead_hours", "approval_wait_hours", "review_wait_hours")},
+    }
+    if titles:  # R8: the four title fields exist only for suites whose titles may be public
+        if (t := _s(r.get("title"))) is not None:
+            out["title"] = t
+        if (t := _s(r.get("rework_of"))) is not None:
+            out["rework_of"] = t
+        if (u := _https(r.get("url"))) is not None:
+            out["url"] = u
+        if isinstance(r.get("prs"), list):
+            prs = [u for u in map(_https, r["prs"]) if u]
+            if prs:
+                out["prs"] = prs
+    return out
+
+
+def _norm_month(m: dict) -> dict | None:
+    if not isinstance(m.get("month"), str) or not _MONTH_RE.match(m["month"]):
+        return None
+    return {"month": m["month"], "merged": _i(m.get("merged")) or 0, "delivered_hours": _n(m.get("delivered_hours")) or 0,
+            "spend": _spend(m.get("spend")), "rework_api_usd": _n(m.get("rework_api_usd")) or 0,
+            "rework_share": _n(m.get("rework_share")) or 0,
+            "api_usd_per_delivered_hour": _n(m.get("api_usd_per_delivered_hour")),
+            "first_pass_rate": _n(m.get("first_pass_rate")), "median_lead_hours": _n(m.get("median_lead_hours")),
+            "owner_touches": _i(m.get("owner_touches"))}
+
+
+def _norm_day(d: dict) -> dict | None:
+    if not isinstance(d.get("date"), str) or not _DAY_RE.match(d["date"]):
+        return None
+    return {"date": d["date"], "app": _s(d.get("app"), 60) or "?", "role": _s(d.get("role"), 60) or "?", **_spend(d)}
+
+
+def normalize_ledger(raw: dict, titles: bool) -> tuple[dict, dict]:
+    """Rebuild a fetched ledger from known fields only (R9); title fields only when titles (R8)."""
+    def rows(key: str, fn: Callable[[dict], dict | None]) -> list[dict]:
+        v = raw.get(key)
+        return [x for x in (fn(r) for r in v if isinstance(r, dict)) if x is not None] if isinstance(v, list) else []
+
+    section = {
+        "generated_at": raw.get("generated_at"),
+        "engine": _s(raw.get("engine"), 120),
+        "months": rows("months", _norm_month),
+        "days": rows("days", _norm_day),
+        "requests": rows("requests", lambda r: _norm_request(r, titles)),
+    }
+    m = raw.get("method")
+    method = ({scrub(k, 60): scrub(v, 600) for k, v in list(m.items())[:20] if isinstance(k, str) and isinstance(v, str)}
+              if isinstance(m, dict) else {})
+    return section, method
+
+
+def collect_factory(cfg: Config, started: float) -> dict:
+    suites, method = [], None
+    for e in factory_entries(cfg):
+        base = {"suite": e["suite"], "titles": e["titles"]}
+        try:
+            section, m = normalize_ledger(fetch_factory_ledger(cfg, e), e["titles"])
+        except Exception as ex:  # noqa: BLE001 - one suite failing never stops the others
+            msg = str(ex) if isinstance(ex, LedgerError) else "fetch failed"
+            log.warning("factory: %s: %s", e["suite"], msg)
+            suites.append({**base, "status": "missing", "error": msg, "generated_at": None, "engine": None,
+                           "months": [], "days": [], "requests": []})
+            continue
+        if method is None:
+            method = m
+        write_json_atomic(cfg.state_dir / "factory" / f"{suite_slug(e['suite'])}.json",
+                          {**base, "project": e["project"], "account": e["account"], "fetched_at": iso(now_utc()), **section})
+        suites.append({**base, "status": "ok", "error": None, **section})
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "generated_at": iso(now_utc()),
+        "collector": collector_meta(cfg, started),
+        "method": method or {},
+        "suites": suites,
+    }
+
+
+# ---------------------------------------------------------------------------------------------
 # Subscriptions: how much of each Claude subscription is used, and by which project for what
 # ---------------------------------------------------------------------------------------------
 
@@ -2066,6 +2316,18 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
             tokens_in=t.get("input", 0), tokens_out=t.get("output", 0), cache_read=t.get("cache_read", 0),
             cache_write=t.get("cache_write", 0), jobs=1, cost_usd=r.get("cost_usd") or 0)
 
+    # Software factories: each suite's role runs by app and role, from the last good copy of its ledger (UTC days, as
+    # published). A suite whose fetch failed this run keeps its history from that cache.
+    for e in factory_entries(cfg):
+        led = read_json(cfg.state_dir / "factory" / f"{suite_slug(e['suite'])}.json")
+        if not isinstance(led, dict):
+            continue
+        for d in led.get("days") or []:
+            t = d.get("tokens") or {}
+            add(d["date"], e["account"] or "?", e["project"], "development", "factory", f"{d.get('app')}/{d.get('role')}",
+                tokens_in=t.get("input", 0), tokens_out=t.get("output", 0), cache_read=t.get("cache_read", 0),
+                cache_write=t.get("cache_write", 0), jobs=d.get("runs", 0), cost_usd=d.get("api_usd") or 0)
+
     # Watchtower's own judge: maintenance for Watchtower, on whichever account its host was logged into.
     host_fp = {h["name"]: (read_json(cfg.state_dir / "agents" / f"{h['name']}.json", {}) or {}).get("account_fp", "")
                for h in ({**AGENTS_DEFAULTS, **cfg.targets.get("agents", {})})["hosts"]}
@@ -2107,7 +2369,9 @@ def collect_subscriptions(cfg: Config, started: float) -> dict:
                       "read from Claude after every worker job, or by a tiny hourly probe from the account's worker "
                       "container. It counts all use of that account, including chat and anything Watchtower can't see."),
             "tokens": ("Token breakdowns come from what Watchtower can see: coding-session transcripts on the agent hosts "
-                       "(attributed to the host's login at scan time), worker-job ledgers, and Watchtower's own judge. "
+                       "(attributed to the host's login at scan time), worker-job ledgers, the software factories' published "
+                       "ledgers (role runs by app and role, in UTC days; their cost is the API-equivalent yardstick, not a "
+                       "bill), and Watchtower's own judge. "
                        "Fresh tokens = input + output + cache writes; cache reads are shown apart. Judgments before Dec 7, "
                        "2026 didn't record the split, so their input counts as cache reads."),
             "categories": ("development = building (coding sessions, automated engineering); workflow = running (the apps' own "
@@ -2205,6 +2469,7 @@ MODULES: dict[str, tuple[str, Callable[[Config, float], dict]]] = {
     "roadmap": ("roadmap.json", collect_roadmap),
     "ai": ("ai_usage.json", collect_ai_usage),
     "agents": ("agents.json", collect_agents),
+    "factory": ("factory.json", collect_factory),
     "subscriptions": ("subscriptions.json", collect_subscriptions),
 }
 
@@ -2227,6 +2492,9 @@ def main(argv: list[str] | None = None) -> int:
     # (the cron line names only velocity,agents).
     if "agents" in wanted and "subscriptions" not in wanted and cfg.targets.get("subscriptions", {}).get("accounts"):
         wanted.insert(wanted.index("agents") + 1, "subscriptions")
+    # subscriptions reads the factory ledgers' cache, so the factory fetch runs just before it.
+    if "subscriptions" in wanted and "factory" not in wanted:
+        wanted.insert(wanted.index("subscriptions"), "factory")
     changed, significant, failures = [], False, []
     for name in wanted:
         if name not in MODULES:

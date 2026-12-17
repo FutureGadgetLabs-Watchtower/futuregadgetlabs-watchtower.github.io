@@ -329,6 +329,25 @@
     },
     "efficiency_days": 7
   },
+  "factory_ledgers": [
+    {
+      "_comment": "Each suite's software-factory ledger, fetched read-only into the collector's state dir (module factory, runs just before subscriptions). suite: display name (required). remote: git URL or ssh alias (required). ref: default main. path: default factory/ledger/ledger.json. titles: default false; true publishes request titles, urls, PRs and rework_of, so only for suites whose titles may be public. ssh_key: a read-only deploy key on this host, used alone (overrides the unit's GIT_SSH_COMMAND; use a plain git@github.com remote with it). account: the subscription label the factory runs on, for the AI view (default ?). project: the AI-view project (default Org/repo from remote)."
+    },
+    {
+      "suite": "suite-a",
+      "remote": "git@github.com:Example-OrgA/suite-a-hq.git",
+      "ref": "main",
+      "path": "factory/ledger/ledger.json",
+      "titles": false,
+      "ssh_key": "~/.ssh/watchtower_suite-a_hq_ro",
+      "account": "A"
+    },
+    {
+      "suite": "suite-b",
+      "remote": "git@github-suite-b-hq-ro:Example-OrgB/suite-b-hq.git",
+      "titles": false
+    }
+  ],
   "health": {
     "backups": [
       {

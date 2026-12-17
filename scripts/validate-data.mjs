@@ -1,8 +1,11 @@
 // Sanity checks on /data before a build. Catches a truncated or malformed collector push so the
 // Pages deploy fails and the previous good site stays live. Not a full schema validator.
+// Usage: node scripts/validate-data.mjs [data-dir]   (default: ../data/)
 import fs from 'node:fs'
+import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 
-const dir = new URL('../data/', import.meta.url)
+const dir = process.argv[2] ? pathToFileURL(path.resolve(process.argv[2]) + path.sep) : new URL('../data/', import.meta.url)
 const errors = []
 const read = (f) => {
   try {
@@ -23,6 +26,7 @@ const files = {
   'ai_usage.json': ['period', 'production', 'engineering'],
   'agents.json': ['method', 'hosts', 'days'],
   'subscriptions.json': ['method', 'accounts', 'meter', 'days'],
+  'factory.json': ['method', 'suites'],
 }
 const SCHEMA = { 'velocity.json': 2 }
 for (const [f, keys] of Object.entries(files)) {
@@ -51,6 +55,33 @@ const r = read('roadmap.json')
 r?.items?.forEach((it) => {
   if (!['in_progress', 'planned', 'shipped'].includes(it.status)) errors.push(`roadmap.json ${it.id}: bad status ${it.status}`)
 })
+const fac = read('factory.json')
+const TITLE_KEYS = ['title', 'url', 'prs', 'rework_of']
+if (fac && !Array.isArray(fac.suites)) errors.push('factory.json: suites is not an array')
+if (fac && Array.isArray(fac.suites)) {
+  fac.suites.forEach((s, i) => {
+    const name = typeof s?.suite === 'string' && s.suite ? s.suite : null
+    const at = `factory.json ${name ?? `suites[${i}]`}`
+    if (!name) errors.push(`${at}: missing "suite"`)
+    if (!['ok', 'missing'].includes(s?.status)) errors.push(`${at}: bad status ${s?.status}`)
+    if (s?.status === 'ok') {
+      if (!isIso(s.generated_at)) errors.push(`${at}: generated_at is not a timestamp`)
+      for (const k of ['months', 'days', 'requests']) if (!Array.isArray(s[k])) errors.push(`${at}: ${k} is not an array`)
+    }
+    if (Array.isArray(s?.months)) s.months.forEach((m) => {
+      if (!/^\d{4}-\d{2}$/.test(m?.month)) errors.push(`${at}: bad month ${m?.month}`)
+    })
+    if (Array.isArray(s?.days)) s.days.forEach((d) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d?.date)) errors.push(`${at}: bad day ${d?.date}`)
+    })
+    // data/ is public: a suite whose titles are off must never carry request titles or links.
+    if (s?.titles !== true && Array.isArray(s?.requests)) s.requests.forEach((r) => {
+      for (const k of TITLE_KEYS) {
+        if (r && k in r) errors.push(`${at}: request ${r.issue_repo}#${r.issue} carries "${k}" but titles is off`)
+      }
+    })
+  })
+}
 if (!fs.existsSync(new URL('architecture.md', dir))) errors.push('architecture.md missing')
 
 // Everything in data/ is public (and so is its git history). Fail closed on anything that looks private.

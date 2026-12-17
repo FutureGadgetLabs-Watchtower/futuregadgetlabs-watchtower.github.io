@@ -11,6 +11,7 @@ const Velocity = lazy(() => import('./views/Velocity').then((m) => ({ default: m
 const Architecture = lazy(() => import('./views/Architecture').then((m) => ({ default: m.Architecture })))
 const Roadmap = lazy(() => import('./views/Roadmap').then((m) => ({ default: m.Roadmap })))
 const AiUsage = lazy(() => import('./views/AiUsage').then((m) => ({ default: m.AiUsage })))
+const Factory = lazy(() => import('./views/Factory').then((m) => ({ default: m.Factory })))
 
 export default function App() {
   const route = useRoute()
@@ -25,6 +26,7 @@ export default function App() {
           {route === 'architecture' && <Architecture />}
           {route === 'roadmap' && <Roadmap />}
           {route === 'ai' && <AiUsage />}
+          {route === 'factory' && <Factory now={now} />}
         </Suspense>
       </main>
       <footer className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-2 px-4 pt-4 pb-10 font-mono text-[0.68rem] text-ink-3">

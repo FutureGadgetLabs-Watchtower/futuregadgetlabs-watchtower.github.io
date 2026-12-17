@@ -7,6 +7,7 @@ export const ROUTES = [
   { id: 'architecture', label: 'Architecture', code: '03' },
   { id: 'roadmap', label: 'Roadmap', code: '04' },
   { id: 'ai', label: 'AI Telemetry', code: '05' },
+  { id: 'factory', label: 'Factory', code: '06' },
 ] as const
 export type RouteId = (typeof ROUTES)[number]['id']
 

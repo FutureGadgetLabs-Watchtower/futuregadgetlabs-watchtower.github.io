@@ -239,7 +239,8 @@ export function AiUsage() {
     <div>
       <PageHead code="05" title="AI & agent usage telemetry">
         How much of each Claude subscription is used, and what for: building, running and maintaining the projects. Meters
-        come from each account; token breakdowns from coding sessions, worker-job ledgers and Watchtower's own judge.
+        come from each account; token breakdowns from coding sessions, worker-job ledgers, the software factories' ledgers and
+        Watchtower's own judge.
       </PageHead>
       <div className="mb-4">
         <Segmented
