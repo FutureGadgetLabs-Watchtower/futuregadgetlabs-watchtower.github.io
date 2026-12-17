@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T18:00:42Z",
+  "generated_at": "2026-12-17T18:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T18:00:43Z",
-    "duration_ms": 1277,
+    "run_id": "2026-12-17T18:15:41Z",
+    "duration_ms": 2887,
     "mock": false
   },
   "method": {
@@ -133926,6 +133926,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-17T18:15:38Z",
+      "account": "B",
+      "five_hour": 0.47,
+      "seven_day": 0.75,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797535800,
+      "seven_day_resets": 1797829200
     }
   ],
   "days": [
@@ -142529,10 +142538,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 80,
-          "tokens_out": 23714,
-          "cache_read": 7769690,
-          "cache_write": 273913,
+          "tokens_in": 100,
+          "tokens_out": 35789,
+          "cache_read": 10847864,
+          "cache_write": 289479,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -142574,10 +142583,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 148,
-          "tokens_out": 82216,
-          "cache_read": 18280400,
-          "cache_write": 298705,
+          "tokens_in": 154,
+          "tokens_out": 83666,
+          "cache_read": 18931890,
+          "cache_write": 299566,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -142718,6 +142727,21 @@
           "cost_usd": 0.0992
         },
         {
+          "account": "B",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "scan_triage_bulk",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
           "account": "A",
           "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
           "category": "maintenance",
@@ -142740,7 +142764,7 @@
     "from": "2026-12-11",
     "to": "2026-12-17",
     "totals": {
-      "jobs": 8515,
+      "jobs": 8516,
       "load": 216999425,
       "output": 17725268,
       "open_weight_share": 0.004
@@ -142867,15 +142891,15 @@
         "source": "polyedge",
         "purpose": "scan_triage_bulk",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 284,
-        "per_day": 40.6,
+        "jobs": 285,
+        "per_day": 40.7,
         "peak_day": 157,
         "prev_jobs": 0,
         "expected_per_day": null,
         "ok": 185,
         "released": 0,
         "paused": 0,
-        "failed": 99,
+        "failed": 100,
         "hashed": 185,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
@@ -142884,9 +142908,9 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 6,
-        "avg_output": 7423,
+        "avg_output": 7397,
         "avg_cache_read": 124,
-        "avg_cache_write": 7821,
+        "avg_cache_write": 7794,
         "avg_duration_s": 103.0,
         "load": 13322818,
         "load_share": 0.0614,
@@ -143652,7 +143676,7 @@
         "purpose": "scan_triage_bulk",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · scan_triage_bulk",
-        "detail": "Averages 7,423 output tokens a job, 12% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 7,397 output tokens a job, 12% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
         "saving_share": 0.042
       },
@@ -143817,7 +143841,7 @@
         "purpose": "scan_triage_bulk",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · scan_triage_bulk fails 35% of the time",
-        "detail": "99 of 284 jobs failed or timed out after using tokens.",
+        "detail": "100 of 285 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
