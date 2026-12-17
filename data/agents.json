@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T16:00:47Z",
+  "generated_at": "2026-12-17T16:15:43Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T16:00:47Z",
-    "duration_ms": 3715,
+    "run_id": "2026-12-17T16:15:43Z",
+    "duration_ms": 4013,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-17T16:00:44+00:00",
+      "scanned_at": "2026-12-17T16:15:39+00:00",
       "files": 52
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-17T16:00:47+00:00",
+      "scanned_at": "2026-12-17T16:15:43+00:00",
       "files": 26046
     }
   ],
@@ -4397,13 +4397,13 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 41,
-          "responses": 131,
-          "attention_h": 1.98,
-          "busy_h": 0.53,
-          "tokens_in": 304969,
-          "cache_read": 21543725,
-          "tokens_out": 108498
+          "prompts": 43,
+          "responses": 158,
+          "attention_h": 2.06,
+          "busy_h": 0.7,
+          "tokens_in": 378258,
+          "cache_read": 27304523,
+          "tokens_out": 170163
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
           "sessions": 1,
@@ -4417,24 +4417,24 @@
         },
         "local:polyback": {
           "sessions": 1,
-          "prompts": 3,
-          "responses": 19,
-          "attention_h": 0.36,
-          "busy_h": 0.08,
-          "tokens_in": 150722,
-          "cache_read": 2871191,
-          "tokens_out": 21941
+          "prompts": 6,
+          "responses": 29,
+          "attention_h": 0.55,
+          "busy_h": 0.13,
+          "tokens_in": 167714,
+          "cache_read": 4712060,
+          "tokens_out": 38044
         }
       },
       "automated": {},
-      "attention_h": 2.1,
+      "attention_h": 2.32,
       "parallel": {
-        "any_busy_h": 0.68,
-        "agent_busy_h": 0.69,
+        "any_busy_h": 0.88,
+        "agent_busy_h": 0.89,
         "peak": 2
       },
       "models": {
-        "claude-opus-5-5": 162,
+        "claude-opus-5-5": 199,
         "claude-haiku-5-5": 5
       }
     }
