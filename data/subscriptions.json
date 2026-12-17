@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T23:00:37Z",
+  "generated_at": "2026-12-17T23:15:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T23:00:38Z",
-    "duration_ms": 1121,
+    "run_id": "2026-12-17T23:15:42Z",
+    "duration_ms": 2748,
     "mock": false
   },
   "method": {
     "timezone": "America/Detroit",
     "meter": "Utilization is each subscription's own usage meter: the share of its 5-hour and 7-day limits used, read from Claude after every worker job, or by a tiny hourly probe from the account's worker container. It counts all use of that account, including chat and anything Watchtower can't see.",
-    "tokens": "Token breakdowns come from what Watchtower can see: coding-session transcripts on the agent hosts (attributed to the host's login at scan time), worker-job ledgers, and Watchtower's own judge. Fresh tokens = input + output + cache writes; cache reads are shown apart. Judgments before Dec 7, 2026 didn't record the split, so their input counts as cache reads.",
+    "tokens": "Token breakdowns come from what Watchtower can see: coding-session transcripts on the agent hosts (attributed to the host's login at scan time), worker-job ledgers, the software factories' published ledgers (role runs by app and role, in UTC days; their cost is the API-equivalent yardstick, not a bill), and Watchtower's own judge. Fresh tokens = input + output + cache writes; cache reads are shown apart. Judgments before Dec 7, 2026 didn't record the split, so their input counts as cache reads.",
     "categories": "development = building (coding sessions, automated engineering); workflow = running (the apps' own AI jobs); maintenance = keeping things healthy (infra repos, data repair, monitoring, the judge).",
     "cost_centers": "R&D = building and maintaining the projects: coding sessions, development jobs and Watchtower's judge. Runtime = the apps doing their job: worker jobs in the workflow and maintenance categories. Runtime is an operating cost and never enters the productivity ratios.",
     "cache_hit": "Cache hit rate = cache reads / (cache reads + fresh input + cache writes): the share of input served from the prompt cache. High rates are why raw token totals look so large."
@@ -134079,6 +134079,15 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797552600,
       "seven_day_resets": 1797861600
+    },
+    {
+      "t": "2026-12-17T23:15:39Z",
+      "account": "B",
+      "five_hour": 1.0,
+      "seven_day": 0.84,
+      "status": "rejected",
+      "five_hour_resets": 1797553800,
+      "seven_day_resets": 1797829200
     }
   ],
   "days": [
@@ -142672,7 +142681,7 @@
           "cache_read": 29837118,
           "cache_write": 390156,
           "jobs": 0,
-          "sessions": 1,
+          "sessions": 2,
           "cost_usd": 0.0
         },
         {
@@ -142682,10 +142691,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 452,
-          "tokens_out": 196949,
-          "cache_read": 41575710,
-          "cache_write": 561022,
+          "tokens_in": 472,
+          "tokens_out": 209944,
+          "cache_read": 42494203,
+          "cache_write": 829635,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -142727,12 +142736,27 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 550,
-          "tokens_out": 202703,
-          "cache_read": 44497901,
-          "cache_write": 512335,
+          "tokens_in": 580,
+          "tokens_out": 212504,
+          "cache_read": 46404159,
+          "cache_write": 659742,
           "jobs": 0,
           "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "A",
+          "project": "local:FG-GameJam",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 58,
+          "tokens_out": 24134,
+          "cache_read": 2251102,
+          "cache_write": 95728,
+          "jobs": 0,
+          "sessions": 1,
           "cost_usd": 0.0
         },
         {
