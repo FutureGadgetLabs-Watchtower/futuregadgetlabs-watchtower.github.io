@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T17:45:46Z",
+  "generated_at": "2026-12-17T18:00:42Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T17:45:47Z",
-    "duration_ms": 1135,
+    "run_id": "2026-12-17T18:00:43Z",
+    "duration_ms": 1277,
     "mock": false
   },
   "method": {
@@ -133917,6 +133917,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-17T17:55:10Z",
+      "account": "A",
+      "five_hour": 0.29,
+      "seven_day": 0.69,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -142520,10 +142529,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 58,
-          "tokens_out": 14462,
-          "cache_read": 5443060,
-          "cache_write": 266259,
+          "tokens_in": 80,
+          "tokens_out": 23714,
+          "cache_read": 7769690,
+          "cache_write": 273913,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -142565,10 +142574,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 84,
-          "tokens_out": 44780,
-          "cache_read": 9530083,
-          "cache_write": 259007,
+          "tokens_in": 148,
+          "tokens_out": 82216,
+          "cache_read": 18280400,
+          "cache_write": 298705,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -142700,13 +142709,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 28614,
-          "tokens_out": 3151,
-          "cache_read": 18567,
-          "cache_write": 7989,
-          "jobs": 1,
+          "tokens_in": 43079,
+          "tokens_out": 4412,
+          "cache_read": 27598,
+          "cache_write": 11038,
+          "jobs": 2,
           "sessions": 0,
-          "cost_usd": 0.0684
+          "cost_usd": 0.0992
         },
         {
           "account": "A",
@@ -142731,9 +142740,9 @@
     "from": "2026-12-11",
     "to": "2026-12-17",
     "totals": {
-      "jobs": 8514,
-      "load": 216922972,
-      "output": 17724007,
+      "jobs": 8515,
+      "load": 216999425,
+      "output": 17725268,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -142764,8 +142773,8 @@
         "avg_cache_write": 10470,
         "avg_duration_s": 15.9,
         "load": 54727991,
-        "load_share": 0.2523,
-        "output_share": 0.3205
+        "load_share": 0.2522,
+        "output_share": 0.3204
       },
       {
         "source": "grading-predictor",
@@ -142793,7 +142802,7 @@
         "avg_cache_write": 2108,
         "avg_duration_s": 7.6,
         "load": 30166832,
-        "load_share": 0.1391,
+        "load_share": 0.139,
         "output_share": 0.2043
       },
       {
@@ -142822,7 +142831,7 @@
         "avg_cache_write": 11027,
         "avg_duration_s": 6.5,
         "load": 19774672,
-        "load_share": 0.0912,
+        "load_share": 0.0911,
         "output_share": 0.0575
       },
       {
@@ -142967,7 +142976,7 @@
         "avg_cache_write": 8243,
         "avg_duration_s": 6.5,
         "load": 8365025,
-        "load_share": 0.0386,
+        "load_share": 0.0385,
         "output_share": 0.0294
       },
       {
@@ -143148,30 +143157,30 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 36,
-        "per_day": 5.1,
+        "jobs": 37,
+        "per_day": 5.3,
         "peak_day": 15,
         "prev_jobs": 23,
         "expected_per_day": null,
-        "ok": 35,
+        "ok": 36,
         "released": 0,
         "paused": 0,
         "failed": 1,
-        "hashed": 35,
+        "hashed": 36,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.3,
         "avg_images": 0.0,
-        "avg_input": 17905,
-        "avg_output": 1916,
-        "avg_cache_read": 10200,
-        "avg_cache_write": 6143,
-        "avg_duration_s": 13.6,
-        "load": 3907891,
-        "load_share": 0.018,
-        "output_share": 0.0039
+        "avg_input": 17812,
+        "avg_output": 1898,
+        "avg_cache_read": 10168,
+        "avg_cache_write": 6059,
+        "avg_duration_s": 13.5,
+        "load": 3984344,
+        "load_share": 0.0184,
+        "output_share": 0.004
       },
       {
         "source": "fg-collect",
@@ -143257,7 +143266,7 @@
         "avg_cache_write": 8603,
         "avg_duration_s": 98.4,
         "load": 2418943,
-        "load_share": 0.0112,
+        "load_share": 0.0111,
         "output_share": 0.0221
       },
       {
@@ -143689,7 +143698,7 @@
         "title": "grading-predictor · outline_check repeats identical jobs",
         "detail": "259 of 2123 fingerprinted jobs had exactly the same input (prompt, schema, model and images) as an earlier one.",
         "action": "Find what re-queues them (retries, re-checks, page reloads) and reuse the earlier answer in the app; or ask for a worker-side result cache for this purpose.",
-        "saving_share": 0.0132
+        "saving_share": 0.0131
       },
       {
         "rule": "fresh_input",
