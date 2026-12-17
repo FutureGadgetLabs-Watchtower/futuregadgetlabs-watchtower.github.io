@@ -20,6 +20,7 @@ futuregadgetlabs-watchtower.github.io/
 │   ├── changelog.json                release notes across orgs
 │   ├── roadmap.json                  milestones + in_progress / planned / shipped items
 │   ├── ai_usage.json                 in-app (worker pool) + engineering-agent usage
+│   ├── factory.json                  each suite's software-factory ledger: requests, months, daily usage by role
 │   └── architecture.md               prose, tables and ```mermaid diagrams
 ├── collector/
 │   ├── sync_watchtower.py            stdlib-only Python collector (runs on a PVE node)
@@ -27,12 +28,13 @@ futuregadgetlabs-watchtower.github.io/
 │   ├── watchtower.config.example.json  orgs, repos, check targets, AI log paths → copy to watchtower.config.json
 │   └── systemd/                      .service + .timer (every 15 min)
 ├── scripts/validate-data.mjs         CI gate: malformed data fails the build, last good deploy stays up
+│                                     (`node scripts/validate-data.mjs [dir]` checks another data dir)
 ├── src/
 │   ├── data.ts                       imports /data/* (bundled at build time)
 │   ├── types.ts                      the schemas for every /data file
 │   ├── components/                   Header (sync indicator), Mermaid, charts, ui primitives
-│   ├── views/                        Health, Velocity, Architecture, Roadmap, AiUsage
-│   └── lib/                          formatting, STALE logic, hash router
+│   ├── views/                        Health, Velocity, Architecture, Roadmap, AiUsage, Factory
+│   └── lib/                          formatting, STALE logic, hash router, factory.ts (Factory view logic)
 ├── index.html · vite.config.ts · tsconfig.json · package.json
 ```
 
@@ -45,9 +47,11 @@ npm install
 npm run dev            # http://localhost:5173
 npm run build          # typecheck + static build into dist/
 npm run validate-data  # what CI runs before building
+npm test               # node --test (src/lib, scripts) + python unittest (collector); no dependencies
 ```
 
-Routes are hash-based (`#/health`, `#/velocity`, `#/architecture`, `#/roadmap`, `#/ai`), so deep
+Routes are hash-based (`#/health`, `#/velocity`, `#/architecture`, `#/roadmap`, `#/ai`,
+`#/factory`), so deep
 links work on Pages without a 404 fallback.
 
 The files in `/data` are **sample data**: their `collector.mock` is `true`, and the site shows a
@@ -80,6 +84,35 @@ offline behavior working as intended.
 - **Engineering AI usage** reads only timestamps, cwd, token counts and a task category from
   Claude Code transcripts. The category is guessed from keywords in the first prompt. Prompt text
   is never written out.
+- **Factory ledgers** (`factory.json`, module `factory`): see below. A suite's request titles,
+  URLs, PRs and `rework_of` are published only when its `titles` is `true`.
+
+## Factory ledgers
+
+Each suite's software factory publishes a nightly `ledger.json` to its HQ repo. The `factory`
+module reads it and writes `data/factory.json`, which the **Factory** view (`#/factory`) shows:
+month KPIs, monthly hours, $ and rework charts, daily API $ by role, and a requests table, per
+suite or across all suites.
+
+- **Config.** `factory_ledgers` in `collector/watchtower.config.json` is a list of
+  `{suite, remote, ref, path, titles, ssh_key, account, project}`. Only `suite` and `remote` are
+  required. See the example config for the defaults.
+- **Read-only.** Each ledger is fetched with a shallow `git fetch` into a private bare repo
+  under `collector/state/factory/git/`. Nothing is pushed, and the Watchtower clone is never
+  touched. With `ssh_key`, that read-only deploy key is used alone, overriding the unit's
+  `GIT_SSH_COMMAND`. Without it, plain ssh config applies. The last good copy is cached in
+  `collector/state/factory/<suite>.json`.
+- **Privacy: `titles`.** It defaults to `false`, and then no request in that suite's section
+  has `title`, `url`, `prs` or `rework_of`, whatever the HQ published. The collector strips
+  them, and `validate-data` fails the build if a `titles: false` suite carries any of them. Only
+  `https://` links are kept, and every other field is rebuilt from the known ledger fields.
+- **Missing and stale.** A ledger that can't be fetched or read publishes as
+  `status: "missing"` with a short error, and is left out of the totals. A ledger older than 48 h
+  shows STALE in the browser.
+- **AI view.** Each ledger's daily usage by app and role is added to `subscriptions.json` as
+  `source: "factory"` rows (development, R&D, cost = API-equivalent $), taken from the cache, so a
+  failed fetch doesn't drop history. `factory` runs just before `subscriptions` whenever that
+  runs.
 
 ## Velocity and the senior-hours judge
 

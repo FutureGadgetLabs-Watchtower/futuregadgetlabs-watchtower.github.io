@@ -9,7 +9,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "validate-data": "node scripts/validate-data.mjs"
+    "validate-data": "node scripts/validate-data.mjs",
+    "test": "node --test src/lib/*.test.ts scripts/*.test.mjs && python3 -m unittest discover -s collector -p 'test_*.py'"
   },
   "dependencies": {
     "marked": "^18.3.0",
