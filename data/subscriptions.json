@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-17T10:15:36Z",
+  "generated_at": "2026-12-17T10:30:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-17T10:15:37Z",
-    "duration_ms": 1102,
+    "run_id": "2026-12-17T10:30:43Z",
+    "duration_ms": 5172,
     "mock": false
   },
   "method": {
@@ -133647,6 +133647,33 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-17T10:23:33Z",
+      "account": "A",
+      "five_hour": 0.02,
+      "seven_day": 0.65,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-17T10:30:38Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.99,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797517800,
+      "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-17T10:30:38Z",
+      "account": "B",
+      "five_hour": 0.0,
+      "seven_day": 0.7,
+      "status": "allowed",
+      "five_hour_resets": 1797517800,
+      "seven_day_resets": 1797829200
     }
   ],
   "days": [
@@ -142310,13 +142337,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "cross_venue_check",
-          "tokens_in": 20,
-          "tokens_out": 7669,
+          "tokens_in": 30,
+          "tokens_out": 9955,
           "cache_read": 0,
-          "cache_write": 10582,
-          "jobs": 2,
+          "cache_write": 15686,
+          "jobs": 3,
           "sessions": 0,
-          "cost_usd": 0.0595
+          "cost_usd": 0.0812
         },
         {
           "account": "B",
@@ -142371,9 +142398,9 @@
     "from": "2026-12-11",
     "to": "2026-12-17",
     "totals": {
-      "jobs": 8500,
-      "load": 214589955,
-      "output": 17661616,
+      "jobs": 8501,
+      "load": 214607775,
+      "output": 17663902,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -142462,7 +142489,7 @@
         "avg_cache_write": 11027,
         "avg_duration_s": 6.5,
         "load": 19774672,
-        "load_share": 0.0922,
+        "load_share": 0.0921,
         "output_share": 0.0577
       },
       {
@@ -142811,7 +142838,7 @@
         "avg_duration_s": 13.5,
         "load": 3647773,
         "load_share": 0.017,
-        "output_share": 0.0037
+        "output_share": 0.0036
       },
       {
         "source": "fg-collect",
@@ -142846,16 +142873,16 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 185,
-        "per_day": 26.4,
+        "jobs": 186,
+        "per_day": 26.6,
         "peak_day": 60,
         "prev_jobs": 125,
         "expected_per_day": null,
-        "ok": 124,
+        "ok": 125,
         "released": 0,
         "paused": 0,
         "failed": 61,
-        "hashed": 124,
+        "hashed": 125,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -142863,13 +142890,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 7,
-        "avg_output": 1883,
+        "avg_output": 1885,
         "avg_cache_read": 0,
-        "avg_cache_write": 3598,
+        "avg_cache_write": 3606,
         "avg_duration_s": 23.5,
-        "load": 2574698,
-        "load_share": 0.012,
-        "output_share": 0.0197
+        "load": 2592518,
+        "load_share": 0.0121,
+        "output_share": 0.0198
       },
       {
         "source": "polyedge",
@@ -142898,7 +142925,7 @@
         "avg_duration_s": 98.4,
         "load": 2418943,
         "load_share": 0.0113,
-        "output_share": 0.0222
+        "output_share": 0.0221
       },
       {
         "source": "fg-collect",
@@ -143230,7 +143257,7 @@
         "title": "Trim the output of grading-predictor · condition_check",
         "detail": "Averages 3,539 output tokens a job, 32% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.095
+        "saving_share": 0.0949
       },
       {
         "rule": "fresh_input",
@@ -143470,7 +143497,7 @@
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · cross_venue_check fails 33% of the time",
-        "detail": "61 of 185 jobs failed or timed out after using tokens.",
+        "detail": "61 of 186 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
