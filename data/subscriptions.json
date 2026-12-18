@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T04:45:35Z",
+  "generated_at": "2026-12-18T05:00:36Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-18T04:45:36Z",
-    "duration_ms": 1122,
+    "run_id": "2026-12-18T05:00:38Z",
+    "duration_ms": 1129,
     "mock": false
   },
   "method": {
@@ -142907,10 +142907,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 668,
-          "tokens_out": 247088,
-          "cache_read": 53436536,
-          "cache_write": 862677,
+          "tokens_in": 686,
+          "tokens_out": 250509,
+          "cache_read": 55004105,
+          "cache_write": 870888,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -143130,8 +143130,8 @@
   ],
   "efficiency": {
     "window_days": 7,
-    "from": "2026-12-11",
-    "to": "2026-12-17",
+    "from": "2026-12-12",
+    "to": "2026-12-18",
     "totals": {
       "jobs": 8529,
       "load": 218067014,
@@ -144012,7 +144012,7 @@
         "purpose": null,
         "project": null,
         "title": "Account A ran out of its weekly limit",
-        "detail": "At 95% or more from Fri Dec 11 00:00 until Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Sat Dec 12 00:00 until Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 25%, grading-predictor · outline_check 14%, grading-predictor · card_check 9%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
@@ -144023,7 +144023,7 @@
         "purpose": null,
         "project": null,
         "title": "Account B ran out of its weekly limit",
-        "detail": "At 95% or more from Fri Dec 11 00:15 until Mon Dec 14 00:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Sat Dec 12 00:15 until Mon Dec 14 00:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 25%, grading-predictor · outline_check 14%, grading-predictor · card_check 9%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
@@ -144034,7 +144034,7 @@
         "purpose": null,
         "project": null,
         "title": "Account C ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Fri Dec 11 00:15 until Sat Dec 12 13:00; and from Mon Dec 14 17:03, still full; resets about Sat Dec 19 13:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Sat Dec 12 00:15 until Sat Dec 12 13:00; and from Mon Dec 14 17:03, still full; resets about Sat Dec 19 13:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 25%, grading-predictor · outline_check 14%, grading-predictor · card_check 9%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
