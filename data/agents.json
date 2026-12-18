@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T04:00:37Z",
+  "generated_at": "2026-12-18T04:15:37Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-18T04:00:37Z",
-    "duration_ms": 3505,
+    "run_id": "2026-12-18T04:15:37Z",
+    "duration_ms": 3496,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-18T04:00:34+00:00",
+      "scanned_at": "2026-12-18T04:15:33+00:00",
       "files": 55
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-18T04:00:37+00:00",
+      "scanned_at": "2026-12-18T04:15:37+00:00",
       "files": 26046
     }
   ],
@@ -4417,13 +4417,13 @@
         },
         "local:polyback": {
           "sessions": 2,
-          "prompts": 56,
-          "responses": 300,
-          "attention_h": 4.16,
-          "busy_h": 1.03,
-          "tokens_in": 1012251,
-          "cache_read": 55649775,
-          "tokens_out": 274988
+          "prompts": 58,
+          "responses": 306,
+          "attention_h": 4.34,
+          "busy_h": 1.06,
+          "tokens_in": 1021656,
+          "cache_read": 56846361,
+          "tokens_out": 282382
         },
         "local:FG-GameJam": {
           "sessions": 1,
@@ -4447,14 +4447,14 @@
         }
       },
       "automated": {},
-      "attention_h": 8.68,
+      "attention_h": 8.87,
       "parallel": {
-        "any_busy_h": 3.02,
-        "agent_busy_h": 3.48,
+        "any_busy_h": 3.07,
+        "agent_busy_h": 3.53,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 918,
+        "claude-opus-5-5": 924,
         "claude-haiku-5-5": 5
       }
     }
