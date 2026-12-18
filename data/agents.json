@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-18T00:30:38Z",
+  "generated_at": "2026-12-18T00:45:35Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-18T00:30:38Z",
-    "duration_ms": 3529,
+    "run_id": "2026-12-18T00:45:35Z",
+    "duration_ms": 3533,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-18T00:30:34+00:00",
+      "scanned_at": "2026-12-18T00:45:32+00:00",
       "files": 55
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-18T00:30:37+00:00",
+      "scanned_at": "2026-12-18T00:45:35+00:00",
       "files": 26046
     }
   ],
@@ -4427,13 +4427,13 @@
         },
         "local:FG-GameJam": {
           "sessions": 1,
-          "prompts": 9,
-          "responses": 117,
-          "attention_h": 0.57,
-          "busy_h": 0.46,
-          "tokens_in": 270215,
-          "cache_read": 19329525,
-          "tokens_out": 142680
+          "prompts": 17,
+          "responses": 129,
+          "attention_h": 0.92,
+          "busy_h": 0.49,
+          "tokens_in": 289763,
+          "cache_read": 22884192,
+          "tokens_out": 156719
         },
         "FG-CollectLabs/infra": {
           "sessions": 2,
@@ -4447,14 +4447,14 @@
         }
       },
       "automated": {},
-      "attention_h": 7.59,
+      "attention_h": 7.94,
       "parallel": {
-        "any_busy_h": 2.89,
-        "agent_busy_h": 3.35,
+        "any_busy_h": 2.92,
+        "agent_busy_h": 3.38,
         "peak": 4
       },
       "models": {
-        "claude-opus-5-5": 849,
+        "claude-opus-5-5": 861,
         "claude-haiku-5-5": 5
       }
     }
