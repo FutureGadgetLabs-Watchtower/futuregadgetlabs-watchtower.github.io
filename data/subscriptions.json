@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T21:30:35Z",
+  "generated_at": "2026-12-19T21:45:34Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-19T21:30:36Z",
-    "duration_ms": 1121,
+    "run_id": "2026-12-19T21:45:35Z",
+    "duration_ms": 1102,
     "mock": false
   },
   "method": {
@@ -135537,6 +135537,15 @@
       "status": "rejected",
       "five_hour_resets": 1797732600,
       "seven_day_resets": 1797861600
+    },
+    {
+      "t": "2026-12-19T21:31:11Z",
+      "account": "C",
+      "five_hour": 0.0,
+      "seven_day": 0.09,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -144495,13 +144504,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "scan_triage",
-          "tokens_in": 45,
-          "tokens_out": 70967,
+          "tokens_in": 54,
+          "tokens_out": 78155,
           "cache_read": 0,
-          "cache_write": 82644,
-          "jobs": 5,
+          "cache_write": 101475,
+          "jobs": 6,
           "sessions": 0,
-          "cost_usd": 0.5202
+          "cost_usd": 0.5938
         },
         {
           "account": "C",
@@ -144586,9 +144595,9 @@
     "from": "2026-12-13",
     "to": "2026-12-19",
     "totals": {
-      "jobs": 6441,
-      "load": 172422216,
-      "output": 13464008,
+      "jobs": 6442,
+      "load": 172481703,
+      "output": 13471196,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -144619,8 +144628,8 @@
         "avg_cache_write": 9936,
         "avg_duration_s": 13.8,
         "load": 35314817,
-        "load_share": 0.2048,
-        "output_share": 0.256
+        "load_share": 0.2047,
+        "output_share": 0.2558
       },
       {
         "source": "grading-predictor",
@@ -144648,8 +144657,8 @@
         "avg_cache_write": 2105,
         "avg_duration_s": 7.5,
         "load": 23046032,
-        "load_share": 0.1337,
-        "output_share": 0.2033
+        "load_share": 0.1336,
+        "output_share": 0.2032
       },
       {
         "source": "polyedge",
@@ -144707,7 +144716,7 @@
         "avg_duration_s": 104.0,
         "load": 14384309,
         "load_share": 0.0834,
-        "output_share": 0.1684
+        "output_share": 0.1683
       },
       {
         "source": "grading-predictor",
@@ -144736,7 +144745,7 @@
         "avg_duration_s": 6.5,
         "load": 9780201,
         "load_share": 0.0567,
-        "output_share": 0.0495
+        "output_share": 0.0494
       },
       {
         "source": "grading-predictor",
@@ -144851,7 +144860,7 @@
         "avg_cache_write": 11924,
         "avg_duration_s": 10.5,
         "load": 7354790,
-        "load_share": 0.0427,
+        "load_share": 0.0426,
         "output_share": 0.01
       },
       {
@@ -144938,7 +144947,7 @@
         "avg_cache_write": 7833,
         "avg_duration_s": 6.4,
         "load": 5234189,
-        "load_share": 0.0304,
+        "load_share": 0.0303,
         "output_share": 0.0248
       },
       {
@@ -144974,16 +144983,16 @@
         "source": "polyedge",
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 57,
-        "per_day": 8.1,
+        "jobs": 58,
+        "per_day": 8.3,
         "peak_day": 18,
         "prev_jobs": 13,
         "expected_per_day": null,
-        "ok": 50,
+        "ok": 51,
         "released": 0,
         "paused": 0,
         "failed": 7,
-        "hashed": 50,
+        "hashed": 51,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -144991,13 +145000,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 8,
-        "avg_output": 9914,
-        "avg_cache_read": 324,
-        "avg_cache_write": 10139,
-        "avg_duration_s": 102.3,
-        "load": 3550323,
-        "load_share": 0.0206,
-        "output_share": 0.042
+        "avg_output": 9867,
+        "avg_cache_read": 319,
+        "avg_cache_write": 10289,
+        "avg_duration_s": 101.6,
+        "load": 3609810,
+        "load_share": 0.0209,
+        "output_share": 0.0425
       },
       {
         "source": "fg-collect",
@@ -145466,9 +145475,9 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · scan_triage",
-        "detail": "Averages 9,914 output tokens a job, 4% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 9,867 output tokens a job, 4% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0147
+        "saving_share": 0.0149
       },
       {
         "rule": "output_heavy",
@@ -145598,7 +145607,7 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · scan_triage fails 12% of the time",
-        "detail": "7 of 57 jobs failed or timed out after using tokens.",
+        "detail": "7 of 58 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
