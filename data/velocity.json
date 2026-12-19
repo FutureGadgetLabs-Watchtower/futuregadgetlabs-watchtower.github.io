@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-19T20:30:33Z",
+  "generated_at": "2026-12-19T20:45:32Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-19T20:30:33Z",
-    "duration_ms": 32072,
+    "run_id": "2026-12-19T20:45:32Z",
+    "duration_ms": 30576,
     "mock": false
   },
   "method": {
@@ -29,7 +29,7 @@
       "claude-sonnet-5-5"
     ],
     "judged_sets": 1259,
-    "total_sets": 1278,
+    "total_sets": 1279,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -43,7 +43,7 @@
   "excluded": {
     "merge_commits": 1590,
     "bot_commits": 208,
-    "automated_commits": 2233,
+    "automated_commits": 2234,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -514,6 +514,13 @@
       "id": "FG-InvestmentLabs/backtester",
       "org": "FG-InvestmentLabs",
       "name": "backtester",
+      "private": true,
+      "archived": false
+    },
+    {
+      "id": "FG-InvestmentLabs/investmentlabs-hq",
+      "org": "FG-InvestmentLabs",
+      "name": "investmentlabs-hq",
       "private": true,
       "archived": false
     },
@@ -18413,6 +18420,25 @@
           "senior_high": 0.4,
           "judged": 1,
           "written": 324,
+          "reworked": 0
+        },
+        "FG-InvestmentLabs/investmentlabs-hq": {
+          "commits": 1,
+          "additions": 2,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.5,
+          "prs": 0,
+          "code": 0,
+          "docs": 2,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
           "reworked": 0
         }
       }
