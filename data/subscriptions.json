@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T06:00:40Z",
+  "generated_at": "2026-12-19T06:15:35Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-19T06:00:41Z",
-    "duration_ms": 1119,
+    "run_id": "2026-12-19T06:15:40Z",
+    "duration_ms": 4275,
     "mock": false
   },
   "method": {
@@ -134934,6 +134934,24 @@
       "status": "allowed_warning",
       "five_hour_resets": 1797661800,
       "seven_day_resets": 1797703200
+    },
+    {
+      "t": "2026-12-19T06:15:35Z",
+      "account": "B",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1797678600,
+      "seven_day_resets": 1797829200
+    },
+    {
+      "t": "2026-12-19T06:15:35Z",
+      "account": "A",
+      "five_hour": 0.01,
+      "seven_day": 0.99,
+      "status": "allowed_warning",
+      "five_hour_resets": 1797678600,
+      "seven_day_resets": 1797861600
     }
   ],
   "days": [
@@ -144665,8 +144683,8 @@
         "source": null,
         "purpose": null,
         "project": null,
-        "title": "Account A ran out of its weekly limit",
-        "detail": "At 95% or more from Sun Dec 13 00:00 until Mon Dec 14 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "title": "Account A ran out of its weekly limit 2 times",
+        "detail": "At 95% or more from Sun Dec 13 00:00 until Mon Dec 14 09:00; and from Sat Dec 19 01:15, still full; resets about Mon Dec 21 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: grading-predictor · condition_check 21%, grading-predictor · outline_check 14%, polyedge · automation_opus_confirm 10%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
