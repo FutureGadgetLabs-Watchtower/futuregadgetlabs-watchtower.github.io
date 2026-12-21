@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T15:15:35Z",
+  "generated_at": "2026-12-21T15:30:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-21T15:15:35Z",
-    "duration_ms": 33375,
+    "run_id": "2026-12-21T15:30:38Z",
+    "duration_ms": 36359,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1264,
-    "total_sets": 1284,
+    "judged_sets": 1265,
+    "total_sets": 1285,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1597,
+    "merge_commits": 1599,
     "bot_commits": 209,
-    "automated_commits": 2404,
+    "automated_commits": 2405,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -18239,7 +18239,7 @@
           "senior_high": 16.0,
           "judged": 1,
           "written": 242,
-          "reworked": 0
+          "reworked": 2
         },
         "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
@@ -18494,18 +18494,56 @@
           "additions": 150,
           "deletions": 13,
           "claude": 1,
-          "hours": 1.0,
+          "hours": 0.89,
           "prs": 1,
           "code": 157,
           "docs": 6,
           "tests": 0,
           "sets": 2,
           "unclassified": 0,
-          "senior": 0.1,
-          "senior_low": 0.05,
-          "senior_high": 0.2,
-          "judged": 1,
+          "senior": 0.25,
+          "senior_low": 0.1,
+          "senior_high": 0.5,
+          "judged": 2,
           "written": 123,
+          "reworked": 0
+        },
+        "FG-GameJam/gamejam-hq": {
+          "commits": 2,
+          "additions": 1071,
+          "deletions": 3,
+          "claude": 2,
+          "hours": 0.77,
+          "prs": 2,
+          "code": 553,
+          "docs": 521,
+          "tests": 514,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 421,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polylabs-hq": {
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.0,
+          "prs": 2,
+          "code": 0,
+          "docs": 0,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
           "reworked": 0
         }
       }
