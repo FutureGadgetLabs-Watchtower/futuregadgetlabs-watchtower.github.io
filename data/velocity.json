@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-21T22:15:32Z",
+  "generated_at": "2026-12-21T22:30:39Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-21T22:15:32Z",
-    "duration_ms": 30579,
+    "run_id": "2026-12-21T22:30:39Z",
+    "duration_ms": 37550,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1268,
-    "total_sets": 1287,
+    "judged_sets": 1267,
+    "total_sets": 1289,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1608,
+    "merge_commits": 1611,
     "bot_commits": 210,
-    "automated_commits": 2434,
+    "automated_commits": 2435,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -17816,7 +17816,7 @@
           "senior_high": 26.0,
           "judged": 1,
           "written": 501,
-          "reworked": 0
+          "reworked": 1
         },
         "FG-CollectLabs/market-tracker-frontend": {
           "commits": 1,
@@ -18490,21 +18490,21 @@
       "date": "2026-12-21",
       "by_project": {
         "FG-CollectLabs/collectibles-hq": {
-          "commits": 3,
-          "additions": 616,
+          "commits": 4,
+          "additions": 1054,
           "deletions": 106,
-          "claude": 1,
-          "hours": 1.15,
+          "claude": 2,
+          "hours": 1.53,
           "prs": 2,
           "code": 704,
-          "docs": 18,
+          "docs": 456,
           "tests": 0,
           "sets": 2,
           "unclassified": 0,
-          "senior": 0.3,
-          "senior_low": 0.15,
-          "senior_high": 0.6,
-          "judged": 2,
+          "senior": 0.1,
+          "senior_low": 0.05,
+          "senior_high": 0.2,
+          "judged": 1,
           "written": 317,
           "reworked": 21
         },
@@ -18513,7 +18513,7 @@
           "additions": 1883,
           "deletions": 22,
           "claude": 3,
-          "hours": 1.61,
+          "hours": 1.71,
           "prs": 3,
           "code": 1153,
           "docs": 752,
@@ -18532,7 +18532,7 @@
           "additions": 2307,
           "deletions": 11,
           "claude": 6,
-          "hours": 1.94,
+          "hours": 2.06,
           "prs": 6,
           "code": 2233,
           "docs": 85,
@@ -18551,7 +18551,7 @@
           "additions": 668,
           "deletions": 29,
           "claude": 2,
-          "hours": 0.65,
+          "hours": 0.69,
           "prs": 2,
           "code": 664,
           "docs": 33,
@@ -18564,6 +18564,44 @@
           "judged": 1,
           "written": 519,
           "reworked": 25
+        },
+        "FG-CollectLabs/market-tracker-backend": {
+          "commits": 1,
+          "additions": 534,
+          "deletions": 3,
+          "claude": 1,
+          "hours": 0.34,
+          "prs": 1,
+          "code": 537,
+          "docs": 0,
+          "tests": 437,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 378,
+          "reworked": 0
+        },
+        "FG-CollectLabs/grading-predictor-backend": {
+          "commits": 1,
+          "additions": 656,
+          "deletions": 10,
+          "claude": 1,
+          "hours": 0.34,
+          "prs": 1,
+          "code": 651,
+          "docs": 15,
+          "tests": 582,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 460,
+          "reworked": 0
         },
         "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
