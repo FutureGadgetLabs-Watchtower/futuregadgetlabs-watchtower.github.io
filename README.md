@@ -192,6 +192,28 @@ only by the collector (`~/fgl-watchtower-collector`), and runs under a lock.
 17 * * * *   /home/phil/fgl-watchtower-collector/collector/run.sh judge.py run --ssh-host agent2 --concurrency 1 >> /home/phil/.cache/fgl-watchtower-judge/judge.log 2>&1
 ```
 
+## HQ digest and alerts (Slack)
+
+`collector/digest.py` posts to the HQ Slack workspace with the Watchtower app (bot scope `chat:write`).
+It reads only the data files above and collects nothing itself.
+
+- **Daily digest** (`digest.py daily`): yesterday's UTC day per factory (merged, new, open, runs,
+  failed runs, API-equivalent spend, the month so far), the latest usage reading per Claude account,
+  and commits/PRs per org. Files still on sample data (health, AI usage) are named, never reported.
+- **Alerts** (`digest.py alerts`, after each sync): a Claude account at or over `meter_alert` of its
+  5-hour or weekly limit, a factory ledger that can't be read or is older than `ledger_stale_hours`,
+  and collector data older than `collector_stale_hours`. Each posts once, and again only after it
+  clears and comes back (state: `$WATCHTOWER_STATE_DIR/digest/alerts.json`). A suite's ledger alerts
+  go to its `suite_channels` entry, everything else to `alerts_channel`.
+- **Config:** the `digest` block of `watchtower.config.json` (see the example). **Token:**
+  `~/.config/fgl-watchtower/slack-bot-token`, mode 600.
+- Try it without posting: `collector/run.sh digest.py daily --dry-run`.
+
+```cron
+5-59/15 * * * * /home/phil/fgl-watchtower-collector/collector/run.sh digest.py alerts >> /home/phil/.cache/fgl-watchtower-digest.log 2>&1
+0 13 * * *      /home/phil/fgl-watchtower-collector/collector/run.sh digest.py daily >> /home/phil/.cache/fgl-watchtower-digest.log 2>&1
+```
+
 ## Collector setup (on a Proxmox node)
 
 ```sh
