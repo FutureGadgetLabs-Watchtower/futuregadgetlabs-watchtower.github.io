@@ -360,11 +360,14 @@
     "telemetry_dir": "~/.local/state/fgl-watchtower/nodes"
   },
   "digest": {
-    "_comment": "collector/digest.py: the daily digest and alerts in the HQ Slack (Watchtower app, chat:write). channel: the digest channel ID (required). alerts_channel: default channel. suite_channels: suite name -> channel for that suite's alerts (default alerts_channel). meter_alert: account usage share that alerts (default 0.9). ledger_stale_hours (36), collector_stale_hours (2). The bot token is in ~/.config/fgl-watchtower/slack-bot-token (mode 600), never here.",
+    "_comment": "collector/digest.py: the daily digest and alerts in the HQ Slack (Watchtower app, chat:write). channel: the digest channel ID (required). alerts_channel: default channel. suite_channels: suite name -> channel for that suite's ledger alerts (default alerts_channel). org_channels: GitHub org -> channel for its services' down/up alerts (default alerts_channel). meter_alert: account usage share that alerts (default 0.9). ledger_stale_hours (36), collector_stale_hours (2). The bot token is in ~/.config/fgl-watchtower/slack-bot-token (mode 600), never here.",
     "channel": "C0123DIGEST",
     "alerts_channel": "C0123INFRA",
     "suite_channels": {
       "suite-a": "C0123SUITEA"
+    },
+    "org_channels": {
+      "Example-OrgA": "C0123SUITEA"
     },
     "meter_alert": 0.9,
     "ledger_stale_hours": 36,

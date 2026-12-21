@@ -199,12 +199,15 @@ It reads only the data files above and collects nothing itself.
 
 - **Daily digest** (`digest.py daily`): yesterday's UTC day per factory (merged, new, open, runs,
   failed runs, API-equivalent spend, the month so far), the latest usage reading per Claude account,
-  and commits/PRs per org. Files still on sample data (health, AI usage) are named, never reported.
+  commits/PRs per org, and health now (services, Proxmox nodes, backups, the health module's
+  alerts). Files still on sample data (e.g. AI usage) are named, never reported.
 - **Alerts** (`digest.py alerts`, after each sync): a Claude account at or over `meter_alert` of its
   5-hour or weekly limit, a factory ledger that can't be read or is older than `ledger_stale_hours`,
-  and collector data older than `collector_stale_hours`. Each posts once, and again only after it
-  clears and comes back (state: `$WATCHTOWER_STATE_DIR/digest/alerts.json`). A suite's ledger alerts
-  go to its `suite_channels` entry, everything else to `alerts_channel`.
+  collector data older than `collector_stale_hours`, a service that's down, and the health module's
+  warn/critical alerts (nodes, memory, storage, backups). Each posts once, and again only after it
+  clears and comes back (state: `$WATCHTOWER_STATE_DIR/digest/alerts.json`); outages and health
+  alerts also post when they clear. A suite's ledger alerts go to its `suite_channels` entry, a
+  service's to its org's `org_channels` entry, everything else to `alerts_channel`.
 - **Config:** the `digest` block of `watchtower.config.json` (see the example). **Token:**
   `~/.config/fgl-watchtower/slack-bot-token`, mode 600.
 - Try it without posting: `collector/run.sh digest.py daily --dry-run`.

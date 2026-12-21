@@ -10,13 +10,15 @@ Watchtower app's bot token. It collects nothing itself and never writes to the r
 
 Config: the "digest" block of watchtower.config.json (see watchtower.config.example.json):
 channel (required), alerts_channel (default: channel), suite_channels {suite: channel},
-meter_alert (default 0.9), ledger_stale_hours (default 36), collector_stale_hours (default 2).
+org_channels {GitHub org: channel} (where a service's down/up alerts go), meter_alert (default 0.9),
+ledger_stale_hours (default 36), collector_stale_hours (default 2).
 
 Token: SLACK_BOT_TOKEN, or the file named by WATCHTOWER_SLACK_TOKEN_FILE
 (default ~/.config/fgl-watchtower/slack-bot-token, mode 600). Scope: chat:write.
 
 Alerts are deduplicated in $WATCHTOWER_STATE_DIR/digest/alerts.json: each condition posts once,
-and once more after it clears and comes back.
+and once more after it clears and comes back. Service outages and the health module's infra alerts
+also post when they clear.
 
 Stdlib only, like the rest of the collector.
 """
@@ -34,8 +36,8 @@ from typing import Any
 
 HERE = Path(__file__).resolve().parent
 UTC = timezone.utc
-LIVE_FILES = ("factory", "subscriptions", "velocity")  # what the digest reads
-OTHER_FILES = ("health", "ai_usage")                   # mentioned only when not collected yet
+LIVE_FILES = ("factory", "subscriptions", "velocity", "health")  # what the digest reads
+OTHER_FILES = ("ai_usage",)                                      # mentioned only when not collected yet
 
 
 # ---------------------------------------------------------------------------------------------
@@ -58,6 +60,7 @@ def load_config() -> dict:
     d.setdefault("ledger_stale_hours", 36)
     d.setdefault("collector_stale_hours", 2)
     d.setdefault("suite_channels", {})
+    d.setdefault("org_channels", {})
     if d.get("channel"):
         d.setdefault("alerts_channel", d["channel"])
     return d
@@ -184,11 +187,42 @@ def velocity_lines(vel: dict, day: date) -> list[str]:
     return lines
 
 
+def health_lines(h: dict) -> list[str]:
+    if not is_live(h):
+        return ["_Not collected yet._"]
+    svcs = h.get("services") or []
+    lines = []
+    if svcs:
+        online = sum(s.get("status") == "ONLINE" for s in svcs)
+        line = f"• Services: {online}/{len(svcs)} online"
+        for status, label in (("DEGRADED", "slow"), ("OFFLINE", "down")):
+            names = [s.get("name", s.get("id", "?")) for s in svcs if s.get("status") == status]
+            if names:
+                line += f" · {label}: {', '.join(names)}"
+        lines.append(line)
+    infra = h.get("infra") or {}
+    nodes = infra.get("nodes") or []
+    if nodes:
+        up = sum(n.get("status") == "online" for n in nodes)
+        lines.append(f"• Proxmox nodes: {up}/{len(nodes)} online")
+    for b in infra.get("backups") or []:
+        if b.get("ok"):
+            lines.append(f"• Backup {b.get('name', b.get('id'))}: {b.get('age_hours', 0):.0f} h old")
+        else:
+            lines.append(f"• :warning: Backup {b.get('name', b.get('id'))}: {b.get('problem') or b.get('error') or 'failed'}")
+    for a in infra.get("alerts") or []:
+        if a.get("level") in ("warn", "critical"):
+            icon = ":rotating_light:" if a["level"] == "critical" else ":warning:"
+            lines.append(f"• {icon} {a.get('title', a.get('id'))}")
+    return lines or ["_Nothing checked._"]
+
+
 def build_daily(data: dict, day: date, now: datetime, cfg: dict) -> str:
     parts = [f"*Watchtower digest · {day.strftime('%a %d %b %Y')}* (UTC day)",
              "", "*Factories*", *factory_lines(data["factory"], day, now, cfg),
              "", "*Claude accounts* (latest reading)", *meter_lines(data["subscriptions"]),
-             "", "*Engineering*", *velocity_lines(data["velocity"], day)]
+             "", "*Engineering*", *velocity_lines(data["velocity"], day),
+             "", "*Health* (now)", *health_lines(data["health"])]
     missing = [n.replace("_", " ") for n in OTHER_FILES if not is_live(data.get(n) or {})]
     stale = [n for n in LIVE_FILES if is_live(data[n]) and (age_hours(data[n], now) or 0) > cfg["collector_stale_hours"]]
     notes = []
@@ -205,9 +239,10 @@ def build_daily(data: dict, day: date, now: datetime, cfg: dict) -> str:
 # Alerts
 # ---------------------------------------------------------------------------------------------
 
-def current_alerts(data: dict, now: datetime, cfg: dict) -> dict[str, tuple[str, str]]:
-    """Conditions true right now: key -> (channel, text). Keys are stable while a condition lasts."""
-    out: dict[str, tuple[str, str]] = {}
+def current_alerts(data: dict, now: datetime, cfg: dict) -> dict[str, tuple]:
+    """Conditions true right now: key -> (channel, text[, recovery text]). Keys are stable while a
+    condition lasts; an alert with a recovery text also posts that when it clears."""
+    out: dict[str, tuple] = {}
     alerts_ch, suite_ch = cfg.get("alerts_channel", ""), cfg.get("suite_channels") or {}
 
     sub = data["subscriptions"]
@@ -237,6 +272,23 @@ def current_alerts(data: dict, now: datetime, cfg: dict) -> dict[str, tuple[str,
             if a is not None and a > cfg["ledger_stale_hours"]:
                 out[f"ledger-stale:{name}"] = (ch, f":warning: *{name}* factory ledger hasn't been published for {a:.0f} h (nightly publish failing?)")
 
+    h = data.get("health") or {}
+    if is_live(h):
+        org_ch = cfg.get("org_channels") or {}
+        for svc in h.get("services") or []:
+            if svc.get("status") == "OFFLINE":
+                name = svc.get("name", svc.get("id", "?"))
+                where = f" ({svc['host']})" if svc.get("host") else ""
+                out[f"svc:{svc.get('id')}"] = (org_ch.get(svc.get("org")) or alerts_ch,
+                                               f":red_circle: *{name}*{where} is down.",
+                                               f":large_green_circle: *{name}* is back up.")
+        for a in (h.get("infra") or {}).get("alerts") or []:
+            if a.get("level") in ("warn", "critical"):
+                icon = ":rotating_light:" if a["level"] == "critical" else ":warning:"
+                detail = f" {a['detail']}" if a.get("detail") else ""
+                out[f"infra:{a.get('id')}"] = (alerts_ch, f"{icon} {a.get('title', a.get('id'))}.{detail}",
+                                               f":white_check_mark: Resolved: {a.get('title', a.get('id'))}")
+
     for n in LIVE_FILES:
         a = age_hours(data[n], now) if is_live(data[n]) else None
         if a is not None and a > cfg["collector_stale_hours"]:
@@ -244,20 +296,35 @@ def current_alerts(data: dict, now: datetime, cfg: dict) -> dict[str, tuple[str,
     return out
 
 
-def new_alerts(current: dict[str, tuple[str, str]], state_path: Path) -> list[tuple[str, str, str]]:
-    """Alerts not posted yet. Remembers what's active, so a condition posts again only after it clears."""
+def load_active(state_path: Path) -> dict[str, dict]:
+    """What's been posted and not cleared: key -> {"channel", "recovery"}."""
     try:
-        active = set(json.loads(state_path.read_text()).get("active", []))
+        active = json.loads(state_path.read_text()).get("active", {})
     except (OSError, ValueError):
-        active = set()
-    fresh = [(k, ch, text) for k, (ch, text) in sorted(current.items()) if k not in active]
-    return fresh
+        return {}
+    if isinstance(active, list):  # older state: keys only
+        return {k: {"channel": "", "recovery": None} for k in active}
+    return active if isinstance(active, dict) else {}
 
 
-def save_active(keys: set[str], state_path: Path) -> None:
+def plan(current: dict[str, tuple], active: dict[str, dict]):
+    """(new alerts to post, recoveries to post) as lists of (key, channel, text)."""
+    fresh = [(k, v[0], v[1]) for k, v in sorted(current.items()) if k not in active]
+    resolved = [(k, a.get("channel", ""), a["recovery"]) for k, a in sorted(active.items())
+                if k not in current and a.get("recovery")]
+    return fresh, resolved
+
+
+def new_alerts(current: dict[str, tuple], state_path: Path) -> list[tuple[str, str, str]]:
+    return plan(current, load_active(state_path))[0]
+
+
+def save_active(active: dict[str, dict] | set[str], state_path: Path) -> None:
+    if isinstance(active, set):
+        active = {k: {"channel": "", "recovery": None} for k in active}
     state_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = state_path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"active": sorted(keys)}, indent=1) + "\n")
+    tmp.write_text(json.dumps({"active": active}, indent=1, sort_keys=True) + "\n")
     tmp.replace(state_path)
 
 
@@ -310,21 +377,29 @@ def main(argv: list[str] | None = None) -> int:
 
     state_path = state_dir() / "digest" / "alerts.json"
     current = current_alerts(data, now, cfg)
-    fresh = new_alerts(current, state_path)
+    active = load_active(state_path)
+    fresh, resolved = plan(current, active)
     if args.dry_run:
-        for _, ch, text in fresh:
+        for _, ch, text in fresh + resolved:
             print(f"[{ch or '-'}] {text}")
         return 0
-    token = slack_token() if fresh else ""
-    posted = set()
+    token = slack_token() if fresh or resolved else ""
     for key, ch, text in fresh:
         try:
             post(token, ch, text)
-            posted.add(key)
+            v = current[key]
+            active[key] = {"channel": v[0], "recovery": v[2] if len(v) > 2 else None}
         except Exception as e:  # keep going; an unposted alert stays new and is retried next run
             print(f"digest: alert {key}: {e}", file=sys.stderr)
-    already = set(current) - {k for k, _, _ in fresh}
-    save_active(already | posted, state_path)
+    for key, ch, text in resolved:
+        try:
+            post(token, ch, text)
+            del active[key]
+        except Exception as e:  # stays active, so the recovery is retried next run
+            print(f"digest: recovery {key}: {e}", file=sys.stderr)
+    for key in [k for k in active if k not in current and not active[k].get("recovery")]:
+        del active[key]  # cleared, nothing to announce
+    save_active(active, state_path)
     return 0
 
 

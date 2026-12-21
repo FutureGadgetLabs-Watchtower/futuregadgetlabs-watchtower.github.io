@@ -21,6 +21,7 @@ import digest  # noqa: E402
 NOW = datetime(2026, 12, 22, 13, 0, tzinfo=timezone.utc)
 DAY = date(2026, 12, 21)
 CFG = {"channel": "CDIGEST", "alerts_channel": "CALERT", "suite_channels": {"Polylabs": "CPOLY"},
+       "org_channels": {"OrgShop": "CSHOP"},
        "meter_alert": 0.9, "ledger_stale_hours": 36, "collector_stale_hours": 2}
 LIVE = {"mock": False, "host": "agent1"}
 
@@ -77,7 +78,8 @@ class Daily(unittest.TestCase):
 
     def test_mock_files_are_named_not_reported(self):
         text = digest.build_daily(data(), DAY, NOW, CFG)
-        self.assertIn("Not collected yet: health, ai usage.", text)
+        self.assertIn("*Health* (now)\n_Not collected yet._", text)
+        self.assertIn("Not collected yet: ai usage.", text)
 
     def test_missing_data_says_so(self):
         text = digest.build_daily(data(factory={}, subscriptions={}, velocity={}), DAY, NOW, CFG)
@@ -130,6 +132,61 @@ class Alerts(unittest.TestCase):
                 digest.main(["alerts"])
             self.assertGreater(n, 0)
             self.assertEqual(len(sent), n)                              # third run posts nothing new
+
+
+HEALTH = {"generated_at": "2026-12-22T12:50:00Z", "collector": LIVE,
+          "services": [{"id": "core", "name": "Core API", "org": "OrgShop", "host": "CT 114", "status": "ONLINE"},
+                       {"id": "pg", "name": "Pregrader", "org": "OrgShop", "host": "CT 109", "status": "OFFLINE"},
+                       {"id": "w", "name": "Weather", "org": "OrgOther", "status": "DEGRADED"}],
+          "infra": {"nodes": [{"node": "p1", "status": "online"}, {"node": "p2", "status": "offline"}],
+                    "backups": [{"id": "db", "name": "core db", "ok": True, "age_hours": 15.4},
+                                {"id": "db2", "name": "shop db", "ok": False, "problem": "48 h old"}],
+                    "alerts": [{"id": "node-p2", "level": "critical", "title": "p2 is offline"},
+                               {"id": "x", "level": "info", "title": "ignored"}]}}
+
+
+class Health(unittest.TestCase):
+    def test_daily_section(self):
+        text = digest.build_daily(data(health=HEALTH), DAY, NOW, CFG)
+        self.assertIn("• Services: 1/3 online · slow: Weather · down: Pregrader", text)
+        self.assertIn("• Proxmox nodes: 1/2 online", text)
+        self.assertIn("• Backup core db: 15 h old", text)
+        self.assertIn("• :warning: Backup shop db: 48 h old", text)
+        self.assertIn("• :rotating_light: p2 is offline", text)
+        self.assertNotIn("ignored", text)
+
+    def test_service_down_routes_by_org_and_infra_alerts_go_to_alerts(self):
+        cur = digest.current_alerts(data(health=HEALTH), NOW, CFG)
+        self.assertEqual(cur["svc:pg"][:2], ("CSHOP", ":red_circle: *Pregrader* (CT 109) is down."))
+        self.assertNotIn("svc:w", cur)                                   # slow isn't an outage
+        self.assertEqual(cur["infra:node-p2"][0], "CALERT")
+        self.assertNotIn("infra:x", cur)
+
+    def test_recovery_posts_once_when_it_clears(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict("os.environ", {"WATCHTOWER_STATE_DIR": tmp, "SLACK_BOT_TOKEN": "xoxb-test"}), \
+                mock.patch.object(digest, "load_config", return_value=CFG), \
+                mock.patch.object(digest, "datetime") as dt:
+            dt.now.return_value = NOW
+            dt.fromisoformat = datetime.fromisoformat
+            dt.fromtimestamp = datetime.fromtimestamp
+            sent = []
+            healthy = json.loads(json.dumps(HEALTH))
+            healthy["services"][1]["status"] = "ONLINE"
+            with mock.patch.object(digest, "post", side_effect=lambda t, ch, x: sent.append((ch, x))):
+                with mock.patch.object(digest, "load_data", return_value=data(health=HEALTH)):
+                    digest.main(["alerts"])
+                sent.clear()
+                with mock.patch.object(digest, "load_data", return_value=data(health=healthy)):
+                    digest.main(["alerts"])
+                    digest.main(["alerts"])
+            self.assertEqual(sent, [("CSHOP", ":large_green_circle: *Pregrader* is back up.")])
+
+    def test_old_state_format_is_read(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "alerts.json"
+            p.write_text(json.dumps({"active": ["meter:B:five_hour:1"]}))
+            self.assertEqual(digest.load_active(p), {"meter:B:five_hour:1": {"channel": "", "recovery": None}})
 
 
 if __name__ == "__main__":
