@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T16:00:45Z",
+  "generated_at": "2026-12-22T16:15:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-22T16:00:45Z",
-    "duration_ms": 43698,
+    "run_id": "2026-12-22T16:15:45Z",
+    "duration_ms": 43814,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1282,
-    "total_sets": 1303,
+    "judged_sets": 1281,
+    "total_sets": 1306,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1636,
+    "merge_commits": 1640,
     "bot_commits": 211,
-    "automated_commits": 2505,
+    "automated_commits": 2506,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -14673,7 +14673,7 @@
           "senior_high": 16.0,
           "judged": 1,
           "written": 190,
-          "reworked": 69
+          "reworked": 71
         },
         "FG-CollectShop/fg-collect-core": {
           "commits": 1,
@@ -14692,7 +14692,7 @@
           "senior_high": 20.0,
           "judged": 1,
           "written": 486,
-          "reworked": 29
+          "reworked": 46
         }
       }
     },
@@ -17055,7 +17055,7 @@
           "senior_high": 32.5,
           "judged": 3,
           "written": 433,
-          "reworked": 82
+          "reworked": 83
         },
         "FG-CollectShop/fg-collect-core": {
           "commits": 8,
@@ -17074,7 +17074,7 @@
           "senior_high": 54.0,
           "judged": 3,
           "written": 741,
-          "reworked": 34
+          "reworked": 37
         },
         "FG-CollectLabs/market-tracker-frontend": {
           "commits": 3,
@@ -17231,7 +17231,7 @@
           "senior_high": 74.0,
           "judged": 3,
           "written": 1355,
-          "reworked": 207
+          "reworked": 208
         },
         "FG-CollectShop/fg-collect-infra": {
           "commits": 2,
@@ -18106,7 +18106,7 @@
           "senior_high": 20.0,
           "judged": 1,
           "written": 311,
-          "reworked": 18
+          "reworked": 29
         },
         "FG-CollectLabs/grading-predictor-frontend": {
           "commits": 1,
@@ -18239,7 +18239,7 @@
           "senior_high": 16.0,
           "judged": 1,
           "written": 242,
-          "reworked": 6
+          "reworked": 12
         },
         "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
@@ -18463,7 +18463,7 @@
           "senior_high": 30.0,
           "judged": 2,
           "written": 404,
-          "reworked": 19
+          "reworked": 26
         },
         "FG-CollectShop/fg-collect-infra": {
           "commits": 1,
@@ -18494,17 +18494,17 @@
           "additions": 2148,
           "deletions": 106,
           "claude": 8,
-          "hours": 2.85,
+          "hours": 2.84,
           "prs": 9,
           "code": 736,
           "docs": 1518,
           "tests": 0,
           "sets": 3,
           "unclassified": 0,
-          "senior": 10.1,
-          "senior_low": 6.05,
-          "senior_high": 16.2,
-          "judged": 2,
+          "senior": 0.1,
+          "senior_low": 0.05,
+          "senior_high": 0.2,
+          "judged": 1,
           "written": 346,
           "reworked": 21
         },
@@ -18525,7 +18525,7 @@
           "senior_high": 7.0,
           "judged": 1,
           "written": 882,
-          "reworked": 37
+          "reworked": 75
         },
         "FG-CollectShop/fg-collect-infra": {
           "commits": 9,
@@ -18627,7 +18627,7 @@
           "additions": 4383,
           "deletions": 179,
           "claude": 6,
-          "hours": 1.32,
+          "hours": 1.31,
           "prs": 6,
           "code": 4083,
           "docs": 479,
@@ -18646,7 +18646,7 @@
           "additions": 1764,
           "deletions": 206,
           "claude": 6,
-          "hours": 1.32,
+          "hours": 1.31,
           "prs": 6,
           "code": 1970,
           "docs": 0,
@@ -18799,14 +18799,14 @@
       "date": "2026-12-22",
       "by_project": {
         "FG-CollectLabs/collectibles-hq": {
-          "commits": 1,
-          "additions": 801,
-          "deletions": 253,
-          "claude": 0,
-          "hours": 0.22,
-          "prs": 0,
-          "code": 0,
-          "docs": 32,
+          "commits": 2,
+          "additions": 822,
+          "deletions": 274,
+          "claude": 1,
+          "hours": 0.44,
+          "prs": 1,
+          "code": 36,
+          "docs": 38,
           "tests": 0,
           "sets": 0,
           "unclassified": 0,
@@ -18814,37 +18814,75 @@
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 0,
+          "written": 18,
           "reworked": 0
         },
         "FG-GameJam/gamejam-hq": {
-          "commits": 1,
-          "additions": 112,
-          "deletions": 30,
+          "commits": 3,
+          "additions": 143,
+          "deletions": 90,
           "claude": 0,
-          "hours": 0.22,
-          "prs": 0,
-          "code": 126,
-          "docs": 16,
-          "tests": 0,
-          "sets": 1,
+          "hours": 0.64,
+          "prs": 1,
+          "code": 197,
+          "docs": 36,
+          "tests": 45,
+          "sets": 2,
           "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.1,
           "judged": 1,
-          "written": 88,
+          "written": 108,
           "reworked": 0
         },
         "FG-CollectShop/fg-collect-core": {
+          "commits": 2,
+          "additions": 711,
+          "deletions": 448,
+          "claude": 2,
+          "hours": 0.42,
+          "prs": 2,
+          "code": 305,
+          "docs": 854,
+          "tests": 188,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 209,
+          "reworked": 0
+        },
+        "FG-CollectShop/fg-collect-admin": {
           "commits": 1,
-          "additions": 222,
-          "deletions": 0,
+          "additions": 97,
+          "deletions": 4,
           "claude": 1,
-          "hours": 0.5,
+          "hours": 0.21,
+          "prs": 2,
+          "code": 101,
+          "docs": 0,
+          "tests": 27,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 76,
+          "reworked": 0
+        },
+        "FG-InvestmentLabs/investmentlabs-hq": {
+          "commits": 1,
+          "additions": 170,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.21,
           "prs": 1,
-          "code": 0,
-          "docs": 222,
+          "code": 103,
+          "docs": 67,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
@@ -18852,16 +18890,16 @@
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 0,
+          "written": 99,
           "reworked": 0
         },
-        "FG-CollectShop/fg-collect-admin": {
+        "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
           "additions": 0,
           "deletions": 0,
           "claude": 0,
           "hours": 0.0,
-          "prs": 1,
+          "prs": 2,
           "code": 0,
           "docs": 0,
           "tests": 0,
@@ -18875,25 +18913,6 @@
           "reworked": 0
         },
         "FG-PolyLabs/polyback": {
-          "commits": 0,
-          "additions": 0,
-          "deletions": 0,
-          "claude": 0,
-          "hours": 0.0,
-          "prs": 1,
-          "code": 0,
-          "docs": 0,
-          "tests": 0,
-          "sets": 0,
-          "unclassified": 0,
-          "senior": 0.0,
-          "senior_low": 0.0,
-          "senior_high": 0.0,
-          "judged": 0,
-          "written": 0,
-          "reworked": 0
-        },
-        "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
           "additions": 0,
           "deletions": 0,
