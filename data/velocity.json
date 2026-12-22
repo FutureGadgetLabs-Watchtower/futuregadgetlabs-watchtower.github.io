@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-22T17:00:47Z",
+  "generated_at": "2026-12-22T17:15:45Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-22T17:00:47Z",
-    "duration_ms": 45192,
+    "run_id": "2026-12-22T17:15:45Z",
+    "duration_ms": 43692,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1284,
-    "total_sets": 1306,
+    "judged_sets": 1283,
+    "total_sets": 1308,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1643,
+    "merge_commits": 1645,
     "bot_commits": 211,
-    "automated_commits": 2509,
+    "automated_commits": 2510,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -14540,7 +14540,7 @@
           "senior_high": 188.0,
           "judged": 3,
           "written": 5879,
-          "reworked": 191
+          "reworked": 198
         },
         "FG-InvestmentLabs/infra": {
           "commits": 11,
@@ -16603,7 +16603,7 @@
           "senior_high": 8.0,
           "judged": 1,
           "written": 117,
-          "reworked": 0
+          "reworked": 4
         },
         "FG-InvestmentLabs/infra": {
           "commits": 3,
@@ -18822,7 +18822,7 @@
           "additions": 143,
           "deletions": 90,
           "claude": 0,
-          "hours": 0.64,
+          "hours": 0.74,
           "prs": 1,
           "code": 197,
           "docs": 36,
@@ -18841,7 +18841,7 @@
           "additions": 711,
           "deletions": 448,
           "claude": 2,
-          "hours": 0.42,
+          "hours": 0.52,
           "prs": 2,
           "code": 305,
           "docs": 854,
@@ -18860,7 +18860,7 @@
           "additions": 97,
           "deletions": 4,
           "claude": 1,
-          "hours": 0.21,
+          "hours": 0.26,
           "prs": 2,
           "code": 101,
           "docs": 0,
@@ -18875,22 +18875,60 @@
           "reworked": 0
         },
         "FG-InvestmentLabs/investmentlabs-hq": {
-          "commits": 1,
-          "additions": 170,
+          "commits": 2,
+          "additions": 709,
           "deletions": 0,
-          "claude": 0,
-          "hours": 0.21,
-          "prs": 1,
+          "claude": 1,
+          "hours": 0.52,
+          "prs": 2,
           "code": 103,
-          "docs": 67,
+          "docs": 606,
           "tests": 0,
           "sets": 1,
           "unclassified": 0,
-          "senior": 4.0,
-          "senior_low": 2.0,
-          "senior_high": 7.0,
-          "judged": 1,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
           "written": 99,
+          "reworked": 0
+        },
+        "FG-InvestmentLabs/backtester": {
+          "commits": 1,
+          "additions": 1407,
+          "deletions": 18,
+          "claude": 1,
+          "hours": 0.26,
+          "prs": 1,
+          "code": 1316,
+          "docs": 103,
+          "tests": 899,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 820,
+          "reworked": 0
+        },
+        "FG-InvestmentLabs/greeks": {
+          "commits": 1,
+          "additions": 1247,
+          "deletions": 3,
+          "claude": 1,
+          "hours": 0.26,
+          "prs": 1,
+          "code": 1174,
+          "docs": 76,
+          "tests": 850,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 723,
           "reworked": 0
         },
         "FG-CollectLabs/grading-predictor-frontend": {
@@ -18931,13 +18969,13 @@
           "written": 0,
           "reworked": 0
         },
-        "FG-PolyLabs/polylabs-hq": {
+        "FG-CryptoLabs/fg-crypto-portfolio": {
           "commits": 0,
           "additions": 0,
           "deletions": 0,
           "claude": 0,
           "hours": 0.0,
-          "prs": 3,
+          "prs": 1,
           "code": 0,
           "docs": 0,
           "tests": 0,
@@ -18956,7 +18994,26 @@
           "deletions": 0,
           "claude": 0,
           "hours": 0.0,
-          "prs": 1,
+          "prs": 2,
+          "code": 0,
+          "docs": 0,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polylabs-hq": {
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.0,
+          "prs": 4,
           "code": 0,
           "docs": 0,
           "tests": 0,
