@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T17:15:51Z",
+  "generated_at": "2026-12-22T17:31:48Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-22T17:15:52Z",
-    "duration_ms": 1168,
+    "run_id": "2026-12-22T17:31:51Z",
+    "duration_ms": 3439,
     "mock": false
   },
   "method": {
@@ -138273,6 +138273,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-22T17:31:48Z",
+      "account": "A",
+      "five_hour": 0.46,
+      "seven_day": 0.16,
+      "status": "allowed",
+      "five_hour_resets": 1797971400,
+      "seven_day_resets": 1798466400
     }
   ],
   "days": [
@@ -148161,10 +148170,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 470,
-          "tokens_out": 138254,
-          "cache_read": 45318893,
-          "cache_write": 515223,
+          "tokens_in": 504,
+          "tokens_out": 148967,
+          "cache_read": 48035534,
+          "cache_write": 530525,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -148446,13 +148455,13 @@
           "cost_center": "rnd",
           "source": "watchtower judge",
           "purpose": "engineering_hours_judge",
-          "tokens_in": 104554,
-          "tokens_out": 8844,
-          "cache_read": 407747,
-          "cache_write": 119370,
-          "jobs": 7,
+          "tokens_in": 180044,
+          "tokens_out": 13727,
+          "cache_read": 614119,
+          "cache_write": 172235,
+          "jobs": 10,
           "sessions": 0,
-          "cost_usd": 0.7515
+          "cost_usd": 1.1283
         }
       ]
     }
