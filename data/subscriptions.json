@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T05:15:44Z",
+  "generated_at": "2026-12-22T05:30:42Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-22T05:15:45Z",
-    "duration_ms": 1132,
+    "run_id": "2026-12-22T05:30:47Z",
+    "duration_ms": 4869,
     "mock": false
   },
   "method": {
@@ -137742,6 +137742,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-22T05:30:42Z",
+      "account": "C",
+      "five_hour": 0.7,
+      "seven_day": 0.67,
+      "status": "allowed",
+      "five_hour_resets": 1797918600,
+      "seven_day_resets": 1798308000
+    },
+    {
+      "t": "2026-12-22T05:30:42Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 0.12,
+      "status": "allowed",
+      "five_hour_resets": 1797935400,
+      "seven_day_resets": 1798466400
     }
   ],
   "days": [
@@ -147630,10 +147648,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 6,
-          "tokens_out": 2177,
-          "cache_read": 432890,
-          "cache_write": 4173,
+          "tokens_in": 40,
+          "tokens_out": 11154,
+          "cache_read": 3647314,
+          "cache_write": 21696,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -147832,6 +147850,21 @@
           "jobs": 9,
           "sessions": 0,
           "cost_usd": 25.1404
+        },
+        {
+          "account": "C",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "cost_center": "rnd",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 5651,
+          "tokens_out": 376,
+          "cache_read": 5140,
+          "cache_write": 5957,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0342
         }
       ]
     }
