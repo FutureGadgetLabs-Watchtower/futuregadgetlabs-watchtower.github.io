@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T18:31:01Z",
+  "generated_at": "2026-12-23T18:45:46Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-23T18:31:01Z",
-    "duration_ms": 3821,
+    "run_id": "2026-12-23T18:45:46Z",
+    "duration_ms": 3504,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-23T18:30:57+00:00",
+      "scanned_at": "2026-12-23T18:45:43+00:00",
       "files": 61
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-23T18:31:01+00:00",
+      "scanned_at": "2026-12-23T18:45:46+00:00",
       "files": 26046
     }
   ],
@@ -4609,24 +4609,25 @@
       "interactive": {
         "FG-CollectShop/fg-collect-storefront": {
           "sessions": 1,
-          "prompts": 34,
-          "responses": 258,
-          "attention_h": 1.81,
-          "busy_h": 0.93,
-          "tokens_in": 677841,
-          "cache_read": 50939170,
-          "tokens_out": 200857
+          "prompts": 36,
+          "responses": 269,
+          "attention_h": 2.03,
+          "busy_h": 1.03,
+          "tokens_in": 927716,
+          "cache_read": 53377959,
+          "tokens_out": 219450
         }
       },
       "automated": {},
-      "attention_h": 1.68,
+      "attention_h": 1.9,
       "parallel": {
-        "any_busy_h": 0.93,
-        "agent_busy_h": 0.93,
+        "any_busy_h": 1.01,
+        "agent_busy_h": 1.01,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-5": 257
+        "claude-opus-5-5": 257,
+        "claude-opus-5-6": 11
       }
     }
   ]
