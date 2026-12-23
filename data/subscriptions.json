@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T07:45:43Z",
+  "generated_at": "2026-12-23T08:00:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-23T07:45:44Z",
-    "duration_ms": 1143,
+    "run_id": "2026-12-23T08:00:42Z",
+    "duration_ms": 1158,
     "mock": false
   },
   "method": {
@@ -149111,6 +149111,21 @@
           "cost_usd": 0.0
         },
         {
+          "account": "A",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "price_move_recheck",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
           "account": "B",
           "project": "FG-CollectLabs/collectibles-hq",
           "category": "development",
@@ -149253,7 +149268,7 @@
     "from": "2026-12-17",
     "to": "2026-12-23",
     "totals": {
-      "jobs": 225,
+      "jobs": 226,
       "load": 30550004,
       "output": 1795956,
       "open_weight_share": 0.0
@@ -149409,13 +149424,13 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 7,
-        "per_day": 1.0,
+        "jobs": 8,
+        "per_day": 1.1,
         "peak_day": 6,
         "prev_jobs": 34,
         "expected_per_day": null,
         "ok": 6,
-        "released": 1,
+        "released": 2,
         "paused": 0,
         "failed": 0,
         "hashed": 6,
@@ -149425,10 +149440,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 3.5,
         "avg_images": 0.0,
-        "avg_input": 17457,
-        "avg_output": 1768,
-        "avg_cache_read": 9812,
-        "avg_cache_write": 6022,
+        "avg_input": 15275,
+        "avg_output": 1547,
+        "avg_cache_read": 8585,
+        "avg_cache_write": 5270,
         "avg_duration_s": 14.8,
         "load": 730966,
         "load_share": 0.0239,
