@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T07:00:40Z",
+  "generated_at": "2026-12-23T07:15:38Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-23T07:00:41Z",
-    "duration_ms": 1191,
+    "run_id": "2026-12-23T07:15:42Z",
+    "duration_ms": 4565,
     "mock": false
   },
   "method": {
@@ -138687,6 +138687,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-23T07:15:38Z",
+      "account": "C",
+      "five_hour": 0.25,
+      "seven_day": 0.02,
+      "status": "allowed",
+      "five_hour_resets": 1798024800,
+      "seven_day_resets": 1798308000
+    },
+    {
+      "t": "2026-12-23T07:15:38Z",
+      "account": "B",
+      "five_hour": 1.0,
+      "seven_day": 0.46,
+      "status": "rejected",
+      "five_hour_resets": 1798011600,
+      "seven_day_resets": 1798434000
     }
   ],
   "days": [
@@ -149045,10 +149063,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 400,
-          "tokens_out": 144532,
-          "cache_read": 40526526,
-          "cache_write": 417288,
+          "tokens_in": 456,
+          "tokens_out": 163088,
+          "cache_read": 42892371,
+          "cache_write": 447394,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -149529,7 +149547,7 @@
         "purpose": null,
         "project": null,
         "title": "Account C ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Thu Dec 17 00:30 until Sat Dec 19 13:01; and from Tue Dec 22 23:15, still full; resets about Sat Dec 26 13:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Thu Dec 17 00:30 until Sat Dec 19 13:01; and from Tue Dec 22 23:15 until Wed Dec 23 02:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: polyedge · market_analysis 35%, polyedge · automation_opus_confirm 32%, polyedge · scan_triage 21%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
