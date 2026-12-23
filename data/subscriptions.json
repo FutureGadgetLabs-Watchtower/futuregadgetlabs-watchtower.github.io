@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T23:00:48Z",
+  "generated_at": "2026-12-23T23:15:41Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-23T23:00:49Z",
-    "duration_ms": 1147,
+    "run_id": "2026-12-23T23:15:44Z",
+    "duration_ms": 2977,
     "mock": false
   },
   "method": {
@@ -139290,6 +139290,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-23T23:00:49Z",
+      "account": "B",
+      "five_hour": 0.0,
+      "seven_day": 0.64,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-23T23:15:41Z",
+      "account": "C",
+      "five_hour": 0.49,
+      "seven_day": 0.31,
+      "status": "allowed",
+      "five_hour_resets": 1798081800,
+      "seven_day_resets": 1798308000
     }
   ],
   "days": [
@@ -148503,12 +148521,12 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 44,
-          "tokens_out": 23326,
-          "cache_read": 1904592,
-          "cache_write": 180130,
+          "tokens_in": 88,
+          "tokens_out": 46652,
+          "cache_read": 3809184,
+          "cache_write": 360260,
           "jobs": 0,
-          "sessions": 4,
+          "sessions": 5,
           "cost_usd": 0.0
         },
         {
@@ -148643,12 +148661,12 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 214,
-          "tokens_out": 108732,
-          "cache_read": 20341680,
-          "cache_write": 665703,
+          "tokens_in": 428,
+          "tokens_out": 217464,
+          "cache_read": 40683360,
+          "cache_write": 1331406,
           "jobs": 0,
-          "sessions": 2,
+          "sessions": 3,
           "cost_usd": 0.0
         },
         {
@@ -148813,12 +148831,12 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 1620,
-          "tokens_out": 565189,
-          "cache_read": 154030811,
-          "cache_write": 1776519,
+          "tokens_in": 3240,
+          "tokens_out": 1130378,
+          "cache_read": 308061622,
+          "cache_write": 3553038,
           "jobs": 0,
-          "sessions": 2,
+          "sessions": 3,
           "cost_usd": 0.0
         },
         {
@@ -148843,10 +148861,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 8,
-          "tokens_out": 3804,
-          "cache_read": 8694,
-          "cache_write": 27528,
+          "tokens_in": 16,
+          "tokens_out": 7608,
+          "cache_read": 17388,
+          "cache_write": 55056,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -149223,12 +149241,12 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 1616,
-          "tokens_out": 508094,
-          "cache_read": 162102415,
-          "cache_write": 1627130,
+          "tokens_in": 3232,
+          "tokens_out": 1016188,
+          "cache_read": 324204830,
+          "cache_write": 3254260,
           "jobs": 0,
-          "sessions": 2,
+          "sessions": 3,
           "cost_usd": 0.0
         },
         {
@@ -149708,12 +149726,12 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 674,
-          "tokens_out": 267569,
-          "cache_read": 61684979,
-          "cache_write": 1211565,
+          "tokens_in": 1388,
+          "tokens_out": 587357,
+          "cache_read": 126884048,
+          "cache_write": 3209386,
           "jobs": 0,
-          "sessions": 2,
+          "sessions": 3,
           "cost_usd": 0.0
         },
         {
@@ -149813,13 +149831,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "automation_opus_confirm",
-          "tokens_in": 113925,
-          "tokens_out": 13242,
-          "cache_read": 58887,
-          "cache_write": 28183,
-          "jobs": 2,
+          "tokens_in": 166831,
+          "tokens_out": 19392,
+          "cache_read": 83534,
+          "cache_write": 39005,
+          "jobs": 3,
           "sessions": 0,
-          "cost_usd": 0.2601
+          "cost_usd": 0.3654
         },
         {
           "account": "B",
@@ -150009,9 +150027,9 @@
     "from": "2026-12-17",
     "to": "2026-12-23",
     "totals": {
-      "jobs": 258,
-      "load": 35134590,
-      "output": 2046621,
+      "jobs": 259,
+      "load": 35433535,
+      "output": 2052771,
       "open_weight_share": 0.0
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -150042,37 +150060,37 @@
         "avg_cache_write": 10685,
         "avg_duration_s": 50.0,
         "load": 11890222,
-        "load_share": 0.3384,
-        "output_share": 0.1427
+        "load_share": 0.3356,
+        "output_share": 0.1423
       },
       {
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 37,
-        "per_day": 5.3,
+        "jobs": 38,
+        "per_day": 5.4,
         "peak_day": 8,
         "prev_jobs": 17,
         "expected_per_day": null,
-        "ok": 32,
+        "ok": 33,
         "released": 2,
         "paused": 0,
         "failed": 3,
-        "hashed": 32,
+        "hashed": 33,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "high",
         "open_weight_share": 0.0,
         "avg_turns": 6.8,
         "avg_images": 0.0,
-        "avg_input": 51069,
-        "avg_output": 5864,
-        "avg_cache_read": 23325,
-        "avg_cache_write": 11040,
-        "avg_duration_s": 31.2,
-        "load": 10713750,
-        "load_share": 0.3049,
-        "output_share": 0.106
+        "avg_input": 51117,
+        "avg_output": 5871,
+        "avg_cache_read": 23360,
+        "avg_cache_write": 11034,
+        "avg_duration_s": 31.3,
+        "load": 11012694,
+        "load_share": 0.3108,
+        "output_share": 0.1087
       },
       {
         "source": "polyedge",
@@ -150100,8 +150118,8 @@
         "avg_cache_write": 15130,
         "avg_duration_s": 114.4,
         "load": 7617511,
-        "load_share": 0.2168,
-        "output_share": 0.5721
+        "load_share": 0.215,
+        "output_share": 0.5704
       },
       {
         "source": "polyedge",
@@ -150129,7 +150147,7 @@
         "avg_cache_write": 5608,
         "avg_duration_s": 14.7,
         "load": 1928588,
-        "load_share": 0.0549,
+        "load_share": 0.0544,
         "output_share": 0.0166
       },
       {
@@ -150158,8 +150176,8 @@
         "avg_cache_write": 15838,
         "avg_duration_s": 115.6,
         "load": 1193942,
-        "load_share": 0.034,
-        "output_share": 0.0876
+        "load_share": 0.0337,
+        "output_share": 0.0874
       },
       {
         "source": "polyedge",
@@ -150187,7 +150205,7 @@
         "avg_cache_write": 23402,
         "avg_duration_s": 54.9,
         "load": 853205,
-        "load_share": 0.0243,
+        "load_share": 0.0241,
         "output_share": 0.0159
       },
       {
@@ -150216,8 +150234,8 @@
         "avg_cache_write": 4891,
         "avg_duration_s": 21.0,
         "load": 586096,
-        "load_share": 0.0167,
-        "output_share": 0.0375
+        "load_share": 0.0165,
+        "output_share": 0.0374
       },
       {
         "source": "fg-collect",
@@ -150245,7 +150263,7 @@
         "avg_cache_write": 3695,
         "avg_duration_s": 18.3,
         "load": 351276,
-        "load_share": 0.01,
+        "load_share": 0.0099,
         "output_share": 0.0214
       }
     ],
@@ -150259,7 +150277,7 @@
         "title": "Trim the output of polyedge · scan_triage",
         "detail": "Averages 12,590 output tokens a job, 57% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1534
+        "saving_share": 0.1521
       },
       {
         "rule": "fresh_input",
@@ -150270,7 +150288,7 @@
         "title": "Pre-digest the input of polyedge · market_analysis",
         "detail": "Each run reads 54,837 uncached input tokens over 6.7 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.134
+        "saving_share": 0.1329
       },
       {
         "rule": "fresh_input",
@@ -150279,9 +150297,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Pre-digest the input of polyedge · automation_opus_confirm",
-        "detail": "Each run reads 51,069 uncached input tokens over 6.8 turns, most likely web pages or tool output.",
+        "detail": "Each run reads 51,117 uncached input tokens over 6.8 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.1297
+        "saving_share": 0.1323
       },
       {
         "rule": "weekly_limit",
@@ -150291,7 +150309,7 @@
         "project": null,
         "title": "Account A ran out of its weekly limit",
         "detail": "At 95% or more from Sat Dec 19 01:15 until Mon Dec 21 09:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
-        "action": "The biggest job loads in this window: polyedge · market_analysis 34%, polyedge · automation_opus_confirm 30%, polyedge · scan_triage 22%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
+        "action": "The biggest job loads in this window: polyedge · market_analysis 34%, polyedge · automation_opus_confirm 31%, polyedge · scan_triage 22%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
       {
@@ -150302,7 +150320,7 @@
         "project": null,
         "title": "Account B ran out of its weekly limit",
         "detail": "At 95% or more from Fri Dec 18 17:16 until Mon Dec 21 00:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
-        "action": "The biggest job loads in this window: polyedge · market_analysis 34%, polyedge · automation_opus_confirm 30%, polyedge · scan_triage 22%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
+        "action": "The biggest job loads in this window: polyedge · market_analysis 34%, polyedge · automation_opus_confirm 31%, polyedge · scan_triage 22%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
       {
@@ -150313,7 +150331,7 @@
         "project": null,
         "title": "Account C ran out of its weekly limit 2 times",
         "detail": "At 95% or more from Thu Dec 17 00:30 until Sat Dec 19 13:01; and from Tue Dec 22 23:15 until Wed Dec 23 02:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
-        "action": "The biggest job loads in this window: polyedge · market_analysis 34%, polyedge · automation_opus_confirm 30%, polyedge · scan_triage 22%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
+        "action": "The biggest job loads in this window: polyedge · market_analysis 34%, polyedge · automation_opus_confirm 31%, polyedge · scan_triage 22%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
       {
@@ -150325,7 +150343,7 @@
         "title": "Try polyedge · scan_triage on the open-weight path",
         "detail": "93 text-only Haiku jobs with a 100% success rate: a good fit for a free or cheap model.",
         "action": "Run a sample with model \"open-weight\" (or \"cheap\") next to Haiku and compare the answers before switching.",
-        "saving_share": 0.1951
+        "saving_share": 0.1935
       },
       {
         "rule": "output_heavy",
@@ -150336,7 +150354,7 @@
         "title": "Trim the output of polyedge · market_analysis",
         "detail": "Averages 8,346 output tokens a job, 14% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1098
+        "saving_share": 0.1088
       },
       {
         "rule": "output_heavy",
@@ -150345,9 +150363,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · automation_opus_confirm",
-        "detail": "Averages 5,864 output tokens a job, 11% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 5,871 output tokens a job, 11% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0768
+        "saving_share": 0.0784
       },
       {
         "rule": "output_heavy",
@@ -150358,7 +150376,7 @@
         "title": "Trim the output of polyedge · scan_triage_bulk",
         "detail": "Averages 11,958 output tokens a job, 9% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0234
+        "saving_share": 0.0232
       },
       {
         "rule": "output_heavy",
@@ -150369,7 +150387,7 @@
         "title": "Trim the output of polyedge · scheduled_report",
         "detail": "Averages 8,139 output tokens a job, 2% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0122
+        "saving_share": 0.0121
       },
       {
         "rule": "failures",
@@ -150378,7 +150396,7 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · automation_opus_confirm fails 8% of the time",
-        "detail": "3 of 37 jobs failed or timed out after using tokens.",
+        "detail": "3 of 38 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
