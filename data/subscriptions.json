@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T17:31:49Z",
+  "generated_at": "2026-12-24T17:45:46Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-24T17:31:50Z",
-    "duration_ms": 1209,
+    "run_id": "2026-12-24T17:45:49Z",
+    "duration_ms": 3181,
     "mock": false
   },
   "method": {
@@ -139947,6 +139947,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-24T17:45:46Z",
+      "account": "C",
+      "five_hour": 0.68,
+      "seven_day": 0.47,
+      "status": "allowed",
+      "five_hour_resets": 1798137000,
+      "seven_day_resets": 1798308000
     }
   ],
   "days": [
@@ -150790,10 +150799,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 274,
-          "tokens_out": 147795,
-          "cache_read": 24140659,
-          "cache_write": 941264,
+          "tokens_in": 280,
+          "tokens_out": 148724,
+          "cache_read": 24437424,
+          "cache_write": 944759,
           "jobs": 0,
           "sessions": 2,
           "cost_usd": 0.0
@@ -150920,6 +150929,21 @@
         },
         {
           "account": "B",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "price_move_recheck",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "B",
           "project": "FG-CollectLabs/collectibles-hq",
           "category": "development",
           "cost_center": "rnd",
@@ -150986,7 +151010,7 @@
     "from": "2026-12-18",
     "to": "2026-12-24",
     "totals": {
-      "jobs": 250,
+      "jobs": 251,
       "load": 33015433,
       "output": 2024588,
       "open_weight_share": 0.0
@@ -151084,13 +151108,13 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 13,
-        "per_day": 1.9,
+        "jobs": 14,
+        "per_day": 2.0,
         "peak_day": 12,
         "prev_jobs": 40,
         "expected_per_day": null,
         "ok": 11,
-        "released": 2,
+        "released": 3,
         "paused": 0,
         "failed": 0,
         "hashed": 11,
@@ -151100,10 +151124,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 3.6,
         "avg_images": 0.0,
-        "avg_input": 17872,
-        "avg_output": 1906,
-        "avg_cache_read": 11260,
-        "avg_cache_write": 5273,
+        "avg_input": 16595,
+        "avg_output": 1770,
+        "avg_cache_read": 10456,
+        "avg_cache_write": 4897,
         "avg_duration_s": 15.1,
         "load": 1369594,
         "load_share": 0.0415,
@@ -151366,7 +151390,7 @@
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · price_move_recheck keeps running into usage limits",
-        "detail": "2 of 13 jobs were handed back because the account hit a limit.",
+        "detail": "3 of 14 jobs were handed back because the account hit a limit.",
         "action": "Schedule it away from the busiest hours, lower its volume, or move it to the cheap path.",
         "saving_share": null
       }
