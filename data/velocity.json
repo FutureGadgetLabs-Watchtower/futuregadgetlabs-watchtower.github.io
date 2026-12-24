@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-24T22:16:17Z",
+  "generated_at": "2026-12-24T22:34:51Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-24T22:16:17Z",
-    "duration_ms": 75291,
+    "run_id": "2026-12-24T22:34:51Z",
+    "duration_ms": 283496,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1344,
-    "total_sets": 1377,
+    "judged_sets": 1347,
+    "total_sets": 1378,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1784,
+    "merge_commits": 1785,
     "bot_commits": 213,
-    "automated_commits": 2722,
+    "automated_commits": 2723,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -16555,7 +16555,7 @@
           "senior_high": 88.0,
           "judged": 3,
           "written": 1516,
-          "reworked": 19
+          "reworked": 21
         },
         "FG-Kitchen/kitchen": {
           "commits": 3,
@@ -17378,7 +17378,7 @@
           "senior_high": 104.0,
           "judged": 3,
           "written": 3216,
-          "reworked": 40
+          "reworked": 46
         },
         "FG-PolyLabs/polyedge": {
           "commits": 8,
@@ -17825,7 +17825,7 @@
           "senior_high": 95.0,
           "judged": 1,
           "written": 2094,
-          "reworked": 90
+          "reworked": 91
         },
         "FG-CollectLabs/market-tracker-backend": {
           "commits": 1,
@@ -17982,7 +17982,7 @@
           "senior_high": 3.5,
           "judged": 1,
           "written": 85,
-          "reworked": 0
+          "reworked": 1
         },
         "FG-CollectShop/fg-collect-infra": {
           "commits": 3,
@@ -19342,7 +19342,7 @@
           "senior_high": 62.0,
           "judged": 2,
           "written": 1826,
-          "reworked": 15
+          "reworked": 48
         },
         "FG-PolyLabs/polyresearch": {
           "commits": 1,
@@ -19475,10 +19475,10 @@
           "tests": 0,
           "sets": 2,
           "unclassified": 0,
-          "senior": 10.0,
-          "senior_low": 6.0,
-          "senior_high": 16.0,
-          "judged": 1,
+          "senior": 19.0,
+          "senior_low": 11.0,
+          "senior_high": 31.0,
+          "judged": 2,
           "written": 8,
           "reworked": 0
         },
@@ -19540,23 +19540,23 @@
           "reworked": 1
         },
         "FG-CollectShop/fg-collect-core": {
-          "commits": 5,
-          "additions": 4882,
-          "deletions": 227,
-          "claude": 5,
-          "hours": 0.99,
-          "prs": 5,
-          "code": 5109,
+          "commits": 6,
+          "additions": 6543,
+          "deletions": 436,
+          "claude": 6,
+          "hours": 1.19,
+          "prs": 6,
+          "code": 6979,
           "docs": 0,
-          "tests": 2204,
+          "tests": 3077,
           "sets": 2,
           "unclassified": 0,
           "senior": 40.0,
           "senior_low": 28.0,
           "senior_high": 56.0,
           "judged": 1,
-          "written": 3304,
-          "reworked": 3
+          "written": 4420,
+          "reworked": 30
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 3,
@@ -19570,10 +19570,10 @@
           "tests": 159,
           "sets": 2,
           "unclassified": 0,
-          "senior": 13.0,
-          "senior_low": 8.0,
-          "senior_high": 20.0,
-          "judged": 1,
+          "senior": 21.0,
+          "senior_low": 13.0,
+          "senior_high": 33.0,
+          "judged": 2,
           "written": 684,
           "reworked": 0
         },
@@ -19616,41 +19616,79 @@
           "reworked": 0
         },
         "FG-CollectLabs/market-tracker-backend": {
-          "commits": 2,
-          "additions": 2481,
-          "deletions": 124,
-          "claude": 2,
-          "hours": 0.33,
-          "prs": 4,
-          "code": 2605,
+          "commits": 3,
+          "additions": 2786,
+          "deletions": 143,
+          "claude": 3,
+          "hours": 0.6,
+          "prs": 5,
+          "code": 2929,
           "docs": 0,
-          "tests": 771,
-          "sets": 2,
+          "tests": 955,
+          "sets": 3,
           "unclassified": 0,
           "senior": 34.0,
           "senior_low": 24.0,
           "senior_high": 48.0,
           "judged": 1,
-          "written": 1850,
-          "reworked": 8
+          "written": 2085,
+          "reworked": 18
         },
         "FutureGadgetLabs-Watchtower/command-center": {
           "commits": 1,
           "additions": 29,
           "deletions": 2,
           "claude": 1,
-          "hours": 0.35,
+          "hours": 0.28,
           "prs": 0,
           "code": 31,
           "docs": 0,
           "tests": 17,
           "sets": 1,
           "unclassified": 0,
+          "senior": 1.5,
+          "senior_low": 0.75,
+          "senior_high": 3.0,
+          "judged": 1,
+          "written": 21,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polyback": {
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.0,
+          "prs": 1,
+          "code": 0,
+          "docs": 0,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 21,
+          "written": 0,
+          "reworked": 0
+        },
+        "FG-PolyLabs/polylabs-hq": {
+          "commits": 0,
+          "additions": 0,
+          "deletions": 0,
+          "claude": 0,
+          "hours": 0.0,
+          "prs": 1,
+          "code": 0,
+          "docs": 0,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
           "reworked": 0
         }
       }
