@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T04:45:46Z",
+  "generated_at": "2026-12-25T05:01:00Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-25T04:45:49Z",
-    "duration_ms": 2840,
+    "run_id": "2026-12-25T05:01:03Z",
+    "duration_ms": 3274,
     "mock": false
   },
   "method": {
@@ -140307,6 +140307,15 @@
       "status": "allowed",
       "five_hour_resets": 1798191600,
       "seven_day_resets": 1798308000
+    },
+    {
+      "t": "2026-12-25T05:01:00Z",
+      "account": "A",
+      "five_hour": 0.25,
+      "seven_day": 0.86,
+      "status": "allowed_warning",
+      "five_hour_resets": 1798191000,
+      "seven_day_resets": 1798466400
     }
   ],
   "days": [
@@ -151150,10 +151159,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 1028,
-          "tokens_out": 562589,
-          "cache_read": 86634481,
-          "cache_write": 3502527,
+          "tokens_in": 1054,
+          "tokens_out": 571283,
+          "cache_read": 88447589,
+          "cache_write": 3544510,
           "jobs": 0,
           "sessions": 7,
           "cost_usd": 0.0
@@ -151299,14 +151308,59 @@
           "category": "development",
           "cost_center": "rnd",
           "source": "factory",
-          "purpose": "feature/business-analyst",
-          "tokens_in": 56,
-          "tokens_out": 18234,
-          "cache_read": 2468540,
-          "cache_write": 504149,
-          "jobs": 6,
+          "purpose": "factory/business-analyst",
+          "tokens_in": 94,
+          "tokens_out": 30048,
+          "cache_read": 1506714,
+          "cache_write": 419823,
+          "jobs": 9,
           "sessions": 0,
-          "cost_usd": 2.4459
+          "cost_usd": 2.1306
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/e2e-tester",
+          "tokens_in": 34,
+          "tokens_out": 24944,
+          "cache_read": 1043274,
+          "cache_write": 91734,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.7208
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/engineer",
+          "tokens_in": 60,
+          "tokens_out": 36482,
+          "cache_read": 2875942,
+          "cache_write": 134736,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 2.383
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/business-analyst",
+          "tokens_in": 360,
+          "tokens_out": 124420,
+          "cache_read": 10877532,
+          "cache_write": 2441772,
+          "jobs": 34,
+          "sessions": 0,
+          "cost_usd": 12.0998
         },
         {
           "account": "B",
@@ -151315,13 +151369,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/e2e-tester",
-          "tokens_in": 110,
-          "tokens_out": 79565,
-          "cache_read": 3978772,
-          "cache_write": 295503,
-          "jobs": 3,
+          "tokens_in": 228,
+          "tokens_out": 158436,
+          "cache_read": 7852958,
+          "cache_write": 587954,
+          "jobs": 7,
           "sessions": 0,
-          "cost_usd": 2.3758
+          "cost_usd": 4.7219
         },
         {
           "account": "B",
@@ -151330,13 +151384,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/engineer",
-          "tokens_in": 626,
-          "tokens_out": 413130,
-          "cache_read": 55094734,
-          "cache_write": 1183245,
-          "jobs": 8,
+          "tokens_in": 2008,
+          "tokens_out": 1077951,
+          "cache_read": 146835077,
+          "cache_write": 3274728,
+          "jobs": 31,
           "sessions": 0,
-          "cost_usd": 28.9674
+          "cost_usd": 77.3558
         },
         {
           "account": "C",
@@ -151354,12 +151408,107 @@
           "cost_usd": 6.8296
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "rows": [
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/business-analyst",
+          "tokens_in": 100,
+          "tokens_out": 61153,
+          "cache_read": 2501580,
+          "cache_write": 891543,
+          "jobs": 13,
+          "sessions": 0,
+          "cost_usd": 4.4281
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/e2e-tester",
+          "tokens_in": 68,
+          "tokens_out": 64269,
+          "cache_read": 2056959,
+          "cache_write": 215090,
+          "jobs": 3,
+          "sessions": 0,
+          "cost_usd": 1.7089
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/engineer",
+          "tokens_in": 326,
+          "tokens_out": 146019,
+          "cache_read": 16412198,
+          "cache_write": 489303,
+          "jobs": 11,
+          "sessions": 0,
+          "cost_usd": 10.1185
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/business-analyst",
+          "tokens_in": 100,
+          "tokens_out": 52553,
+          "cache_read": 1855459,
+          "cache_write": 802917,
+          "jobs": 11,
+          "sessions": 0,
+          "cost_usd": 3.9229
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/e2e-tester",
+          "tokens_in": 48,
+          "tokens_out": 28253,
+          "cache_read": 1362456,
+          "cache_write": 140557,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 0.9811
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/engineer",
+          "tokens_in": 364,
+          "tokens_out": 216278,
+          "cache_read": 31043268,
+          "cache_write": 505410,
+          "jobs": 4,
+          "sessions": 0,
+          "cost_usd": 14.5872
+        }
+      ]
     }
   ],
   "efficiency": {
     "window_days": 7,
-    "from": "2026-12-18",
-    "to": "2026-12-24",
+    "from": "2026-12-19",
+    "to": "2026-12-25",
     "totals": {
       "jobs": 265,
       "load": 34373268,
@@ -151653,7 +151802,7 @@
         "purpose": null,
         "project": null,
         "title": "Account B ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Fri Dec 18 17:16 until Mon Dec 21 00:15; and from Thu Dec 24 21:15 until Thu Dec 24 23:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Sat Dec 19 00:15 until Mon Dec 21 00:15; and from Thu Dec 24 21:15 until Thu Dec 24 23:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: polyedge · market_analysis 32%, polyedge · automation_opus_confirm 28%, polyedge · scan_triage 24%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
@@ -151664,7 +151813,7 @@
         "purpose": null,
         "project": null,
         "title": "Account C ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Fri Dec 18 00:30 until Sat Dec 19 13:01; and from Tue Dec 22 23:15 until Wed Dec 23 02:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Sat Dec 19 00:30 until Sat Dec 19 13:01; and from Tue Dec 22 23:15 until Wed Dec 23 02:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: polyedge · market_analysis 32%, polyedge · automation_opus_confirm 28%, polyedge · scan_triage 24%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
