@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T08:15:55Z",
+  "generated_at": "2026-12-25T08:30:58Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-25T08:15:58Z",
-    "duration_ms": 3200,
+    "run_id": "2026-12-25T08:31:01Z",
+    "duration_ms": 3050,
     "mock": false
   },
   "method": {
@@ -140406,6 +140406,15 @@
       "status": "allowed",
       "five_hour_resets": 1798189800,
       "seven_day_resets": 1798434000
+    },
+    {
+      "t": "2026-12-25T08:30:58Z",
+      "account": "A",
+      "five_hour": 1.01,
+      "seven_day": 0.95,
+      "status": "rejected",
+      "five_hour_resets": 1798191000,
+      "seven_day_resets": 1798466400
     }
   ],
   "days": [
@@ -151719,13 +151728,13 @@
           "cost_center": "rnd",
           "source": "watchtower judge",
           "purpose": "engineering_hours_judge",
-          "tokens_in": 244491,
-          "tokens_out": 13697,
-          "cache_read": 1117978,
-          "cache_write": 269960,
-          "jobs": 6,
+          "tokens_in": 255391,
+          "tokens_out": 14648,
+          "cache_read": 1136307,
+          "cache_write": 288992,
+          "jobs": 7,
           "sessions": 0,
-          "cost_usd": 1.6845
+          "cost_usd": 1.7846
         }
       ]
     }
@@ -152015,8 +152024,8 @@
         "source": null,
         "purpose": null,
         "project": null,
-        "title": "Account A ran out of its weekly limit",
-        "detail": "At 95% or more from Sat Dec 19 01:15 until Mon Dec 21 09:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "title": "Account A ran out of its weekly limit 2 times",
+        "detail": "At 95% or more from Sat Dec 19 01:15 until Mon Dec 21 09:15; and from Fri Dec 25 03:30, still full; resets about Mon Dec 28 09:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: polyedge · market_analysis 32%, polyedge · automation_opus_confirm 28%, polyedge · scan_triage 24%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
