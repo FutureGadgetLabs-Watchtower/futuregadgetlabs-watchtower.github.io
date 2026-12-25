@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-25T22:01:21Z",
+  "generated_at": "2026-12-25T22:15:56Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-25T22:01:21Z",
-    "duration_ms": 78705,
+    "run_id": "2026-12-25T22:15:56Z",
+    "duration_ms": 53994,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1366,
-    "total_sets": 1395,
+    "judged_sets": 1361,
+    "total_sets": 1398,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1820,
+    "merge_commits": 1825,
     "bot_commits": 214,
-    "automated_commits": 2817,
+    "automated_commits": 2818,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -16902,7 +16902,7 @@
           "senior_high": 34.0,
           "judged": 1,
           "written": 713,
-          "reworked": 13
+          "reworked": 16
         },
         "FG-PolyLabs/polyedge": {
           "commits": 2,
@@ -19418,7 +19418,7 @@
           "senior_high": 40.0,
           "judged": 1,
           "written": 576,
-          "reworked": 56
+          "reworked": 61
         },
         "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
@@ -19556,7 +19556,7 @@
           "senior_high": 151.0,
           "judged": 2,
           "written": 6196,
-          "reworked": 42
+          "reworked": 44
         },
         "FG-CollectShop/fg-collect-admin": {
           "commits": 5,
@@ -19689,7 +19689,7 @@
           "senior_high": 42.0,
           "judged": 1,
           "written": 1730,
-          "reworked": 7
+          "reworked": 23
         },
         "FG-PolyLabs/polyback": {
           "commits": 0,
@@ -19735,22 +19735,22 @@
       "date": "2026-12-25",
       "by_project": {
         "FG-CollectLabs/collectibles-hq": {
-          "commits": 4,
-          "additions": 3521,
-          "deletions": 222,
-          "claude": 3,
-          "hours": 1.37,
-          "prs": 3,
-          "code": 0,
-          "docs": 1273,
-          "tests": 0,
+          "commits": 6,
+          "additions": 4797,
+          "deletions": 223,
+          "claude": 5,
+          "hours": 2.22,
+          "prs": 5,
+          "code": 29,
+          "docs": 2521,
+          "tests": 25,
           "sets": 2,
           "unclassified": 0,
-          "senior": 16.0,
-          "senior_low": 9.0,
-          "senior_high": 26.0,
-          "judged": 2,
-          "written": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 27,
           "reworked": 0
         },
         "FG-GameJam/gamejam-hq": {
@@ -19758,7 +19758,7 @@
           "additions": 495,
           "deletions": 3,
           "claude": 1,
-          "hours": 1.21,
+          "hours": 1.14,
           "prs": 1,
           "code": 6,
           "docs": 492,
@@ -19777,7 +19777,7 @@
           "additions": 1558,
           "deletions": 125,
           "claude": 3,
-          "hours": 1.53,
+          "hours": 1.29,
           "prs": 3,
           "code": 1369,
           "docs": 314,
@@ -19796,17 +19796,17 @@
           "additions": 1384,
           "deletions": 12,
           "claude": 2,
-          "hours": 0.36,
+          "hours": 0.58,
           "prs": 2,
           "code": 1050,
           "docs": 303,
           "tests": 502,
-          "sets": 2,
+          "sets": 1,
           "unclassified": 0,
-          "senior": 25.0,
-          "senior_low": 15.5,
-          "senior_high": 37.0,
-          "judged": 2,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
           "written": 822,
           "reworked": 1
         },
@@ -19815,7 +19815,7 @@
           "additions": 553,
           "deletions": 226,
           "claude": 1,
-          "hours": 0.17,
+          "hours": 0.29,
           "prs": 1,
           "code": 779,
           "docs": 0,
@@ -19829,17 +19829,36 @@
           "written": 413,
           "reworked": 0
         },
-        "FG-CryptoLabs/cryptolabs-hq": {
-          "commits": 1,
-          "additions": 196,
-          "deletions": 0,
-          "claude": 1,
-          "hours": 0.18,
+        "FutureGadgetLabs-Watchtower/command-center": {
+          "commits": 2,
+          "additions": 1976,
+          "deletions": 23,
+          "claude": 2,
+          "hours": 0.79,
           "prs": 1,
+          "code": 1927,
+          "docs": 33,
+          "tests": 1055,
+          "sets": 2,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 1474,
+          "reworked": 0
+        },
+        "FG-CryptoLabs/cryptolabs-hq": {
+          "commits": 2,
+          "additions": 731,
+          "deletions": 0,
+          "claude": 2,
+          "hours": 0.79,
+          "prs": 2,
           "code": 0,
-          "docs": 196,
+          "docs": 731,
           "tests": 0,
-          "sets": 1,
+          "sets": 2,
           "unclassified": 0,
           "senior": 4.5,
           "senior_low": 2.5,
@@ -19853,7 +19872,7 @@
           "additions": 4237,
           "deletions": 203,
           "claude": 2,
-          "hours": 0.86,
+          "hours": 0.79,
           "prs": 2,
           "code": 3563,
           "docs": 148,
@@ -19868,22 +19887,41 @@
           "reworked": 2
         },
         "FG-CollectShop/fg-collect-core": {
-          "commits": 1,
-          "additions": 888,
-          "deletions": 39,
-          "claude": 1,
-          "hours": 0.68,
+          "commits": 2,
+          "additions": 2706,
+          "deletions": 87,
+          "claude": 2,
+          "hours": 1.0,
           "prs": 2,
-          "code": 927,
+          "code": 2793,
           "docs": 0,
-          "tests": 545,
+          "tests": 1293,
           "sets": 1,
           "unclassified": 0,
-          "senior": 14.0,
-          "senior_low": 8.0,
-          "senior_high": 22.0,
-          "judged": 1,
-          "written": 666,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 2012,
+          "reworked": 0
+        },
+        "FG-CryptoLabs/fg-crypto-portfolio": {
+          "commits": 1,
+          "additions": 2755,
+          "deletions": 109,
+          "claude": 1,
+          "hours": 0.5,
+          "prs": 1,
+          "code": 2634,
+          "docs": 63,
+          "tests": 1076,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 1841,
           "reworked": 0
         },
         "FG-PolyLabs/polyback": {
