@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T04:01:18Z",
+  "generated_at": "2026-12-25T04:15:50Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-25T04:01:21Z",
-    "duration_ms": 3029,
+    "run_id": "2026-12-25T04:15:53Z",
+    "duration_ms": 3443,
     "mock": false
   },
   "method": {
@@ -140289,6 +140289,15 @@
       "status": "rejected",
       "five_hour_resets": 1798173000,
       "seven_day_resets": 1798466400
+    },
+    {
+      "t": "2026-12-25T04:15:50Z",
+      "account": "B",
+      "five_hour": 0.0,
+      "seven_day": 0.0,
+      "status": "allowed",
+      "five_hour_resets": 1798189800,
+      "seven_day_resets": 1798434000
     }
   ],
   "days": [
@@ -151132,10 +151141,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 1010,
-          "tokens_out": 554251,
-          "cache_read": 85611175,
-          "cache_write": 3462566,
+          "tokens_in": 1028,
+          "tokens_out": 562589,
+          "cache_read": 86634481,
+          "cache_write": 3502527,
           "jobs": 0,
           "sessions": 7,
           "cost_usd": 0.0
@@ -151635,7 +151644,7 @@
         "purpose": null,
         "project": null,
         "title": "Account B ran out of its weekly limit 2 times",
-        "detail": "At 95% or more from Fri Dec 18 17:16 until Mon Dec 21 00:15; and from Thu Dec 24 21:15, still full; resets about Mon Dec 28 00:00. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
+        "detail": "At 95% or more from Fri Dec 18 17:16 until Mon Dec 21 00:15; and from Thu Dec 24 21:15 until Thu Dec 24 23:15. While an account is full, its jobs move to the other accounts, and coding on it stops too.",
         "action": "The biggest job loads in this window: polyedge · market_analysis 32%, polyedge · automation_opus_confirm 28%, polyedge · scan_triage 24%. Cap per-purpose daily volume on Claude, or move volume to cheaper models.",
         "saving_share": null
       },
