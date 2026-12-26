@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T20:00:42Z",
+  "generated_at": "2026-12-26T20:15:44Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-26T20:00:45Z",
-    "duration_ms": 2951,
+    "run_id": "2026-12-26T20:15:47Z",
+    "duration_ms": 2851,
     "mock": false
   },
   "method": {
@@ -141396,6 +141396,15 @@
       "status": "allowed",
       "five_hour_resets": 1798317600,
       "seven_day_resets": 1798912800
+    },
+    {
+      "t": "2026-12-26T20:15:44Z",
+      "account": "B",
+      "five_hour": 0.06,
+      "seven_day": 0.51,
+      "status": "allowed",
+      "five_hour_resets": 1798333800,
+      "seven_day_resets": 1798434000
     }
   ],
   "days": [
@@ -152958,7 +152967,7 @@
           "tokens_out": 0,
           "cache_read": 0,
           "cache_write": 0,
-          "jobs": 1,
+          "jobs": 2,
           "sessions": 0,
           "cost_usd": 0.0
         },
@@ -153090,7 +153099,7 @@
     "from": "2026-12-20",
     "to": "2026-12-26",
     "totals": {
-      "jobs": 225,
+      "jobs": 226,
       "load": 28081779,
       "output": 1678440,
       "open_weight_share": 0.0
@@ -153246,15 +153255,15 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 26,
-        "per_day": 3.7,
+        "jobs": 27,
+        "per_day": 3.9,
         "peak_day": 7,
         "prev_jobs": 196,
         "expected_per_day": null,
         "ok": 23,
         "released": 0,
         "paused": 0,
-        "failed": 3,
+        "failed": 4,
         "hashed": 23,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
@@ -153263,9 +153272,9 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 9,
-        "avg_output": 2224,
+        "avg_output": 2141,
         "avg_cache_read": 0,
-        "avg_cache_write": 4597,
+        "avg_cache_write": 4427,
         "avg_duration_s": 21.4,
         "load": 438708,
         "load_share": 0.0156,
@@ -153480,8 +153489,8 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "title": "polyedge · cross_venue_check fails 12% of the time",
-        "detail": "3 of 26 jobs failed or timed out after using tokens.",
+        "title": "polyedge · cross_venue_check fails 15% of the time",
+        "detail": "4 of 27 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       }
