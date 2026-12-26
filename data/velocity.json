@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-26T17:16:11Z",
+  "generated_at": "2026-12-26T17:31:08Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-26T17:16:11Z",
-    "duration_ms": 69305,
+    "run_id": "2026-12-26T17:31:08Z",
+    "duration_ms": 65701,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1379,
-    "total_sets": 1415,
+    "judged_sets": 1380,
+    "total_sets": 1416,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1846,
+    "merge_commits": 1847,
     "bot_commits": 215,
-    "automated_commits": 2894,
+    "automated_commits": 2895,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -19846,7 +19846,7 @@
           "senior_high": 49.5,
           "judged": 3,
           "written": 1563,
-          "reworked": 0
+          "reworked": 1
         },
         "FG-CryptoLabs/cryptolabs-hq": {
           "commits": 4,
@@ -20086,18 +20086,37 @@
           "additions": 4756,
           "deletions": 130,
           "claude": 2,
-          "hours": 0.53,
+          "hours": 0.44,
           "prs": 2,
           "code": 4886,
           "docs": 0,
           "tests": 2058,
           "sets": 1,
           "unclassified": 0,
+          "senior": 46.0,
+          "senior_low": 32.0,
+          "senior_high": 62.0,
+          "judged": 1,
+          "written": 2821,
+          "reworked": 0
+        },
+        "FutureGadgetLabs-Watchtower/command-center": {
+          "commits": 1,
+          "additions": 17,
+          "deletions": 1,
+          "claude": 1,
+          "hours": 0.22,
+          "prs": 1,
+          "code": 18,
+          "docs": 0,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
           "senior": 0.0,
           "senior_low": 0.0,
           "senior_high": 0.0,
           "judged": 0,
-          "written": 2821,
+          "written": 12,
           "reworked": 0
         }
       }
