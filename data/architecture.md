@@ -43,6 +43,106 @@ flowchart LR
   a1 -->|push data/| pages
 ```
 
+## AI agent orchestration
+
+Agents work here in three separate ways. **Factories** build software, one per project. The **worker pool** runs small
+AI jobs for the live apps. **Interactive sessions** handle admin, reviews and anything that doesn't fit the other two.
+Phil and GitHub connect them: agents in different lanes never talk to each other.
+
+```mermaid
+flowchart TB
+  phil([Phil])
+
+  subgraph build[Software factories: one container and one queue each]
+    f1[Collectibles]
+    f2[Investments]
+    f3[Polylabs]
+    f4[CryptoLabs]
+    f5[HomeLabs]
+    f6[GameJam]
+  end
+
+  subgraph hands[Interactive sessions]
+    adm[Claude Code on the coding hosts<br/>admin, reviews, migrations]
+    sub[Subagents, when asked for]
+    adm -.-> sub
+  end
+
+  subgraph ask[Data desks]
+    dd[Collectibles · Investments · Polylabs<br/>read-only answers]
+  end
+
+  subgraph run[Worker pool: 3 containers, 9 slots]
+    wp[Short jobs: card checks,<br/>market analyses, reviews]
+  end
+
+  phil -->|request in Slack| build
+  phil -->|prompt| adm
+  phil -->|question in Slack| dd
+  build -->|pull requests| gh[(GitHub)]
+  adm -->|pull requests| gh
+  phil -->|merges| gh
+  gh -->|deploy| live[Live apps]
+  live -->|queue jobs| wp
+  wp -->|results| live
+```
+
+### Inside a factory
+
+A coordinator program, not an AI, runs each request through fixed steps. It starts one role at a time and holds the
+state. The roles hand work over through files in the request's branch (`requirements.md`, `spec.md`, the tests), not
+by chatting. Phil decides twice: he approves the requirements and he merges.
+
+```mermaid
+flowchart LR
+  req([Request]) --> ba[Business analyst<br/>requirements]
+  ba --> g1{Phil<br/>approves}
+  g1 --> spec[Engineer<br/>spec]
+  spec --> tests[Tester<br/>acceptance tests]
+  tests --> code[Engineer<br/>builds]
+  code --> checks[Repo checks and<br/>acceptance tests]
+  checks --> chk[Business analyst<br/>checks the result]
+  checks -->|failed| code
+  chk -->|gaps, up to the<br/>fix-round limit| code
+  chk --> pr[Pull request]
+  pr --> g2{Phil<br/>merges}
+```
+
+### Are we swarming?
+
+**No. We're at level 3 of 5: parallel pipelines.** Many agents run at once, but each works on its own task. In a
+swarm, many agents would split one problem, share what they find and reassign work among themselves.
+
+| Level | What it means | Here |
+|---|---|---|
+| 0 · One session | One person, one conversation | Where this started |
+| 1 · Session with helpers | A session sends subagents to look things up or do side tasks | Used in interactive sessions, when asked for |
+| 2 · Pipeline | Specialist roles pass one task along in fixed steps | Every factory |
+| **3 · Parallel pipelines and pools** | **Many independent pipelines and workers run side by side** | **We are here: 6 factories and a 9-slot pool** |
+| 4 · Coordinated team | A lead agent splits one goal into parts, runs them in parallel and merges the results | Partly: requests can be split and ordered, but each factory still builds one part at a time |
+| 5 · Swarm | Many agents share live state and reorganize themselves with little supervision | Not built |
+
+Measured over the 14 days to 26 December 2026:
+
+| Lane | Most at once | Average while busy | Agent hours |
+|---|---|---|---|
+| Six factories (1,226 role runs) | 5 | 1.3 | 54 |
+| Worker pool (8,331 jobs) | 9 | 2.2 | 38 |
+| Interactive sessions and subagents | 9 | 2.2 | 72 |
+
+"Most at once" is counted within each lane. A single factory never runs more than one role at a time.
+
+### What would move us up
+
+The next step is level 4, not a swarm. In order of value:
+
+1. **Build independent requests in parallel** inside a busy factory. Each request already has its own working copy.
+2. **Review in parallel**: separate security, design and architecture reviewers on the finished diff.
+3. **A lead agent** that settles routine decisions and brings Phil only the ones that need him.
+
+Two limits come first. Subscription usage already pauses factories, and every merge waits for one person. More
+agents would mostly make both queues longer.
+
 ## AI worker nodes
 
 AI work is **pulled, not pushed**. Each app keeps its own job queue. Worker containers poll every queue and take a
