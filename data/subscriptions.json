@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T18:15:51Z",
+  "generated_at": "2026-12-27T18:30:44Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T18:15:52Z",
-    "duration_ms": 1203,
+    "run_id": "2026-12-27T18:30:49Z",
+    "duration_ms": 4721,
     "mock": false
   },
   "method": {
@@ -142278,6 +142278,24 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-27T18:30:44Z",
+      "account": "B",
+      "five_hour": 0.82,
+      "seven_day": 0.82,
+      "status": "allowed_warning",
+      "five_hour_resets": 1798407000,
+      "seven_day_resets": 1798434000
+    },
+    {
+      "t": "2026-12-27T18:30:44Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 1.0,
+      "status": "rejected",
+      "five_hour_resets": 1798414200,
+      "seven_day_resets": 1798466400
     }
   ],
   "days": [
@@ -154006,10 +154024,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 396,
-          "tokens_out": 230038,
-          "cache_read": 38299068,
-          "cache_write": 1296248,
+          "tokens_in": 416,
+          "tokens_out": 247280,
+          "cache_read": 40270916,
+          "cache_write": 1342113,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -154025,6 +154043,21 @@
           "tokens_out": 924,
           "cache_read": 3839,
           "cache_write": 6247,
+          "jobs": 0,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "C",
+          "project": "FutureGadgetLabs-Watchtower/fgl-ai-worker",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 14,
+          "tokens_out": 15784,
+          "cache_read": 241123,
+          "cache_write": 173985,
           "jobs": 0,
           "sessions": 0,
           "cost_usd": 0.0
@@ -154216,13 +154249,13 @@
           "cost_center": "rnd",
           "source": "watchtower judge",
           "purpose": "engineering_hours_judge",
-          "tokens_in": 292578,
-          "tokens_out": 29043,
-          "cache_read": 1504581,
-          "cache_write": 327773,
-          "jobs": 14,
+          "tokens_in": 451280,
+          "tokens_out": 42761,
+          "cache_read": 2218489,
+          "cache_write": 539584,
+          "jobs": 20,
           "sessions": 0,
-          "cost_usd": 2.1941
+          "cost_usd": 3.4797
         }
       ]
     }
