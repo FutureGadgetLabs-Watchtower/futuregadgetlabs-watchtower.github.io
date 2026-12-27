@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T05:00:47Z",
+  "generated_at": "2026-12-27T05:15:48Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T05:00:48Z",
-    "duration_ms": 1171,
+    "run_id": "2026-12-27T05:15:53Z",
+    "duration_ms": 4823,
     "mock": false
   },
   "method": {
@@ -141783,6 +141783,24 @@
       "status": "rejected",
       "five_hour_resets": 1798363800,
       "seven_day_resets": 1798466400
+    },
+    {
+      "t": "2026-12-27T05:15:48Z",
+      "account": "C",
+      "five_hour": 0.67,
+      "seven_day": 0.19,
+      "status": "allowed",
+      "five_hour_resets": 1798353600,
+      "seven_day_resets": 1798912800
+    },
+    {
+      "t": "2026-12-27T05:15:48Z",
+      "account": "B",
+      "five_hour": 1.0,
+      "seven_day": 0.61,
+      "status": "rejected",
+      "five_hour_resets": 1798351800,
+      "seven_day_resets": 1798434000
     }
   ],
   "days": [
@@ -153371,13 +153389,28 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "factory/business-analyst",
-          "tokens_in": 40,
-          "tokens_out": 13437,
-          "cache_read": 873280,
-          "cache_write": 203003,
-          "jobs": 4,
+          "tokens_in": 118,
+          "tokens_out": 35396,
+          "cache_read": 2538204,
+          "cache_write": 622758,
+          "jobs": 11,
           "sessions": 0,
-          "cost_usd": 1.0338
+          "cost_usd": 3.099
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/e2e-tester",
+          "tokens_in": 58,
+          "tokens_out": 28257,
+          "cache_read": 1539693,
+          "cache_write": 141578,
+          "jobs": 3,
+          "sessions": 0,
+          "cost_usd": 1.9276
         },
         {
           "account": "B",
@@ -153386,13 +153419,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "factory/engineer",
-          "tokens_in": 30,
-          "tokens_out": 12793,
-          "cache_read": 631565,
-          "cache_write": 56506,
-          "jobs": 1,
+          "tokens_in": 268,
+          "tokens_out": 134330,
+          "cache_read": 11501557,
+          "cache_write": 422637,
+          "jobs": 8,
           "sessions": 0,
-          "cost_usd": 0.8343
+          "cost_usd": 8.3691
         },
         {
           "account": "B",
@@ -153401,13 +153434,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/business-analyst",
-          "tokens_in": 194,
-          "tokens_out": 84437,
-          "cache_read": 4967124,
-          "cache_write": 1012439,
-          "jobs": 13,
+          "tokens_in": 410,
+          "tokens_out": 166904,
+          "cache_read": 11294038,
+          "cache_write": 2791962,
+          "jobs": 34,
           "sessions": 0,
-          "cost_usd": 5.3924
+          "cost_usd": 13.9683
         },
         {
           "account": "B",
@@ -153416,13 +153449,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/e2e-tester",
-          "tokens_in": 34,
-          "tokens_out": 32707,
-          "cache_read": 1041341,
-          "cache_write": 95252,
-          "jobs": 1,
+          "tokens_in": 274,
+          "tokens_out": 201912,
+          "cache_read": 8111498,
+          "cache_write": 766533,
+          "jobs": 10,
           "sessions": 0,
-          "cost_usd": 0.8123
+          "cost_usd": 5.8969
         },
         {
           "account": "B",
@@ -153431,13 +153464,138 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/engineer",
-          "tokens_in": 222,
-          "tokens_out": 120555,
-          "cache_read": 12548145,
-          "cache_write": 329140,
+          "tokens_in": 1978,
+          "tokens_out": 1057988,
+          "cache_read": 148835273,
+          "cache_write": 2922409,
+          "jobs": 30,
+          "sessions": 0,
+          "cost_usd": 74.314
+        },
+        {
+          "account": "?",
+          "project": "FG-GameJam/gamejam-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature-desk/engineer",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 24,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "?",
+          "project": "FG-PolyLabs/polylabs-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature-desk/business-analyst",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 24,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "C",
+          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
+          "category": "maintenance",
+          "cost_center": "rnd",
+          "source": "watchtower judge",
+          "purpose": "engineering_hours_judge",
+          "tokens_in": 818882,
+          "tokens_out": 62872,
+          "cache_read": 3357243,
+          "cache_write": 741548,
+          "jobs": 36,
+          "sessions": 0,
+          "cost_usd": 5.0825
+        }
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "rows": [
+        {
+          "account": "C",
+          "project": "local:code",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "coding sessions",
+          "purpose": "coding",
+          "tokens_in": 10,
+          "tokens_out": 11273,
+          "cache_read": 747762,
+          "cache_write": 37771,
+          "jobs": 0,
+          "sessions": 1,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/business-analyst",
+          "tokens_in": 6,
+          "tokens_out": 11922,
+          "cache_read": 113055,
+          "cache_write": 140677,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 0.6932
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/business-analyst",
+          "tokens_in": 92,
+          "tokens_out": 48892,
+          "cache_read": 2673947,
+          "cache_write": 698739,
+          "jobs": 8,
+          "sessions": 0,
+          "cost_usd": 3.5515
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/e2e-tester",
+          "tokens_in": 92,
+          "tokens_out": 79752,
+          "cache_read": 3859402,
+          "cache_write": 213689,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 2.0384
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/engineer",
+          "tokens_in": 328,
+          "tokens_out": 181487,
+          "cache_read": 25785358,
+          "cache_write": 652101,
           "jobs": 6,
           "sessions": 0,
-          "cost_usd": 7.5547
+          "cost_usd": 14.0049
         },
         {
           "account": "?",
@@ -153465,24 +153623,24 @@
           "tokens_out": 0,
           "cache_read": 0,
           "cache_write": 0,
-          "jobs": 5,
+          "jobs": 3,
           "sessions": 0,
           "cost_usd": 0.0
         },
         {
-          "account": "C",
-          "project": "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io",
-          "category": "maintenance",
+          "account": "?",
+          "project": "FG-PolyLabs/polylabs-hq",
+          "category": "development",
           "cost_center": "rnd",
-          "source": "watchtower judge",
-          "purpose": "engineering_hours_judge",
-          "tokens_in": 818882,
-          "tokens_out": 62872,
-          "cache_read": 3357243,
-          "cache_write": 741548,
-          "jobs": 36,
+          "source": "factory",
+          "purpose": "feature-desk/engineer",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 2,
           "sessions": 0,
-          "cost_usd": 5.0825
+          "cost_usd": 0.0
         }
       ]
     }

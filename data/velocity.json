@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T05:00:42Z",
+  "generated_at": "2026-12-27T05:15:43Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T05:00:42Z",
-    "duration_ms": 40842,
+    "run_id": "2026-12-27T05:15:43Z",
+    "duration_ms": 41323,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1398,
-    "total_sets": 1429,
+    "judged_sets": 1397,
+    "total_sets": 1430,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -43,7 +43,7 @@
   "excluded": {
     "merge_commits": 1876,
     "bot_commits": 215,
-    "automated_commits": 2941,
+    "automated_commits": 2942,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -19770,7 +19770,7 @@
           "senior_high": 11.6,
           "judged": 3,
           "written": 4,
-          "reworked": 1
+          "reworked": 2
         },
         "FG-CollectLabs/market-tracker-backend": {
           "commits": 3,
@@ -19984,7 +19984,7 @@
           "senior_high": 0.1,
           "judged": 1,
           "written": 328,
-          "reworked": 0
+          "reworked": 6
         },
         "FG-CollectLabs/collectibles-hq": {
           "commits": 10,
@@ -19998,10 +19998,10 @@
           "tests": 0,
           "sets": 4,
           "unclassified": 0,
-          "senior": 44.05,
-          "senior_low": 26.02,
-          "senior_high": 71.1,
-          "judged": 4,
+          "senior": 39.05,
+          "senior_low": 23.02,
+          "senior_high": 63.1,
+          "judged": 3,
           "written": 0,
           "reworked": 0
         },
@@ -20029,7 +20029,7 @@
           "additions": 1235,
           "deletions": 0,
           "claude": 3,
-          "hours": 0.91,
+          "hours": 0.9,
           "prs": 3,
           "code": 0,
           "docs": 1235,
@@ -20174,6 +20174,49 @@
           "senior_high": 5.0,
           "judged": 1,
           "written": 0,
+          "reworked": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "by_project": {
+        "FG-CollectLabs/collectibles-hq": {
+          "commits": 1,
+          "additions": 2385,
+          "deletions": 513,
+          "claude": 0,
+          "hours": 0.23,
+          "prs": 0,
+          "code": 0,
+          "docs": 65,
+          "tests": 0,
+          "sets": 0,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 0,
+          "reworked": 0
+        },
+        "FG-GameJam/gamejam-hq": {
+          "commits": 1,
+          "additions": 33,
+          "deletions": 18,
+          "claude": 0,
+          "hours": 0.23,
+          "prs": 0,
+          "code": 47,
+          "docs": 4,
+          "tests": 0,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 28,
           "reworked": 0
         }
       }
