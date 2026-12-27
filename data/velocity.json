@@ -1,11 +1,11 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T02:45:40Z",
+  "generated_at": "2026-12-27T03:00:58Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T02:45:40Z",
-    "duration_ms": 37472,
+    "run_id": "2026-12-27T03:00:58Z",
+    "duration_ms": 56993,
     "mock": false
   },
   "method": {
@@ -28,8 +28,8 @@
       "claude-sonnet-5",
       "claude-sonnet-5-5"
     ],
-    "judged_sets": 1393,
-    "total_sets": 1421,
+    "judged_sets": 1390,
+    "total_sets": 1422,
     "first_judged_date": "2026-03-09",
     "calibration": {
       "prompt_version": "2026-11-27.1",
@@ -41,9 +41,9 @@
     }
   },
   "excluded": {
-    "merge_commits": 1856,
+    "merge_commits": 1869,
     "bot_commits": 215,
-    "automated_commits": 2932,
+    "automated_commits": 2933,
     "repos": [
       "FG-PolyLabs/doge-predict-data"
     ]
@@ -19418,7 +19418,7 @@
           "senior_high": 40.0,
           "judged": 1,
           "written": 576,
-          "reworked": 61
+          "reworked": 66
         },
         "FG-PolyLabs/polylabs-hq": {
           "commits": 0,
@@ -19689,7 +19689,7 @@
           "senior_high": 42.0,
           "judged": 1,
           "written": 1730,
-          "reworked": 24
+          "reworked": 32
         },
         "FG-PolyLabs/polyback": {
           "commits": 0,
@@ -19846,7 +19846,7 @@
           "senior_high": 49.5,
           "judged": 3,
           "written": 1563,
-          "reworked": 1
+          "reworked": 15
         },
         "FG-CryptoLabs/cryptolabs-hq": {
           "commits": 4,
@@ -19987,16 +19987,16 @@
           "reworked": 0
         },
         "FG-CollectLabs/collectibles-hq": {
-          "commits": 3,
-          "additions": 3072,
+          "commits": 9,
+          "additions": 6376,
           "deletions": 288,
-          "claude": 2,
-          "hours": 0.88,
-          "prs": 2,
+          "claude": 8,
+          "hours": 2.62,
+          "prs": 12,
           "code": 0,
-          "docs": 873,
+          "docs": 4177,
           "tests": 0,
-          "sets": 2,
+          "sets": 3,
           "unclassified": 0,
           "senior": 9.05,
           "senior_low": 5.02,
@@ -20086,7 +20086,7 @@
           "additions": 3015,
           "deletions": 39,
           "claude": 4,
-          "hours": 1.12,
+          "hours": 1.19,
           "prs": 4,
           "code": 3054,
           "docs": 0,
@@ -20105,37 +20105,56 @@
           "additions": 16786,
           "deletions": 361,
           "claude": 7,
-          "hours": 2.05,
+          "hours": 2.03,
           "prs": 7,
           "code": 17147,
           "docs": 0,
           "tests": 6664,
-          "sets": 2,
+          "sets": 1,
           "unclassified": 0,
-          "senior": 121.0,
-          "senior_low": 80.0,
-          "senior_high": 176.0,
-          "judged": 2,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
           "written": 11156,
           "reworked": 2
         },
         "FutureGadgetLabs-Watchtower/command-center": {
-          "commits": 1,
-          "additions": 17,
-          "deletions": 1,
-          "claude": 1,
-          "hours": 0.26,
-          "prs": 1,
-          "code": 18,
-          "docs": 0,
-          "tests": 0,
+          "commits": 2,
+          "additions": 305,
+          "deletions": 28,
+          "claude": 2,
+          "hours": 0.58,
+          "prs": 2,
+          "code": 329,
+          "docs": 4,
+          "tests": 217,
           "sets": 1,
           "unclassified": 0,
-          "senior": 0.25,
-          "senior_low": 0.1,
-          "senior_high": 0.5,
-          "judged": 1,
-          "written": 12,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 223,
+          "reworked": 0
+        },
+        "FG-CollectLabs/market-tracker-frontend": {
+          "commits": 1,
+          "additions": 80,
+          "deletions": 0,
+          "claude": 1,
+          "hours": 0.29,
+          "prs": 1,
+          "code": 80,
+          "docs": 0,
+          "tests": 23,
+          "sets": 1,
+          "unclassified": 0,
+          "senior": 0.0,
+          "senior_low": 0.0,
+          "senior_high": 0.0,
+          "judged": 0,
+          "written": 58,
           "reworked": 0
         },
         "FutureGadgetLabs-Watchtower/futuregadgetlabs-watchtower.github.io": {
@@ -20143,7 +20162,7 @@
           "additions": 100,
           "deletions": 0,
           "claude": 1,
-          "hours": 0.26,
+          "hours": 0.29,
           "prs": 1,
           "code": 0,
           "docs": 100,
