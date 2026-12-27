@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T02:00:41Z",
+  "generated_at": "2026-12-27T02:15:50Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T02:00:41Z",
-    "duration_ms": 2270,
+    "run_id": "2026-12-27T02:15:50Z",
+    "duration_ms": 2476,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-27T02:00:38+00:00",
-      "files": 90
+      "scanned_at": "2026-12-27T02:15:47+00:00",
+      "files": 91
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-27T02:00:41+00:00",
+      "scanned_at": "2026-12-27T02:15:50+00:00",
       "files": 26046
     }
   ],
@@ -4702,6 +4702,16 @@
           "tokens_in": 80672,
           "cache_read": 112936,
           "tokens_out": 11865
+        },
+        "local:code": {
+          "sessions": 1,
+          "prompts": 1,
+          "responses": 18,
+          "attention_h": 0.0,
+          "busy_h": 0.11,
+          "tokens_in": 197630,
+          "cache_read": 2052322,
+          "tokens_out": 29825
         }
       },
       "automated": {},
@@ -4712,7 +4722,7 @@
         "peak": 1
       },
       "models": {
-        "claude-opus-5-6": 202,
+        "claude-opus-5-6": 220,
         "claude-haiku-5-5": 6
       }
     }
