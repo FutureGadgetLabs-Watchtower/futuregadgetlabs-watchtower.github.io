@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T09:00:41Z",
+  "generated_at": "2026-12-27T09:15:47Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T09:00:42Z",
-    "duration_ms": 1123,
+    "run_id": "2026-12-27T09:15:48Z",
+    "duration_ms": 1134,
     "mock": false
   },
   "method": {
@@ -153737,7 +153737,7 @@
           "tokens_out": 3666,
           "cache_read": 16766,
           "cache_write": 12735,
-          "jobs": 1,
+          "jobs": 2,
           "sessions": 0,
           "cost_usd": 0.109
         },
@@ -153884,7 +153884,7 @@
     "from": "2026-12-21",
     "to": "2026-12-27",
     "totals": {
-      "jobs": 219,
+      "jobs": 220,
       "load": 30484865,
       "output": 1835031,
       "open_weight_share": 0.0
@@ -153953,15 +153953,15 @@
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 34,
-        "per_day": 4.9,
+        "jobs": 35,
+        "per_day": 5.0,
         "peak_day": 8,
         "prev_jobs": 22,
         "expected_per_day": null,
         "ok": 26,
         "released": 2,
         "paused": 0,
-        "failed": 6,
+        "failed": 7,
         "hashed": 26,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
@@ -153969,10 +153969,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 6.1,
         "avg_images": 0.0,
-        "avg_input": 39905,
-        "avg_output": 4413,
-        "avg_cache_read": 17322,
-        "avg_cache_write": 9542,
+        "avg_input": 38765,
+        "avg_output": 4287,
+        "avg_cache_read": 16827,
+        "avg_cache_write": 9270,
         "avg_duration_s": 27.4,
         "load": 7714203,
         "load_share": 0.2531,
@@ -154096,9 +154096,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Pre-digest the input of polyedge · automation_opus_confirm",
-        "detail": "Each run reads 39,905 uncached input tokens over 6.1 turns, most likely web pages or tool output.",
+        "detail": "Each run reads 38,765 uncached input tokens over 6.1 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.1001
+        "saving_share": 0.0991
       },
       {
         "rule": "weekly_limit",
@@ -154162,9 +154162,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · automation_opus_confirm",
-        "detail": "Averages 4,413 output tokens a job, 8% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 4,287 output tokens a job, 8% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0571
+        "saving_share": 0.0566
       },
       {
         "rule": "output_heavy",
@@ -154194,8 +154194,8 @@
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "title": "polyedge · automation_opus_confirm fails 18% of the time",
-        "detail": "6 of 34 jobs failed or timed out after using tokens.",
+        "title": "polyedge · automation_opus_confirm fails 20% of the time",
+        "detail": "7 of 35 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
