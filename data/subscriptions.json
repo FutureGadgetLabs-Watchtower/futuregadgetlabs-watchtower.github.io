@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T23:45:57Z",
+  "generated_at": "2026-12-28T00:01:12Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-27T23:45:58Z",
-    "duration_ms": 1130,
+    "run_id": "2026-12-28T00:01:13Z",
+    "duration_ms": 1139,
     "mock": false
   },
   "method": {
@@ -142530,6 +142530,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-28T00:00:27Z",
+      "account": "C",
+      "five_hour": 0.26,
+      "seven_day": 0.4,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -154363,13 +154372,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "cross_venue_check",
-          "tokens_in": 40,
-          "tokens_out": 11481,
+          "tokens_in": 50,
+          "tokens_out": 13021,
           "cache_read": 0,
-          "cache_write": 21063,
-          "jobs": 4,
+          "cache_write": 26081,
+          "jobs": 5,
           "sessions": 0,
-          "cost_usd": 0.0996
+          "cost_usd": 0.1173
         },
         {
           "account": "C",
@@ -154559,9 +154568,9 @@
     "from": "2026-12-21",
     "to": "2026-12-27",
     "totals": {
-      "jobs": 252,
-      "load": 34704044,
-      "output": 2055571,
+      "jobs": 253,
+      "load": 34718027,
+      "output": 2057111,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -154592,8 +154601,8 @@
         "avg_cache_write": 11451,
         "avg_duration_s": 49.9,
         "load": 11218869,
-        "load_share": 0.3233,
-        "output_share": 0.1347
+        "load_share": 0.3231,
+        "output_share": 0.1346
       },
       {
         "source": "polyedge",
@@ -154621,8 +154630,8 @@
         "avg_cache_write": 15735,
         "avg_duration_s": 119.6,
         "load": 9224626,
-        "load_share": 0.2658,
-        "output_share": 0.6888
+        "load_share": 0.2657,
+        "output_share": 0.6883
       },
       {
         "source": "polyedge",
@@ -154650,8 +154659,8 @@
         "avg_cache_write": 8943,
         "avg_duration_s": 26.4,
         "load": 8596452,
-        "load_share": 0.2477,
-        "output_share": 0.0808
+        "load_share": 0.2476,
+        "output_share": 0.0807
       },
       {
         "source": "polyedge",
@@ -154708,7 +154717,7 @@
         "avg_cache_write": 10973,
         "avg_duration_s": 33.9,
         "load": 1348744,
-        "load_share": 0.0389,
+        "load_share": 0.0388,
         "output_share": 0.0179
       },
       {
@@ -154744,16 +154753,16 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 33,
-        "per_day": 4.7,
+        "jobs": 34,
+        "per_day": 4.9,
         "peak_day": 7,
         "prev_jobs": 138,
         "expected_per_day": null,
-        "ok": 29,
+        "ok": 30,
         "released": 0,
         "paused": 0,
         "failed": 4,
-        "hashed": 29,
+        "hashed": 30,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -154761,13 +154770,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 9,
-        "avg_output": 2203,
+        "avg_output": 2183,
         "avg_cache_read": 0,
-        "avg_cache_write": 4578,
-        "avg_duration_s": 21.4,
-        "load": 552612,
-        "load_share": 0.0159,
-        "output_share": 0.0354
+        "avg_cache_write": 4591,
+        "avg_duration_s": 21.2,
+        "load": 566595,
+        "load_share": 0.0163,
+        "output_share": 0.0361
       },
       {
         "source": "fg-crypto",
@@ -154867,7 +154876,7 @@
         "title": "Trim the output of polyedge · scan_triage",
         "detail": "Averages 12,990 output tokens a job, 69% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1883
+        "saving_share": 0.1882
       },
       {
         "rule": "fresh_input",
@@ -154933,7 +154942,7 @@
         "title": "Try polyedge · scan_triage on the open-weight path",
         "detail": "109 text-only Haiku jobs with a 99% success rate: a good fit for a free or cheap model.",
         "action": "Run a sample with model \"open-weight\" (or \"cheap\") next to Haiku and compare the answers before switching.",
-        "saving_share": 0.2392
+        "saving_share": 0.2391
       },
       {
         "rule": "output_heavy",
@@ -154955,7 +154964,7 @@
         "title": "Trim the output of polyedge · automation_opus_confirm",
         "detail": "Averages 4,051 output tokens a job, 8% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0541
+        "saving_share": 0.054
       },
       {
         "rule": "output_heavy",
@@ -155030,7 +155039,7 @@
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · cross_venue_check fails 12% of the time",
-        "detail": "4 of 33 jobs failed or timed out after using tokens.",
+        "detail": "4 of 34 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       }
