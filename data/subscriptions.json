@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T05:01:43Z",
+  "generated_at": "2026-12-28T05:15:55Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-28T05:01:47Z",
-    "duration_ms": 4123,
+    "run_id": "2026-12-28T05:15:56Z",
+    "duration_ms": 1278,
     "mock": false
   },
   "method": {
@@ -142782,6 +142782,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-28T05:12:16Z",
+      "account": "C",
+      "five_hour": 0.43,
+      "seven_day": 0.53,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -154705,13 +154714,43 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "factory/business-analyst",
-          "tokens_in": 6,
-          "tokens_out": 11922,
-          "cache_read": 113055,
-          "cache_write": 140677,
-          "jobs": 2,
+          "tokens_in": 84,
+          "tokens_out": 41113,
+          "cache_read": 2037906,
+          "cache_write": 760218,
+          "jobs": 10,
           "sessions": 0,
-          "cost_usd": 0.6932
+          "cost_usd": 3.656
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/e2e-tester",
+          "tokens_in": 184,
+          "tokens_out": 165224,
+          "cache_read": 8244335,
+          "cache_write": 509184,
+          "jobs": 4,
+          "sessions": 0,
+          "cost_usd": 4.5138
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/engineer",
+          "tokens_in": 408,
+          "tokens_out": 272784,
+          "cache_read": 28800505,
+          "cache_write": 823356,
+          "jobs": 8,
+          "sessions": 0,
+          "cost_usd": 17.8043
         },
         {
           "account": "B",
@@ -154720,13 +154759,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/business-analyst",
-          "tokens_in": 92,
-          "tokens_out": 48892,
-          "cache_read": 2673947,
-          "cache_write": 698739,
-          "jobs": 8,
+          "tokens_in": 266,
+          "tokens_out": 118461,
+          "cache_read": 7510715,
+          "cache_write": 1929519,
+          "jobs": 25,
           "sessions": 0,
-          "cost_usd": 3.5515
+          "cost_usd": 9.6543
         },
         {
           "account": "B",
@@ -154735,13 +154774,13 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/e2e-tester",
-          "tokens_in": 92,
-          "tokens_out": 79752,
-          "cache_read": 3859402,
-          "cache_write": 213689,
-          "jobs": 2,
+          "tokens_in": 216,
+          "tokens_out": 197314,
+          "cache_read": 8079569,
+          "cache_write": 607539,
+          "jobs": 6,
           "sessions": 0,
-          "cost_usd": 2.0384
+          "cost_usd": 5.2117
         },
         {
           "account": "B",
@@ -154750,13 +154789,58 @@
           "cost_center": "rnd",
           "source": "factory",
           "purpose": "feature/engineer",
-          "tokens_in": 328,
-          "tokens_out": 181487,
-          "cache_read": 25785358,
-          "cache_write": 652101,
-          "jobs": 6,
+          "tokens_in": 1966,
+          "tokens_out": 1052902,
+          "cache_read": 166907713,
+          "cache_write": 3248864,
+          "jobs": 24,
           "sessions": 0,
-          "cost_usd": 14.0049
+          "cost_usd": 81.21
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "tracker/business-analyst",
+          "tokens_in": 22,
+          "tokens_out": 7707,
+          "cache_read": 362233,
+          "cache_write": 132357,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 0.6428
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "tracker/e2e-tester",
+          "tokens_in": 16,
+          "tokens_out": 13398,
+          "cache_read": 317354,
+          "cache_write": 52240,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.3747
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "tracker/engineer",
+          "tokens_in": 52,
+          "tokens_out": 18876,
+          "cache_read": 1894195,
+          "cache_write": 87301,
+          "jobs": 2,
+          "sessions": 0,
+          "cost_usd": 1.455
         },
         {
           "account": "?",
@@ -154769,7 +154853,7 @@
           "tokens_out": 0,
           "cache_read": 0,
           "cache_write": 0,
-          "jobs": 5,
+          "jobs": 15,
           "sessions": 0,
           "cost_usd": 0.0
         },
@@ -154830,13 +154914,88 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 2,
-          "tokens_out": 2342,
-          "cache_read": 98900,
-          "cache_write": 19931,
+          "tokens_in": 12,
+          "tokens_out": 11788,
+          "cache_read": 866170,
+          "cache_write": 79564,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
+        },
+        {
+          "account": "C",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "scan_triage",
+          "tokens_in": 9,
+          "tokens_out": 9268,
+          "cache_read": 0,
+          "cache_write": 9880,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0661
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "factory/business-analyst",
+          "tokens_in": 126,
+          "tokens_out": 52092,
+          "cache_read": 2548095,
+          "cache_write": 486941,
+          "jobs": 12,
+          "sessions": 0,
+          "cost_usd": 2.7237
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/business-analyst",
+          "tokens_in": 344,
+          "tokens_out": 142555,
+          "cache_read": 8334436,
+          "cache_write": 1628684,
+          "jobs": 32,
+          "sessions": 0,
+          "cost_usd": 8.7744
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/e2e-tester",
+          "tokens_in": 30,
+          "tokens_out": 17935,
+          "cache_read": 850133,
+          "cache_write": 86912,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.6121
+        },
+        {
+          "account": "B",
+          "project": "FG-CollectLabs/collectibles-hq",
+          "category": "development",
+          "cost_center": "rnd",
+          "source": "factory",
+          "purpose": "feature/engineer",
+          "tokens_in": 360,
+          "tokens_out": 179252,
+          "cache_read": 34013194,
+          "cache_write": 494200,
+          "jobs": 4,
+          "sessions": 0,
+          "cost_usd": 14.3427
         }
       ]
     }
@@ -154846,9 +155005,9 @@
     "from": "2026-12-22",
     "to": "2026-12-28",
     "totals": {
-      "jobs": 258,
-      "load": 28539017,
-      "output": 1731114,
+      "jobs": 259,
+      "load": 28597716,
+      "output": 1740382,
       "open_weight_share": 0.004
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -154879,23 +155038,23 @@
         "avg_cache_write": 10695,
         "avg_duration_s": 43.9,
         "load": 8553572,
-        "load_share": 0.2997,
-        "output_share": 0.1172
+        "load_share": 0.2991,
+        "output_share": 0.1165
       },
       {
         "source": "polyedge",
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 92,
-        "per_day": 13.1,
+        "jobs": 93,
+        "per_day": 13.3,
         "peak_day": 25,
         "prev_jobs": 69,
         "expected_per_day": null,
-        "ok": 91,
+        "ok": 92,
         "released": 1,
         "paused": 0,
         "failed": 0,
-        "hashed": 91,
+        "hashed": 92,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
         "effort": "low",
@@ -154903,13 +155062,13 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 9,
-        "avg_output": 13308,
-        "avg_cache_read": 244,
-        "avg_cache_write": 16271,
-        "avg_duration_s": 123.0,
-        "load": 7996065,
-        "load_share": 0.2802,
-        "output_share": 0.7073
+        "avg_output": 13265,
+        "avg_cache_read": 241,
+        "avg_cache_write": 16203,
+        "avg_duration_s": 122.8,
+        "load": 8054764,
+        "load_share": 0.2817,
+        "output_share": 0.7088
       },
       {
         "source": "polyedge",
@@ -154937,8 +155096,8 @@
         "avg_cache_write": 8468,
         "avg_duration_s": 25.3,
         "load": 6893351,
-        "load_share": 0.2415,
-        "output_share": 0.0755
+        "load_share": 0.241,
+        "output_share": 0.0751
       },
       {
         "source": "polyedge",
@@ -154966,8 +155125,8 @@
         "avg_cache_write": 5728,
         "avg_duration_s": 15.7,
         "load": 2811200,
-        "load_share": 0.0985,
-        "output_share": 0.0284
+        "load_share": 0.0983,
+        "output_share": 0.0282
       },
       {
         "source": "fg-crypto",
@@ -154995,8 +155154,8 @@
         "avg_cache_write": 10973,
         "avg_duration_s": 33.9,
         "load": 1348744,
-        "load_share": 0.0473,
-        "output_share": 0.0213
+        "load_share": 0.0472,
+        "output_share": 0.0211
       },
       {
         "source": "polyedge",
@@ -155025,7 +155184,7 @@
         "avg_duration_s": 21.7,
         "load": 477996,
         "load_share": 0.0167,
-        "output_share": 0.0364
+        "output_share": 0.0362
       },
       {
         "source": "polyedge",
@@ -155082,8 +155241,8 @@
         "avg_cache_write": 9396,
         "avg_duration_s": 19.7,
         "load": 75696,
-        "load_share": 0.0027,
-        "output_share": 0.0016
+        "load_share": 0.0026,
+        "output_share": 0.0015
       },
       {
         "source": "fg-collect",
@@ -155181,9 +155340,9 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · scan_triage",
-        "detail": "Averages 13,308 output tokens a job, 71% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 13,265 output tokens a job, 71% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1984
+        "saving_share": 0.1994
       },
       {
         "rule": "fresh_input",
@@ -155194,7 +155353,7 @@
         "title": "Pre-digest the input of polyedge · market_analysis",
         "detail": "Each run reads 49,343 uncached input tokens over 6.5 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.1158
+        "saving_share": 0.1156
       },
       {
         "rule": "fresh_input",
@@ -155205,7 +155364,7 @@
         "title": "Pre-digest the input of polyedge · automation_opus_confirm",
         "detail": "Each run reads 34,993 uncached input tokens over 5.7 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.092
+        "saving_share": 0.0918
       },
       {
         "rule": "weekly_limit",
@@ -155247,9 +155406,9 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "Try polyedge · scan_triage on the open-weight path",
-        "detail": "92 text-only Haiku jobs with a 99% success rate: a good fit for a free or cheap model.",
+        "detail": "93 text-only Haiku jobs with a 99% success rate: a good fit for a free or cheap model.",
         "action": "Run a sample with model \"open-weight\" (or \"cheap\") next to Haiku and compare the answers before switching.",
-        "saving_share": 0.2522
+        "saving_share": 0.2535
       },
       {
         "rule": "output_heavy",
@@ -155260,7 +155419,7 @@
         "title": "Trim the output of polyedge · market_analysis",
         "detail": "Averages 7,244 output tokens a job, 12% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0919
+        "saving_share": 0.0917
       },
       {
         "rule": "output_heavy",
@@ -155271,7 +155430,7 @@
         "title": "Trim the output of polyedge · automation_opus_confirm",
         "detail": "Averages 3,737 output tokens a job, 8% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0503
+        "saving_share": 0.0502
       },
       {
         "rule": "output_heavy",
