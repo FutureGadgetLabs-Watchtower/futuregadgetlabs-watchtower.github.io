@@ -1,6 +1,6 @@
 # AI jobs contract
 
-**Version 1 · 2026-12-07.** This is the one way a Future Gadget Labs app may use Claude on a subscription. It
+**Version 2 · 2026-12-28.** This is the one way a Future Gadget Labs app may use Claude on a subscription. It
 exists so AI work scales across the worker pool and every token can be traced to a project and a purpose.
 
 ## The rule
@@ -71,9 +71,11 @@ If you're unsure, use the category the job's *outcome* serves: users, uptime, or
 
 1. **Cheapest model that's good enough.** Use `haiku`/`low` for triage, classification and extraction,
    `sonnet` for analysis, and `opus` only where cheaper models measurably fall short (say why in a code
-   comment). Use `open-weight` wherever its quality is acceptable.
+   comment). Use `open-weight` only for jobs that fit [section 4](#4-the-free-ai-type-open-weight). It is
+   never allowed for the jobs listed there under "Never use it for".
 2. **Budgets.** Set a daily cap per purpose, deduplicate (an idempotency key per item), and never retry in a
-   loop. On `fail`, the app decides the fallback. On `release`, back off; don't requeue straight away.
+   loop. On `fail`, the app decides the fallback (for `open-weight`
+   jobs, within the limits in section 4: never a silent switch to Claude). On `release`, back off; don't requeue straight away.
 3. **Keep the meta.** Store the returned `meta` (model, tokens, `cost_usd`, `duration_s`, account) against
    the job, plus the job's **outcome** where the app can tell (used, accepted, discarded, led to a sale or
    trade). That join is how value per token gets measured later.
@@ -92,7 +94,74 @@ If you're unsure, use the category the job's *outcome* serves: users, uptime, or
    - Infra repos (Terraform, compose, host setup) describe the worker containers they depend on or provision,
      and repos that own worker code document the ledger, account labels and claiming rules.
 
-## 4. Getting a new app onto the pool
+## 4. The free AI type (`open-weight`)
+
+`open-weight` jobs run on free hosted open-weight models, or on the owner's own GPU machine. They go through
+the same queue, protocol and ledger as every other job.
+
+### What it guarantees
+
+- **Never Claude, never money.** An `open-weight` job never runs on Claude, never uses any Claude
+  subscription allowance and never costs money.
+- **Format only.** The pool checks that the output matches the job's `schema`. It does not check that the
+  answer is true.
+- **No speed or uptime promise.** Free models can be slow, rate-limited or unavailable for hours.
+
+### When it fails
+
+If an `open-weight` job fails, times out or is released, the app **must not quietly send the same job to
+Claude**. It does one of these instead:
+- shows "couldn't do this now" where the result would have appeared;
+- tries again later, within the job's daily cap and never in a loop (rule 3.2);
+- shows a button the owner can press to retry it, or to run it on Claude on purpose.
+
+### Pick it when all three hold
+
+- The input and output are **short text**.
+- There is a **clear right answer**.
+- A mistake is something the owner can **easily spot and undo**.
+
+Examples: tidy a title, tag a note, summarize a public page.
+
+### Never use it for
+
+- anything that sets a price, places a trade or spends money;
+- anything that changes or deletes a record without the owner's click;
+- private code, customer details, finances or photos, whatever the job does with them.
+
+### The app checks the answer
+
+Because the pool checks format only, the app checks everything it can before it uses a result. For example:
+- the value is one from an allowed list;
+- a number is within the expected range;
+- a quoted name actually exists in the app's data.
+
+If a check fails, treat it like a failed job (above).
+
+### Nothing waits on it
+
+No user action, page load, schedule or other job may block on an `open-weight` result. Queue the job, carry
+on, and use the result when it arrives.
+
+### Asking for it in a feature request
+
+To ask for a feature's AI work to use the free type, put this line in the request:
+
+> Use the free AI type; don't use Claude for this.
+
+### Which type to use
+
+| Job | Type to use | Why |
+|---|---|---|
+| Tidy a title | `open-weight` | Short text, clear right answer, easy to spot and undo |
+| Tag a note | `open-weight` | The tag comes from an allowed list the app checks |
+| Summarize a public page | `open-weight` | Public input, read by a person, nothing acts on it |
+| Set or suggest a price | Claude (or no AI) | Touches money |
+| Place a trade | Claude (or no AI) | Spends money |
+| Change or delete a record without a click | No AI | Records change only on the owner's click |
+| Anything involving photos | Claude | Photos are never sent to `open-weight` |
+
+## 5. Getting a new app onto the pool
 
 Send the worker-pool owner (the Watchtower session) a registration with:
 - app name
@@ -109,7 +178,7 @@ The owner then:
 
 The app's side is to allowlist the worker hosts' addresses, which the owner provides privately.
 
-## 5. The job ledger (worker side)
+## 6. The job ledger (worker side)
 
 After every job attempt, the worker appends one line to
 `~/.local/state/fgl-ai-jobs/YYYY-MM-DD.jsonl` (UTC day) on its container. Watchtower's collector reads these
