@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T04:46:12Z",
+  "generated_at": "2026-12-28T05:01:42Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-28T04:46:12Z",
-    "duration_ms": 4671,
+    "run_id": "2026-12-28T05:01:42Z",
+    "duration_ms": 3501,
     "mock": false
   },
   "method": {
@@ -12478,16 +12478,16 @@
       "titles": false,
       "status": "ok",
       "error": null,
-      "generated_at": "2026-12-27T05:01:27Z",
-      "engine": "0c3ada0",
+      "generated_at": "2026-12-28T05:01:27Z",
+      "engine": "83f33c1",
       "months": [
         {
           "month": "2026-12",
           "merged": 26,
           "delivered_hours": 423.5,
           "spend": {
-            "runs": 228,
-            "errors": 42,
+            "runs": 238,
+            "errors": 52,
             "tokens": {
               "input": 5276,
               "output": 3286644,
@@ -12495,7 +12495,7 @@
               "cache_read": 292027324
             },
             "api_usd": 191.47985884999997,
-            "model_minutes": 590.8591333333333
+            "model_minutes": 590.9120499999998
           },
           "rework_api_usd": 49.578914399999995,
           "rework_share": 0.26,
@@ -12855,8 +12855,8 @@
           "date": "2026-12-27",
           "app": "feature-desk",
           "role": "engineer",
-          "runs": 2,
-          "errors": 2,
+          "runs": 12,
+          "errors": 12,
           "tokens": {
             "input": 0,
             "output": 0,
@@ -12864,7 +12864,7 @@
             "cache_read": 0
           },
           "api_usd": 0,
-          "model_minutes": 0.011533333333333333
+          "model_minutes": 0.06445
         }
       ],
       "requests": [
@@ -15608,8 +15608,8 @@
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 37,
-            "errors": 36,
+            "runs": 39,
+            "errors": 38,
             "tokens": {
               "input": 20,
               "output": 9248,
@@ -15617,7 +15617,7 @@
               "cache_read": 473938
             },
             "api_usd": 0.44782979999999994,
-            "model_minutes": 1.474283333333333
+            "model_minutes": 1.4853833333333328
           },
           "by_phase": {
             "build": {
@@ -15633,8 +15633,8 @@
               "model_minutes": 0.24501666666666663
             },
             "fix": {
-              "runs": 2,
-              "errors": 2,
+              "runs": 4,
+              "errors": 4,
               "tokens": {
                 "input": 0,
                 "output": 0,
@@ -15642,7 +15642,7 @@
                 "cache_read": 0
               },
               "api_usd": 0,
-              "model_minutes": 0.011533333333333333
+              "model_minutes": 0.022633333333333335
             },
             "requirements": {
               "runs": 1,
@@ -15671,8 +15671,8 @@
               "model_minutes": 1.4490333333333332
             },
             "engineer": {
-              "runs": 3,
-              "errors": 3,
+              "runs": 5,
+              "errors": 5,
               "tokens": {
                 "input": 0,
                 "output": 0,
@@ -15680,10 +15680,10 @@
                 "cache_read": 0
               },
               "api_usd": 0,
-              "model_minutes": 0.02525
+              "model_minutes": 0.03635
             }
           },
-          "fix_rounds": 2,
+          "fix_rounds": 4,
           "revisions": 0,
           "first_pass": false,
           "owner_touches": 2,
@@ -15707,8 +15707,8 @@
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 10,
-            "errors": 1,
+            "runs": 18,
+            "errors": 9,
             "tokens": {
               "input": 424,
               "output": 279841,
@@ -15716,7 +15716,7 @@
               "cache_read": 27909692
             },
             "api_usd": 16.479837800000002,
-            "model_minutes": 48.35295
+            "model_minutes": 48.39476666666667
           },
           "by_phase": {
             "build": {
@@ -15756,8 +15756,8 @@
               "model_minutes": 1.78125
             },
             "revision": {
-              "runs": 3,
-              "errors": 0,
+              "runs": 11,
+              "errors": 8,
               "tokens": {
                 "input": 68,
                 "output": 14313,
@@ -15765,7 +15765,7 @@
                 "cache_read": 2022536
               },
               "api_usd": 1.6920306000000003,
-              "model_minutes": 5.715800000000001
+              "model_minutes": 5.757616666666666
             }
           },
           "by_role": {
@@ -15794,8 +15794,8 @@
               "model_minutes": 7.782983333333333
             },
             "engineer": {
-              "runs": 5,
-              "errors": 1,
+              "runs": 13,
+              "errors": 9,
               "tokens": {
                 "input": 304,
                 "output": 191168,
@@ -15803,11 +15803,11 @@
                 "cache_read": 22253546
               },
               "api_usd": 12.8109012,
-              "model_minutes": 38.06995
+              "model_minutes": 38.11176666666667
             }
           },
           "fix_rounds": 1,
-          "revisions": 1,
+          "revisions": 9,
           "first_pass": false,
           "owner_touches": 6,
           "retries": 0,
@@ -16464,6 +16464,43 @@
           "kind": null,
           "status": "open",
           "created_at": "2026-12-25T17:26:01Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 0,
+            "errors": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "cache_write": 0,
+              "cache_read": 0
+            },
+            "api_usd": 0,
+            "model_minutes": 0
+          },
+          "by_phase": {},
+          "by_role": {},
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-PolyLabs/polylabs-hq",
+          "issue": 85,
+          "app": "feature-desk",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-27T06:59:21Z",
           "approved_at": null,
           "first_pr_at": null,
           "merged_at": null,
