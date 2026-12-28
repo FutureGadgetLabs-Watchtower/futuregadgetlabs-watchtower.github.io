@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-28T06:46:04Z",
+  "generated_at": "2026-12-28T07:00:48Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-28T06:46:05Z",
-    "duration_ms": 1156,
+    "run_id": "2026-12-28T07:00:50Z",
+    "duration_ms": 1196,
     "mock": false
   },
   "method": {
@@ -154968,10 +154968,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 174,
-          "tokens_out": 99003,
-          "cache_read": 13774134,
-          "cache_write": 531801,
+          "tokens_in": 192,
+          "tokens_out": 103767,
+          "cache_read": 15572570,
+          "cache_write": 552158,
           "jobs": 0,
           "sessions": 1,
           "cost_usd": 0.0
@@ -154990,6 +154990,21 @@
           "jobs": 2,
           "sessions": 0,
           "cost_usd": 0.1673
+        },
+        {
+          "account": "B",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "scan_triage",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0
         },
         {
           "account": "B",
@@ -155074,7 +155089,7 @@
     "from": "2026-12-22",
     "to": "2026-12-28",
     "totals": {
-      "jobs": 260,
+      "jobs": 261,
       "load": 28684857,
       "output": 1753124,
       "open_weight_share": 0.004
@@ -155114,13 +155129,13 @@
         "source": "polyedge",
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 94,
-        "per_day": 13.4,
+        "jobs": 95,
+        "per_day": 13.6,
         "peak_day": 25,
         "prev_jobs": 69,
         "expected_per_day": null,
         "ok": 93,
-        "released": 1,
+        "released": 2,
         "paused": 0,
         "failed": 0,
         "hashed": 93,
@@ -155131,9 +155146,9 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 9,
-        "avg_output": 13259,
-        "avg_cache_read": 239,
-        "avg_cache_write": 16230,
+        "avg_output": 13120,
+        "avg_cache_read": 236,
+        "avg_cache_write": 16059,
         "avg_duration_s": 122.8,
         "load": 8141906,
         "load_share": 0.2838,
@@ -155409,9 +155424,9 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · scan_triage",
-        "detail": "Averages 13,259 output tokens a job, 71% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 13,120 output tokens a job, 71% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.2009
+        "saving_share": 0.2007
       },
       {
         "rule": "fresh_input",
@@ -155475,7 +155490,7 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "Try polyedge · scan_triage on the open-weight path",
-        "detail": "94 text-only Haiku jobs with a 99% success rate: a good fit for a free or cheap model.",
+        "detail": "95 text-only Haiku jobs with a 98% success rate: a good fit for a free or cheap model.",
         "action": "Run a sample with model \"open-weight\" (or \"cheap\") next to Haiku and compare the answers before switching.",
         "saving_share": 0.2555
       },
