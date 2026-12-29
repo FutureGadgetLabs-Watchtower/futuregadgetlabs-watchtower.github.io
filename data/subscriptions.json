@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T22:45:52Z",
+  "generated_at": "2026-12-29T23:00:57Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-29T22:45:54Z",
-    "duration_ms": 1160,
+    "run_id": "2026-12-29T23:00:59Z",
+    "duration_ms": 2704,
     "mock": false
   },
   "method": {
@@ -144735,6 +144735,15 @@
       "status": "allowed",
       "five_hour_resets": 1798593600,
       "seven_day_resets": 1799071200
+    },
+    {
+      "t": "2026-12-29T23:00:57Z",
+      "account": "B",
+      "five_hour": 1.0,
+      "seven_day": 0.57,
+      "status": "rejected",
+      "five_hour_resets": 1798587600,
+      "seven_day_resets": 1799038800
     }
   ],
   "days": [
@@ -157527,7 +157536,7 @@
           "tokens_out": 3205,
           "cache_read": 19954,
           "cache_write": 8987,
-          "jobs": 1,
+          "jobs": 2,
           "sessions": 0,
           "cost_usd": 0.0758
         },
@@ -157689,7 +157698,7 @@
     "from": "2026-12-23",
     "to": "2026-12-29",
     "totals": {
-      "jobs": 346,
+      "jobs": 347,
       "load": 33069802,
       "output": 2076726,
       "open_weight_share": 0.006
@@ -157787,13 +157796,13 @@
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 42,
-        "per_day": 6.0,
+        "jobs": 43,
+        "per_day": 6.1,
         "peak_day": 13,
         "prev_jobs": 13,
         "expected_per_day": null,
         "ok": 38,
-        "released": 4,
+        "released": 5,
         "paused": 0,
         "failed": 0,
         "hashed": 38,
@@ -157803,10 +157812,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 3.7,
         "avg_images": 0.0,
-        "avg_input": 20642,
-        "avg_output": 1977,
-        "avg_cache_read": 11828,
-        "avg_cache_write": 5658,
+        "avg_input": 20162,
+        "avg_output": 1931,
+        "avg_cache_read": 11553,
+        "avg_cache_write": 5526,
         "avg_duration_s": 14.8,
         "load": 4886235,
         "load_share": 0.1478,
@@ -158147,6 +158156,17 @@
         "title": "polyedge · automation_opus_confirm fails 28% of the time",
         "detail": "11 of 39 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
+        "saving_share": null
+      },
+      {
+        "rule": "released",
+        "severity": "medium",
+        "source": "polyedge",
+        "purpose": "price_move_recheck",
+        "project": "FG-PolyLabs/polyedge",
+        "title": "polyedge · price_move_recheck keeps running into usage limits",
+        "detail": "5 of 43 jobs were handed back because the account hit a limit.",
+        "action": "Schedule it away from the busiest hours, lower its volume, or move it to the cheap path.",
         "saving_share": null
       },
       {
