@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T20:15:59Z",
+  "generated_at": "2026-12-29T20:30:52Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-29T20:15:59Z",
-    "duration_ms": 1688,
+    "run_id": "2026-12-29T20:30:52Z",
+    "duration_ms": 1750,
     "mock": false
   },
   "method": {
@@ -19,12 +19,12 @@
   "hosts": [
     {
       "name": "agent1",
-      "scanned_at": "2026-12-29T20:15:58+00:00",
+      "scanned_at": "2026-12-29T20:30:50+00:00",
       "files": 101
     },
     {
       "name": "agent2",
-      "scanned_at": "2026-12-29T20:15:59+00:00",
+      "scanned_at": "2026-12-29T20:30:52+00:00",
       "files": 26046
     }
   ],
@@ -4813,13 +4813,13 @@
       "interactive": {
         "local:code": {
           "sessions": 3,
-          "prompts": 10,
-          "responses": 75,
-          "attention_h": 0.93,
-          "busy_h": 0.87,
-          "tokens_in": 1208729,
-          "cache_read": 11810902,
-          "tokens_out": 125310
+          "prompts": 12,
+          "responses": 81,
+          "attention_h": 1.1,
+          "busy_h": 0.92,
+          "tokens_in": 1269424,
+          "cache_read": 12767854,
+          "tokens_out": 142415
         },
         "local:tcg-cogs-subledger": {
           "sessions": 0,
@@ -4833,14 +4833,14 @@
         }
       },
       "automated": {},
-      "attention_h": 0.93,
+      "attention_h": 1.1,
       "parallel": {
-        "any_busy_h": 0.38,
-        "agent_busy_h": 0.38,
+        "any_busy_h": 0.4,
+        "agent_busy_h": 0.4,
         "peak": 1
       },
       "models": {
-        "claude-opus-5-6": 75,
+        "claude-opus-5-6": 81,
         "claude-haiku-5-5": 3
       }
     }
