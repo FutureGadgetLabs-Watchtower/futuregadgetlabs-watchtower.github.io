@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T10:01:03Z",
+  "generated_at": "2026-12-29T10:15:48Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-29T10:01:04Z",
-    "duration_ms": 1194,
+    "run_id": "2026-12-29T10:15:49Z",
+    "duration_ms": 1133,
     "mock": false
   },
   "method": {
@@ -144231,6 +144231,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-29T10:11:13Z",
+      "account": "A",
+      "five_hour": 0.0,
+      "seven_day": 0.24,
+      "status": null,
+      "five_hour_resets": null,
+      "seven_day_resets": null
     }
   ],
   "days": [
@@ -156869,13 +156878,13 @@
           "cost_center": "runtime",
           "source": "worker jobs",
           "purpose": "price_move_recheck",
-          "tokens_in": 14251,
-          "tokens_out": 1384,
-          "cache_read": 5161,
-          "cache_write": 7216,
-          "jobs": 1,
+          "tokens_in": 21209,
+          "tokens_out": 2164,
+          "cache_read": 14091,
+          "cache_write": 9208,
+          "jobs": 2,
           "sessions": 0,
-          "cost_usd": 0.0467
+          "cost_usd": 0.0631
         },
         {
           "account": "A",
@@ -157110,9 +157119,9 @@
     "from": "2026-12-23",
     "to": "2026-12-29",
     "totals": {
-      "jobs": 316,
-      "load": 30184440,
-      "output": 1879811,
+      "jobs": 317,
+      "load": 30227163,
+      "output": 1880591,
       "open_weight_share": 0.003
     },
     "method": "Weighted load estimates how heavily jobs count against subscription limits, in Haiku-input-token equivalents: output 5×, cache writes 1.25×, cache reads 0.1×; Sonnet 3× and Opus 5× Haiku; open-weight jobs 0. Anthropic doesn't publish limits per token, so these are API price ratios and every saving is an estimate. Suggestions come from fixed rules over the worker job ledgers.",
@@ -157143,8 +157152,8 @@
         "avg_cache_write": 16338,
         "avg_duration_s": 127.1,
         "load": 8134611,
-        "load_share": 0.2695,
-        "output_share": 0.6652
+        "load_share": 0.2691,
+        "output_share": 0.665
       },
       {
         "source": "polyedge",
@@ -157172,7 +157181,7 @@
         "avg_cache_write": 10462,
         "avg_duration_s": 40.5,
         "load": 7372358,
-        "load_share": 0.2442,
+        "load_share": 0.2439,
         "output_share": 0.1028
       },
       {
@@ -157201,37 +157210,37 @@
         "avg_cache_write": 7789,
         "avg_duration_s": 24.9,
         "load": 7175776,
-        "load_share": 0.2377,
+        "load_share": 0.2374,
         "output_share": 0.073
       },
       {
         "source": "polyedge",
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 38,
-        "per_day": 5.4,
+        "jobs": 39,
+        "per_day": 5.6,
         "peak_day": 13,
         "prev_jobs": 13,
         "expected_per_day": null,
-        "ok": 34,
+        "ok": 35,
         "released": 4,
         "paused": 0,
         "failed": 0,
-        "hashed": 34,
+        "hashed": 35,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
         "effort": "medium",
         "open_weight_share": 0.0,
         "avg_turns": 3.6,
         "avg_images": 0.0,
-        "avg_input": 20372,
-        "avg_output": 1977,
-        "avg_cache_read": 11836,
-        "avg_cache_write": 5515,
-        "avg_duration_s": 14.9,
-        "load": 4370305,
-        "load_share": 0.1448,
-        "output_share": 0.04
+        "avg_input": 20028,
+        "avg_output": 1947,
+        "avg_cache_read": 11762,
+        "avg_cache_write": 5424,
+        "avg_duration_s": 14.7,
+        "load": 4413028,
+        "load_share": 0.146,
+        "output_share": 0.0404
       },
       {
         "source": "fg-crypto",
@@ -157259,7 +157268,7 @@
         "avg_cache_write": 10973,
         "avg_duration_s": 33.9,
         "load": 1348744,
-        "load_share": 0.0447,
+        "load_share": 0.0446,
         "output_share": 0.0196
       },
       {
@@ -157317,7 +157326,7 @@
         "avg_cache_write": 4511,
         "avg_duration_s": 22.0,
         "load": 499986,
-        "load_share": 0.0166,
+        "load_share": 0.0165,
         "output_share": 0.0352
       },
       {
@@ -157404,7 +157413,7 @@
         "avg_cache_write": 6784,
         "avg_duration_s": 27.0,
         "load": 22639,
-        "load_share": 0.0008,
+        "load_share": 0.0007,
         "output_share": 0.0015
       },
       {
@@ -157445,9 +157454,9 @@
         "purpose": "scan_triage",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · scan_triage",
-        "detail": "Averages 13,593 output tokens a job, 67% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 13,593 output tokens a job, 66% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.1919
+        "saving_share": 0.1916
       },
       {
         "rule": "fresh_input",
@@ -157458,7 +157467,7 @@
         "title": "Pre-digest the input of polyedge · automation_opus_confirm",
         "detail": "Each run reads 33,786 uncached input tokens over 5.9 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.0898
+        "saving_share": 0.0897
       },
       {
         "rule": "fresh_input",
@@ -157469,7 +157478,7 @@
         "title": "Pre-digest the input of polyedge · market_analysis",
         "detail": "Each run reads 37,686 uncached input tokens over 6.1 turns, most likely web pages or tool output.",
         "action": "Fetch and summarise the data in the app and pass a compact table in the prompt; allow only the tools the job needs; keep fixed instructions at the start of the prompt so they cache.",
-        "saving_share": 0.077
+        "saving_share": 0.0769
       },
       {
         "rule": "weekly_limit",
@@ -157513,7 +157522,7 @@
         "title": "Try polyedge · scan_triage on the open-weight path",
         "detail": "92 text-only Haiku jobs with a 98% success rate: a good fit for a free or cheap model.",
         "action": "Run a sample with model \"open-weight\" (or \"cheap\") next to Haiku and compare the answers before switching.",
-        "saving_share": 0.2425
+        "saving_share": 0.2422
       },
       {
         "rule": "output_heavy",
@@ -157524,7 +157533,7 @@
         "title": "Trim the output of polyedge · market_analysis",
         "detail": "Averages 6,903 output tokens a job, 10% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0821
+        "saving_share": 0.082
       },
       {
         "rule": "output_heavy",
@@ -157577,7 +157586,7 @@
         "purpose": "price_move_recheck",
         "project": "FG-PolyLabs/polyedge",
         "title": "polyedge · price_move_recheck keeps running into usage limits",
-        "detail": "4 of 38 jobs were handed back because the account hit a limit.",
+        "detail": "4 of 39 jobs were handed back because the account hit a limit.",
         "action": "Schedule it away from the busiest hours, lower its volume, or move it to the cheap path.",
         "saving_share": null
       },
