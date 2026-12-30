@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T23:15:50Z",
+  "generated_at": "2026-12-30T23:30:57Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-30T23:15:51Z",
-    "duration_ms": 1151,
+    "run_id": "2026-12-30T23:31:00Z",
+    "duration_ms": 2971,
     "mock": false
   },
   "method": {
@@ -145770,6 +145770,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-30T23:30:57Z",
+      "account": "C",
+      "five_hour": 0.03,
+      "seven_day": 0.99,
+      "status": "allowed_warning",
+      "five_hour_resets": 1798680600,
+      "seven_day_resets": 1798912800
     }
   ],
   "days": [
@@ -158957,7 +158966,7 @@
           "tokens_out": 6836,
           "cache_read": 0,
           "cache_write": 15216,
-          "jobs": 3,
+          "jobs": 4,
           "sessions": 0,
           "cost_usd": 0.0646
         },
@@ -159073,13 +159082,13 @@
           "cost_center": "rnd",
           "source": "watchtower judge",
           "purpose": "engineering_hours_judge",
-          "tokens_in": 312278,
-          "tokens_out": 25497,
-          "cache_read": 1372651,
-          "cache_write": 147011,
-          "jobs": 18,
+          "tokens_in": 349505,
+          "tokens_out": 27338,
+          "cache_read": 1525027,
+          "cache_write": 148612,
+          "jobs": 19,
           "sessions": 0,
-          "cost_usd": 1.4285
+          "cost_usd": 1.5209
         }
       ]
     }
@@ -159089,7 +159098,7 @@
     "from": "2026-12-24",
     "to": "2026-12-30",
     "totals": {
-      "jobs": 364,
+      "jobs": 365,
       "load": 31920879,
       "output": 2113593,
       "open_weight_share": 0.005
@@ -159332,15 +159341,15 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 35,
-        "per_day": 5.0,
+        "jobs": 36,
+        "per_day": 5.1,
         "peak_day": 7,
         "prev_jobs": 35,
         "expected_per_day": null,
         "ok": 29,
         "released": 0,
         "paused": 0,
-        "failed": 6,
+        "failed": 7,
         "hashed": 29,
         "duplicates": 0,
         "model": "claude-haiku-4-5",
@@ -159349,9 +159358,9 @@
         "avg_turns": 2.0,
         "avg_images": 0.0,
         "avg_input": 8,
-        "avg_output": 1962,
+        "avg_output": 1908,
         "avg_cache_read": 0,
-        "avg_cache_write": 4302,
+        "avg_cache_write": 4182,
         "avg_duration_s": 20.7,
         "load": 531902,
         "load_share": 0.0167,
@@ -159577,8 +159586,8 @@
         "source": "polyedge",
         "purpose": "cross_venue_check",
         "project": "FG-PolyLabs/polyedge",
-        "title": "polyedge · cross_venue_check fails 17% of the time",
-        "detail": "6 of 35 jobs failed or timed out after using tokens.",
+        "title": "polyedge · cross_venue_check fails 19% of the time",
+        "detail": "7 of 36 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
