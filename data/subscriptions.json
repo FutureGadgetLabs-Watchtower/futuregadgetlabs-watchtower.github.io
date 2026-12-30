@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T17:00:50Z",
+  "generated_at": "2026-12-30T17:15:58Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-30T17:00:51Z",
-    "duration_ms": 1145,
+    "run_id": "2026-12-30T17:16:01Z",
+    "duration_ms": 3248,
     "mock": false
   },
   "method": {
@@ -145536,6 +145536,15 @@
       "status": null,
       "five_hour_resets": null,
       "seven_day_resets": null
+    },
+    {
+      "t": "2026-12-30T17:15:58Z",
+      "account": "A",
+      "five_hour": 0.02,
+      "seven_day": 0.73,
+      "status": "allowed_warning",
+      "five_hour_resets": 1798668000,
+      "seven_day_resets": 1799071200
     }
   ],
   "days": [
@@ -158584,10 +158593,10 @@
           "cost_center": "rnd",
           "source": "coding sessions",
           "purpose": "coding",
-          "tokens_in": 136,
-          "tokens_out": 87698,
-          "cache_read": 11242726,
-          "cache_write": 791578,
+          "tokens_in": 152,
+          "tokens_out": 95235,
+          "cache_read": 11745490,
+          "cache_write": 821642,
           "jobs": 0,
           "sessions": 4,
           "cost_usd": 0.0
@@ -158759,6 +158768,21 @@
         },
         {
           "account": "B",
+          "project": "FG-PolyLabs/polyedge",
+          "category": "workflow",
+          "cost_center": "runtime",
+          "source": "worker jobs",
+          "purpose": "automation_opus_confirm",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "jobs": 1,
+          "sessions": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "account": "B",
           "project": "FG-CollectLabs/collectibles-hq",
           "category": "development",
           "cost_center": "rnd",
@@ -158840,7 +158864,7 @@
     "from": "2026-12-24",
     "to": "2026-12-30",
     "totals": {
-      "jobs": 351,
+      "jobs": 352,
       "load": 30648155,
       "output": 2015072,
       "open_weight_share": 0.006
@@ -158909,15 +158933,15 @@
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "jobs": 36,
-        "per_day": 5.1,
+        "jobs": 37,
+        "per_day": 5.3,
         "peak_day": 10,
         "prev_jobs": 39,
         "expected_per_day": null,
         "ok": 23,
         "released": 0,
         "paused": 0,
-        "failed": 13,
+        "failed": 14,
         "hashed": 23,
         "duplicates": 0,
         "model": "claude-sonnet-5-5",
@@ -158925,10 +158949,10 @@
         "open_weight_share": 0.0,
         "avg_turns": 5.7,
         "avg_images": 0.0,
-        "avg_input": 29904,
-        "avg_output": 3180,
-        "avg_cache_read": 11600,
-        "avg_cache_write": 6871,
+        "avg_input": 29095,
+        "avg_output": 3094,
+        "avg_cache_read": 11286,
+        "avg_cache_write": 6686,
         "avg_duration_s": 23.0,
         "load": 5999818,
         "load_share": 0.1958,
@@ -159252,9 +159276,9 @@
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
         "title": "Trim the output of polyedge · automation_opus_confirm",
-        "detail": "Averages 3,180 output tokens a job, 6% of all job output. Output weighs about 5× input against limits.",
+        "detail": "Averages 3,094 output tokens a job, 6% of all job output. Output weighs about 5× input against limits.",
         "action": "Ask for a compact JSON answer: drop free-text reasons, cap list lengths and string sizes in the schema, and say 'answer only, no explanation' in the prompt.",
-        "saving_share": 0.0384
+        "saving_share": 0.0379
       },
       {
         "rule": "output_heavy",
@@ -159306,8 +159330,8 @@
         "source": "polyedge",
         "purpose": "automation_opus_confirm",
         "project": "FG-PolyLabs/polyedge",
-        "title": "polyedge · automation_opus_confirm fails 36% of the time",
-        "detail": "13 of 36 jobs failed or timed out after using tokens.",
+        "title": "polyedge · automation_opus_confirm fails 38% of the time",
+        "detail": "14 of 37 jobs failed or timed out after using tokens.",
         "action": "Look at the failures in the worker log; fix the prompt, schema or timeout so the tokens aren't wasted.",
         "saving_share": null
       },
