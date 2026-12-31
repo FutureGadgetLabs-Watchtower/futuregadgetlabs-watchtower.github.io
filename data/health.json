@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T01:31:05Z",
+  "generated_at": "2026-12-31T01:46:10Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-31T01:31:12Z",
-    "duration_ms": 6885,
+    "run_id": "2026-12-31T01:46:13Z",
+    "duration_ms": 3077,
     "mock": false
   },
   "orgs": [
@@ -76,8 +76,8 @@
       "name": "proxmox1",
       "role": "",
       "cpu": "",
-      "cpu_pct": 5.8,
-      "mem_used_gb": 4.7,
+      "cpu_pct": 7.4,
+      "mem_used_gb": 4.6,
       "mem_total_gb": 14,
       "disk_used_tb": 0.01,
       "disk_total_tb": 0.07,
@@ -91,8 +91,8 @@
       "name": "proxmox2",
       "role": "",
       "cpu": "",
-      "cpu_pct": 57.4,
-      "mem_used_gb": 9.9,
+      "cpu_pct": 52.5,
+      "mem_used_gb": 8.2,
       "mem_total_gb": 14,
       "disk_used_tb": 0.01,
       "disk_total_tb": 0.07,
@@ -106,12 +106,12 @@
       "name": "proxmox3",
       "role": "",
       "cpu": "",
-      "cpu_pct": 19.9,
+      "cpu_pct": 12.8,
       "mem_used_gb": 6.2,
       "mem_total_gb": 14,
       "disk_used_tb": 0.01,
       "disk_total_tb": 0.07,
-      "uptime_days": 4,
+      "uptime_days": 5,
       "guests_running": 9,
       "guests_total": 10,
       "pve_version": "9.0"
@@ -121,7 +121,7 @@
       "name": "proxmox4",
       "role": "",
       "cpu": "",
-      "cpu_pct": 9.0,
+      "cpu_pct": 7.1,
       "mem_used_gb": 2.3,
       "mem_total_gb": 16,
       "disk_used_tb": 0.0,
@@ -136,8 +136,8 @@
       "name": "proxmox5",
       "role": "",
       "cpu": "",
-      "cpu_pct": 6.8,
-      "mem_used_gb": 3.6,
+      "cpu_pct": 10.0,
+      "mem_used_gb": 3.7,
       "mem_total_gb": 16,
       "disk_used_tb": 0.0,
       "disk_total_tb": 0.07,
@@ -161,7 +161,7 @@
       "latency_ms": 1,
       "uptime_streak_hours": 49,
       "uptime_30d_pct": 99.89,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-29T00:00:55Z",
       "history": [
         "ONLINE",
@@ -225,10 +225,10 @@
       "public_url": null,
       "check": "tcp",
       "status": "ONLINE",
-      "latency_ms": 1,
-      "uptime_streak_hours": 79,
+      "latency_ms": 0,
+      "uptime_streak_hours": 80,
       "uptime_30d_pct": 99.89,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-27T17:45:47Z",
       "history": [
         "ONLINE",
@@ -291,12 +291,12 @@
       "host": "Cloudflare tunnel",
       "public_url": "https://grading.futuregadgetlabs.com/",
       "check": "http",
-      "status": "DEGRADED",
-      "latency_ms": 2437,
+      "status": "ONLINE",
+      "latency_ms": 506,
       "uptime_streak_hours": 0,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
-      "last_change": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
+      "last_change": "2026-12-31T01:46:10Z",
       "history": [
         "ONLINE",
         "ONLINE",
@@ -344,10 +344,10 @@
         "ONLINE",
         "ONLINE",
         "ONLINE",
-        "ONLINE",
-        "DEGRADED"
+        "DEGRADED",
+        "ONLINE"
       ],
-      "notes": "HTTP 200"
+      "notes": null
     },
     {
       "id": "market-tracker",
@@ -360,9 +360,9 @@
       "check": "tcp",
       "status": "ONLINE",
       "latency_ms": 0,
-      "uptime_streak_hours": 79,
+      "uptime_streak_hours": 80,
       "uptime_30d_pct": 99.44,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-27T17:45:47Z",
       "history": [
         "ONLINE",
@@ -429,10 +429,9 @@
       "latency_ms": 1,
       "uptime_streak_hours": 1,
       "uptime_30d_pct": 99.78,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-31T00:01:13Z",
       "history": [
-        "ONLINE",
         "ONLINE",
         "ONLINE",
         "ONLINE",
@@ -479,6 +478,7 @@
         "ONLINE",
         "ONLINE",
         "ONLINE",
+        "ONLINE",
         "ONLINE"
       ],
       "notes": null
@@ -493,10 +493,10 @@
       "public_url": null,
       "check": "tcp",
       "status": "ONLINE",
-      "latency_ms": 0,
+      "latency_ms": 1,
       "uptime_streak_hours": 222,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-21T18:55:56Z",
       "history": [
         "ONLINE",
@@ -563,10 +563,9 @@
       "latency_ms": 1,
       "uptime_streak_hours": 1,
       "uptime_30d_pct": 99.78,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-31T00:01:13Z",
       "history": [
-        "ONLINE",
         "ONLINE",
         "ONLINE",
         "ONLINE",
@@ -613,6 +612,7 @@
         "ONLINE",
         "ONLINE",
         "ONLINE",
+        "ONLINE",
         "ONLINE"
       ],
       "notes": null
@@ -630,7 +630,7 @@
       "latency_ms": 0,
       "uptime_streak_hours": 222,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-21T18:55:56Z",
       "history": [
         "ONLINE",
@@ -697,7 +697,7 @@
       "latency_ms": 0,
       "uptime_streak_hours": 194,
       "uptime_30d_pct": 99.89,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-22T23:00:45Z",
       "history": [
         "ONLINE",
@@ -764,7 +764,7 @@
       "latency_ms": 0,
       "uptime_streak_hours": 222,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-21T18:55:56Z",
       "history": [
         "ONLINE",
@@ -831,7 +831,7 @@
       "latency_ms": 0,
       "uptime_streak_hours": 222,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-21T18:55:56Z",
       "history": [
         "ONLINE",
@@ -895,10 +895,10 @@
       "public_url": null,
       "check": "tcp",
       "status": "ONLINE",
-      "latency_ms": 0,
+      "latency_ms": 1,
       "uptime_streak_hours": 222,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-21T18:55:56Z",
       "history": [
         "ONLINE",
@@ -965,7 +965,7 @@
       "latency_ms": 0,
       "uptime_streak_hours": 222,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
       "last_change": "2026-12-21T18:55:56Z",
       "history": [
         "ONLINE",
@@ -1028,12 +1028,12 @@
       "host": "GitHub Pages",
       "public_url": "https://futuregadgetlabs-watchtower.github.io/",
       "check": "http",
-      "status": "DEGRADED",
-      "latency_ms": 2057,
+      "status": "ONLINE",
+      "latency_ms": 428,
       "uptime_streak_hours": 0,
       "uptime_30d_pct": 100.0,
-      "last_checked": "2026-12-31T01:31:05Z",
-      "last_change": "2026-12-31T01:31:05Z",
+      "last_checked": "2026-12-31T01:46:10Z",
+      "last_change": "2026-12-31T01:46:10Z",
       "history": [
         "ONLINE",
         "ONLINE",
@@ -1081,10 +1081,10 @@
         "ONLINE",
         "ONLINE",
         "ONLINE",
-        "ONLINE",
-        "DEGRADED"
+        "DEGRADED",
+        "ONLINE"
       ],
-      "notes": "HTTP 200"
+      "notes": null
     }
   ],
   "infra": {
@@ -1161,9 +1161,9 @@
       {
         "node": "proxmox1",
         "status": "online",
-        "cpu_pct": 5.9,
+        "cpu_pct": 7.4,
         "maxcpu": 8,
-        "mem_pct": 34.7,
+        "mem_pct": 33.6,
         "mem_total_gb": 14,
         "root_pct": 18.2,
         "uptime_days": 0,
@@ -1173,9 +1173,9 @@
       {
         "node": "proxmox5",
         "status": "online",
-        "cpu_pct": 6.8,
+        "cpu_pct": 10.0,
         "maxcpu": 4,
-        "mem_pct": 23.2,
+        "mem_pct": 24.2,
         "mem_total_gb": 16,
         "root_pct": 5.3,
         "uptime_days": 26,
@@ -1185,9 +1185,9 @@
       {
         "node": "proxmox2",
         "status": "online",
-        "cpu_pct": 64.9,
+        "cpu_pct": 52.5,
         "maxcpu": 8,
-        "mem_pct": 71.1,
+        "mem_pct": 60.3,
         "mem_total_gb": 14,
         "root_pct": 19.4,
         "uptime_days": 26,
@@ -1197,9 +1197,9 @@
       {
         "node": "proxmox4",
         "status": "online",
-        "cpu_pct": 9.0,
+        "cpu_pct": 7.1,
         "maxcpu": 4,
-        "mem_pct": 14.9,
+        "mem_pct": 14.6,
         "mem_total_gb": 16,
         "root_pct": 5.3,
         "uptime_days": 25,
@@ -1209,89 +1209,17 @@
       {
         "node": "proxmox3",
         "status": "online",
-        "cpu_pct": 19.9,
+        "cpu_pct": 12.8,
         "maxcpu": 8,
-        "mem_pct": 46.0,
+        "mem_pct": 45.5,
         "mem_total_gb": 14,
         "root_pct": 17.3,
-        "uptime_days": 4,
+        "uptime_days": 5,
         "guest_mem_alloc_pct": 200.0,
         "guest_cores_alloc": 17
       }
     ],
     "storage": [
-      {
-        "node": "proxmox1",
-        "storage": "local-lvm",
-        "type": "lvmthin",
-        "status": "available",
-        "shared": false,
-        "used_pct": 76.4,
-        "total_gb": 156
-      },
-      {
-        "node": "proxmox5",
-        "storage": "local-lvm",
-        "type": "lvmthin",
-        "status": "available",
-        "shared": false,
-        "used_pct": 71.7,
-        "total_gb": 141
-      },
-      {
-        "node": "proxmox2",
-        "storage": "local-lvm",
-        "type": "lvmthin",
-        "status": "available",
-        "shared": false,
-        "used_pct": 57.6,
-        "total_gb": 141
-      },
-      {
-        "node": "proxmox4",
-        "storage": "local-lvm",
-        "type": "lvmthin",
-        "status": "available",
-        "shared": false,
-        "used_pct": 71.6,
-        "total_gb": 141
-      },
-      {
-        "node": "proxmox3",
-        "storage": "local-lvm",
-        "type": "lvmthin",
-        "status": "available",
-        "shared": false,
-        "used_pct": 62.5,
-        "total_gb": 155
-      },
-      {
-        "node": "proxmox1",
-        "storage": "fg-backups",
-        "type": "nfs",
-        "status": "available",
-        "shared": true,
-        "used_pct": 45.9,
-        "total_gb": 250
-      },
-      {
-        "node": "proxmox2",
-        "storage": "fg-backups",
-        "type": "nfs",
-        "status": "available",
-        "shared": true,
-        "used_pct": 45.9,
-        "total_gb": 250
-      },
-      {
-        "node": "proxmox3",
-        "storage": "fg-backups",
-        "type": "nfs",
-        "status": "available",
-        "shared": true,
-        "used_pct": 45.9,
-        "total_gb": 250
-      },
       {
         "node": "proxmox1",
         "storage": "fg-agentdata",
@@ -1379,7 +1307,7 @@
         "type": "nfs",
         "status": "available",
         "shared": true,
-        "used_pct": 41.2,
+        "used_pct": 41.3,
         "total_gb": 3573
       },
       {
@@ -1388,7 +1316,7 @@
         "type": "nfs",
         "status": "available",
         "shared": true,
-        "used_pct": 41.2,
+        "used_pct": 41.3,
         "total_gb": 3573
       },
       {
@@ -1397,7 +1325,7 @@
         "type": "nfs",
         "status": "available",
         "shared": true,
-        "used_pct": 41.2,
+        "used_pct": 41.3,
         "total_gb": 3573
       },
       {
@@ -1406,7 +1334,7 @@
         "type": "nfs",
         "status": "available",
         "shared": true,
-        "used_pct": 41.2,
+        "used_pct": 41.3,
         "total_gb": 3573
       },
       {
@@ -1415,8 +1343,80 @@
         "type": "nfs",
         "status": "available",
         "shared": true,
-        "used_pct": 41.2,
+        "used_pct": 41.3,
         "total_gb": 3573
+      },
+      {
+        "node": "proxmox1",
+        "storage": "local-lvm",
+        "type": "lvmthin",
+        "status": "available",
+        "shared": false,
+        "used_pct": 76.5,
+        "total_gb": 156
+      },
+      {
+        "node": "proxmox5",
+        "storage": "local-lvm",
+        "type": "lvmthin",
+        "status": "available",
+        "shared": false,
+        "used_pct": 71.7,
+        "total_gb": 141
+      },
+      {
+        "node": "proxmox2",
+        "storage": "local-lvm",
+        "type": "lvmthin",
+        "status": "available",
+        "shared": false,
+        "used_pct": 57.6,
+        "total_gb": 141
+      },
+      {
+        "node": "proxmox4",
+        "storage": "local-lvm",
+        "type": "lvmthin",
+        "status": "available",
+        "shared": false,
+        "used_pct": 71.6,
+        "total_gb": 141
+      },
+      {
+        "node": "proxmox3",
+        "storage": "local-lvm",
+        "type": "lvmthin",
+        "status": "available",
+        "shared": false,
+        "used_pct": 62.5,
+        "total_gb": 155
+      },
+      {
+        "node": "proxmox1",
+        "storage": "fg-backups",
+        "type": "nfs",
+        "status": "available",
+        "shared": true,
+        "used_pct": 45.9,
+        "total_gb": 250
+      },
+      {
+        "node": "proxmox2",
+        "storage": "fg-backups",
+        "type": "nfs",
+        "status": "available",
+        "shared": true,
+        "used_pct": 45.9,
+        "total_gb": 250
+      },
+      {
+        "node": "proxmox3",
+        "storage": "fg-backups",
+        "type": "nfs",
+        "status": "available",
+        "shared": true,
+        "used_pct": 45.9,
+        "total_gb": 250
       }
     ],
     "thin_pools": [],
@@ -1429,10 +1429,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 5312,
-        "cpu_pct": 9.5,
+        "uptime": 6212,
+        "cpu_pct": 11.7,
         "cores": 1,
-        "mem_pct": 8.8,
+        "mem_pct": 9.9,
         "mem_gb": 0.5
       },
       {
@@ -1441,7 +1441,7 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6558,
+        "uptime": 7458,
         "cpu_pct": 0.1,
         "cores": 1,
         "mem_pct": 9.6,
@@ -1453,10 +1453,10 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2255232,
-        "cpu_pct": 21.2,
+        "uptime": 2256132,
+        "cpu_pct": 24.6,
         "cores": 4,
-        "mem_pct": 12.3,
+        "mem_pct": 9.5,
         "mem_gb": 4.0
       },
       {
@@ -1477,7 +1477,7 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6591,
+        "uptime": 7491,
         "cpu_pct": 0.0,
         "cores": 1,
         "mem_pct": 1.8,
@@ -1489,10 +1489,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6711,
+        "uptime": 7611,
         "cpu_pct": 0.4,
         "cores": 1,
-        "mem_pct": 6.0,
+        "mem_pct": 5.9,
         "mem_gb": 0.5
       },
       {
@@ -1501,10 +1501,10 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431632,
-        "cpu_pct": 31.5,
+        "uptime": 432533,
+        "cpu_pct": 0.6,
         "cores": 2,
-        "mem_pct": 15.7,
+        "mem_pct": 13.3,
         "mem_gb": 4.0
       },
       {
@@ -1513,7 +1513,7 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6512,
+        "uptime": 7412,
         "cpu_pct": 0,
         "cores": 1,
         "mem_pct": 2.7,
@@ -1525,10 +1525,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6464,
-        "cpu_pct": 0.7,
+        "uptime": 7364,
+        "cpu_pct": 0.1,
         "cores": 2,
-        "mem_pct": 3.0,
+        "mem_pct": 3.1,
         "mem_gb": 2.0
       },
       {
@@ -1537,10 +1537,10 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 287272,
-        "cpu_pct": 70.4,
+        "uptime": 288172,
+        "cpu_pct": 48.0,
         "cores": 6,
-        "mem_pct": 62.7,
+        "mem_pct": 50.0,
         "mem_gb": 10.0
       },
       {
@@ -1549,10 +1549,10 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2255183,
+        "uptime": 2256083,
         "cpu_pct": 0.1,
         "cores": 1,
-        "mem_pct": 6.9,
+        "mem_pct": 7.0,
         "mem_gb": 0.5
       },
       {
@@ -1561,8 +1561,8 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6415,
-        "cpu_pct": 0.1,
+        "uptime": 7315,
+        "cpu_pct": 0.0,
         "cores": 2,
         "mem_pct": 2.9,
         "mem_gb": 2.0
@@ -1573,7 +1573,7 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2255138,
+        "uptime": 2256038,
         "cpu_pct": 0.2,
         "cores": 2,
         "mem_pct": 4.6,
@@ -1585,7 +1585,7 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431583,
+        "uptime": 432483,
         "cpu_pct": 0,
         "cores": 1,
         "mem_pct": 3.6,
@@ -1597,10 +1597,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6369,
-        "cpu_pct": 0.9,
+        "uptime": 7269,
+        "cpu_pct": 1.2,
         "cores": 6,
-        "mem_pct": 24.3,
+        "mem_pct": 21.4,
         "mem_gb": 6.0
       },
       {
@@ -1609,10 +1609,10 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 2249403,
-        "cpu_pct": 4.4,
+        "uptime": 2250303,
+        "cpu_pct": 5.6,
         "cores": 4,
-        "mem_pct": 33.5,
+        "mem_pct": 33.4,
         "mem_gb": 8.0
       },
       {
@@ -1621,8 +1621,8 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 2244636,
-        "cpu_pct": 0.0,
+        "uptime": 2245535,
+        "cpu_pct": 3.5,
         "cores": 4,
         "mem_pct": 7.3,
         "mem_gb": 8.0
@@ -1633,7 +1633,7 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431582,
+        "uptime": 432483,
         "cpu_pct": 1.0,
         "cores": 2,
         "mem_pct": 4.2,
@@ -1657,8 +1657,8 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431585,
-        "cpu_pct": 0.6,
+        "uptime": 432486,
+        "cpu_pct": 0.5,
         "cores": 1,
         "mem_pct": 10.0,
         "mem_gb": 1.0
@@ -1669,7 +1669,7 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431634,
+        "uptime": 432535,
         "cpu_pct": 0.1,
         "cores": 1,
         "mem_pct": 7.3,
@@ -1681,7 +1681,7 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2255531,
+        "uptime": 2256431,
         "cpu_pct": 0,
         "cores": 4,
         "mem_pct": 0.2,
@@ -1693,10 +1693,10 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2255337,
-        "cpu_pct": 3.2,
+        "uptime": 2256238,
+        "cpu_pct": 3.1,
         "cores": 2,
-        "mem_pct": 5.3,
+        "mem_pct": 5.0,
         "mem_gb": 4.0
       },
       {
@@ -1705,10 +1705,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6318,
-        "cpu_pct": 1.9,
+        "uptime": 7218,
+        "cpu_pct": 2.6,
         "cores": 2,
-        "mem_pct": 3.7,
+        "mem_pct": 3.8,
         "mem_gb": 4.0
       },
       {
@@ -1717,10 +1717,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6268,
+        "uptime": 7168,
         "cpu_pct": 0.9,
         "cores": 2,
-        "mem_pct": 5.3,
+        "mem_pct": 5.2,
         "mem_gb": 2.0
       },
       {
@@ -1729,7 +1729,7 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6635,
+        "uptime": 7535,
         "cpu_pct": 1.3,
         "cores": 4,
         "mem_pct": 4.2,
@@ -1741,10 +1741,10 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2255456,
-        "cpu_pct": 0.2,
+        "uptime": 2256356,
+        "cpu_pct": 2.2,
         "cores": 1,
-        "mem_pct": 17.6,
+        "mem_pct": 18.1,
         "mem_gb": 1.0
       },
       {
@@ -1753,10 +1753,10 @@
         "kind": "lxc",
         "node": "proxmox1",
         "status": "running",
-        "uptime": 6217,
-        "cpu_pct": 1.8,
+        "uptime": 7117,
+        "cpu_pct": 11.2,
         "cores": 1,
-        "mem_pct": 13.7,
+        "mem_pct": 15.5,
         "mem_gb": 2.0
       },
       {
@@ -1765,7 +1765,7 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 1454604,
+        "uptime": 1455505,
         "cpu_pct": 0.0,
         "cores": 4,
         "mem_pct": 2.6,
@@ -1777,10 +1777,10 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431585,
-        "cpu_pct": 0.7,
+        "uptime": 432486,
+        "cpu_pct": 2.4,
         "cores": 4,
-        "mem_pct": 14.4,
+        "mem_pct": 14.5,
         "mem_gb": 6.0
       },
       {
@@ -1789,7 +1789,7 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 870358,
+        "uptime": 871257,
         "cpu_pct": 0.1,
         "cores": 2,
         "mem_pct": 1.1,
@@ -1801,10 +1801,10 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431585,
-        "cpu_pct": 30.6,
+        "uptime": 432486,
+        "cpu_pct": 30.3,
         "cores": 2,
-        "mem_pct": 21.2,
+        "mem_pct": 21.7,
         "mem_gb": 8.0
       },
       {
@@ -1813,10 +1813,10 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431585,
-        "cpu_pct": 1.7,
+        "uptime": 432486,
+        "cpu_pct": 8.5,
         "cores": 2,
-        "mem_pct": 9.3,
+        "mem_pct": 9.4,
         "mem_gb": 2.0
       },
       {
@@ -1825,8 +1825,8 @@
         "kind": "lxc",
         "node": "proxmox3",
         "status": "running",
-        "uptime": 431585,
-        "cpu_pct": 0.0,
+        "uptime": 432486,
+        "cpu_pct": 0.1,
         "cores": 2,
         "mem_pct": 0.9,
         "mem_gb": 4.0
@@ -1837,7 +1837,7 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 2109080,
+        "uptime": 2109980,
         "cpu_pct": 0.0,
         "cores": 1,
         "mem_pct": 2.1,
@@ -1849,10 +1849,10 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 2101628,
-        "cpu_pct": 0.5,
+        "uptime": 2102529,
+        "cpu_pct": 5.0,
         "cores": 2,
-        "mem_pct": 1.7,
+        "mem_pct": 4.5,
         "mem_gb": 4.0
       },
       {
@@ -1861,8 +1861,8 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 2019524,
-        "cpu_pct": 4.9,
+        "uptime": 2020423,
+        "cpu_pct": 1.1,
         "cores": 2,
         "mem_pct": 1.1,
         "mem_gb": 4.0
@@ -1873,8 +1873,8 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 2101530,
-        "cpu_pct": 4.9,
+        "uptime": 2102429,
+        "cpu_pct": 1.1,
         "cores": 2,
         "mem_pct": 1.4,
         "mem_gb": 4.0
@@ -1885,10 +1885,10 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 1147128,
-        "cpu_pct": 0.7,
+        "uptime": 1148027,
+        "cpu_pct": 0.0,
         "cores": 4,
-        "mem_pct": 16.4,
+        "mem_pct": 16.2,
         "mem_gb": 6.0
       },
       {
@@ -1897,7 +1897,7 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 1149305,
+        "uptime": 1150206,
         "cpu_pct": 0.0,
         "cores": 2,
         "mem_pct": 2.8,
@@ -1909,8 +1909,8 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 1126060,
-        "cpu_pct": 0,
+        "uptime": 1126959,
+        "cpu_pct": 0.0,
         "cores": 4,
         "mem_pct": 1.8,
         "mem_gb": 4.0
@@ -1921,7 +1921,7 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 966738,
+        "uptime": 967639,
         "cpu_pct": 0.0,
         "cores": 2,
         "mem_pct": 3.6,
@@ -1933,7 +1933,7 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 966552,
+        "uptime": 967453,
         "cpu_pct": 0,
         "cores": 2,
         "mem_pct": 18.4,
@@ -1945,7 +1945,7 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 811409,
+        "uptime": 812308,
         "cpu_pct": 0.0,
         "cores": 2,
         "mem_pct": 1.1,
@@ -1957,7 +1957,7 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 782096,
+        "uptime": 782995,
         "cpu_pct": 0.0,
         "cores": 4,
         "mem_pct": 3.2,
@@ -1969,7 +1969,7 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 671933,
+        "uptime": 672834,
         "cpu_pct": 0.1,
         "cores": 2,
         "mem_pct": 8.1,
@@ -1981,10 +1981,10 @@
         "kind": "lxc",
         "node": "proxmox2",
         "status": "running",
-        "uptime": 547443,
-        "cpu_pct": 1.7,
+        "uptime": 548343,
+        "cpu_pct": 1.3,
         "cores": 2,
-        "mem_pct": 6.5,
+        "mem_pct": 7.6,
         "mem_gb": 2.0
       },
       {
@@ -1993,8 +1993,8 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 597868,
-        "cpu_pct": 2.4,
+        "uptime": 598767,
+        "cpu_pct": 1.0,
         "cores": 2,
         "mem_pct": 11.2,
         "mem_gb": 3.0
@@ -2005,7 +2005,7 @@
         "kind": "lxc",
         "node": "proxmox5",
         "status": "running",
-        "uptime": 360736,
+        "uptime": 361637,
         "cpu_pct": 0,
         "cores": 2,
         "mem_pct": 1.9,
@@ -2017,7 +2017,7 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 359617,
+        "uptime": 360517,
         "cpu_pct": 0.0,
         "cores": 1,
         "mem_pct": 5.0,
@@ -2029,8 +2029,8 @@
         "kind": "lxc",
         "node": "proxmox4",
         "status": "running",
-        "uptime": 202723,
-        "cpu_pct": 0.1,
+        "uptime": 203623,
+        "cpu_pct": 0.0,
         "cores": 1,
         "mem_pct": 3.2,
         "mem_gb": 1.0
@@ -2044,7 +2044,7 @@
         "max_age_hours": 48,
         "ok": true,
         "at": "2026-12-30T03:31:58Z",
-        "age_hours": 22.0,
+        "age_hours": 22.2,
         "error": null,
         "files": [
           {
