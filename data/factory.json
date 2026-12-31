@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-31T05:01:06Z",
+  "generated_at": "2026-12-31T05:15:59Z",
   "collector": {
     "host": "agent1",
     "version": "0.2.0",
-    "run_id": "2026-12-31T05:01:06Z",
-    "duration_ms": 2770,
+    "run_id": "2026-12-31T05:15:59Z",
+    "duration_ms": 2489,
     "mock": false
   },
   "method": {
@@ -23,31 +23,31 @@
       "titles": false,
       "status": "ok",
       "error": null,
-      "generated_at": "2026-12-30T05:07:16Z",
-      "engine": "ffaac66",
+      "generated_at": "2026-12-31T05:10:02Z",
+      "engine": "ae57a52",
       "months": [
         {
           "month": "2026-12",
-          "merged": 110,
-          "delivered_hours": 2058.75,
+          "merged": 122,
+          "delivered_hours": 2221.75,
           "spend": {
-            "runs": 906,
-            "errors": 42,
+            "runs": 1009,
+            "errors": 44,
             "tokens": {
-              "input": 26934,
-              "output": 14651264,
-              "cache_write": 73871698,
-              "cache_read": 1629311139
+              "input": 29690,
+              "output": 16039899,
+              "cache_write": 80831390,
+              "cache_read": 1779860660
             },
-            "api_usd": 1005.5584187800007,
-            "model_minutes": 2726.5989833333324
+            "api_usd": 1097.1522652800004,
+            "model_minutes": 3023.933383333333
           },
-          "rework_api_usd": 232.3212298000001,
-          "rework_share": 0.23,
+          "rework_api_usd": 245.54494850000006,
+          "rework_share": 0.22,
           "api_usd_per_delivered_hour": 0.49,
-          "first_pass_rate": 0.45,
-          "median_lead_hours": 20.18,
-          "owner_touches": 404
+          "first_pass_rate": 0.47,
+          "median_lead_hours": 20.17,
+          "owner_touches": 438
         }
       ],
       "days": [
@@ -1270,61 +1270,106 @@
           "date": "2026-12-30",
           "app": "factory",
           "role": "business-analyst",
-          "runs": 1,
+          "runs": 11,
           "errors": 0,
           "tokens": {
-            "input": 14,
-            "output": 4965,
-            "cache_write": 128849,
-            "cache_read": 715350
+            "input": 132,
+            "output": 66405,
+            "cache_write": 765138,
+            "cache_read": 3519155
           },
-          "api_usd": 0.636609,
-          "model_minutes": 0.5453666666666667
+          "api_usd": 4.0767815,
+          "model_minutes": 8.312316666666668
+        },
+        {
+          "date": "2026-12-30",
+          "app": "factory",
+          "role": "e2e-tester",
+          "runs": 2,
+          "errors": 0,
+          "tokens": {
+            "input": 118,
+            "output": 74890,
+            "cache_write": 240590,
+            "cache_read": 4686101
+          },
+          "api_usd": 2.1801060999999997,
+          "model_minutes": 10.037366666666667
+        },
+        {
+          "date": "2026-12-30",
+          "app": "factory",
+          "role": "engineer",
+          "runs": 4,
+          "errors": 0,
+          "tokens": {
+            "input": 248,
+            "output": 138523,
+            "cache_write": 407084,
+            "cache_read": 19401457
+          },
+          "api_usd": 9.908415399999999,
+          "model_minutes": 37.00161666666667
         },
         {
           "date": "2026-12-30",
           "app": "feature",
           "role": "business-analyst",
-          "runs": 9,
-          "errors": 0,
+          "runs": 39,
+          "errors": 1,
           "tokens": {
-            "input": 124,
-            "output": 63557,
-            "cache_write": 661589,
-            "cache_read": 3659985
+            "input": 466,
+            "output": 191381,
+            "cache_write": 3096380,
+            "cache_read": 13388866
           },
-          "api_usd": 3.6481725,
-          "model_minutes": 7.821
+          "api_usd": 15.6391486,
+          "model_minutes": 23.68458333333333
         },
         {
           "date": "2026-12-30",
           "app": "feature",
           "role": "e2e-tester",
-          "runs": 2,
+          "runs": 11,
           "errors": 0,
           "tokens": {
-            "input": 66,
-            "output": 44454,
-            "cache_write": 178019,
-            "cache_read": 2426964
+            "input": 278,
+            "output": 200458,
+            "cache_write": 781417,
+            "cache_read": 8320408
           },
-          "api_usd": 1.3994444000000004,
-          "model_minutes": 5.237233333333333
+          "api_usd": 5.962844800000001,
+          "model_minutes": 23.283950000000004
         },
         {
           "date": "2026-12-30",
           "app": "feature",
           "role": "engineer",
-          "runs": 6,
+          "runs": 53,
+          "errors": 1,
+          "tokens": {
+            "input": 2046,
+            "output": 1014086,
+            "cache_write": 3115093,
+            "cache_read": 137688185
+          },
+          "api_usd": 72.97039840000002,
+          "model_minutes": 244.47521666666657
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature",
+          "role": "reader",
+          "runs": 1,
           "errors": 0,
           "tokens": {
-            "input": 330,
-            "output": 184296,
-            "cache_write": 483336,
-            "cache_read": 29652352
+            "input": 2,
+            "output": 164,
+            "cache_write": 5783,
+            "cache_read": 0
           },
-          "api_usd": 13.4843984,
-          "model_minutes": 35.88816666666667
+          "api_usd": 0.024776,
+          "model_minutes": 0.031116666666666667
         }
       ],
       "requests": [
@@ -10706,16 +10751,16 @@
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 10,
+            "runs": 16,
             "errors": 0,
             "tokens": {
-              "input": 188,
-              "output": 73624,
-              "cache_write": 472355,
-              "cache_read": 5603149
+              "input": 298,
+              "output": 96455,
+              "cache_write": 652522,
+              "cache_read": 8365691
             },
-            "api_usd": 4.9354719,
-            "model_minutes": 13.616033333333332
+            "api_usd": 7.386376299999999,
+            "model_minutes": 21.544850000000004
           },
           "by_phase": {
             "build": {
@@ -10755,16 +10800,16 @@
               "model_minutes": 1.2060166666666667
             },
             "revision": {
-              "runs": 2,
+              "runs": 8,
               "errors": 0,
               "tokens": {
-                "input": 66,
-                "output": 14048,
-                "cache_write": 58767,
-                "cache_read": 1713506
+                "input": 176,
+                "output": 36879,
+                "cache_write": 238934,
+                "cache_read": 4476048
               },
-              "api_usd": 1.0940612,
-              "model_minutes": 4.260283333333334
+              "api_usd": 3.5449656000000003,
+              "model_minutes": 12.1891
             }
           },
           "by_role": {
@@ -10793,23 +10838,23 @@
               "model_minutes": 1.06765
             },
             "engineer": {
-              "runs": 5,
+              "runs": 11,
               "errors": 0,
               "tokens": {
-                "input": 138,
-                "output": 51550,
-                "cache_write": 194457,
-                "cache_read": 4555170
+                "input": 248,
+                "output": 74381,
+                "cache_write": 374624,
+                "cache_read": 7317712
               },
-              "api_usd": 3.4982420000000003,
-              "model_minutes": 10.8984
+              "api_usd": 5.9491464,
+              "model_minutes": 18.82721666666667
             }
           },
           "fix_rounds": 1,
-          "revisions": 1,
+          "revisions": 4,
           "first_pass": false,
-          "owner_touches": 6,
-          "retries": 1,
+          "owner_touches": 10,
+          "retries": 3,
           "lead_hours": null,
           "approval_wait_hours": 13.08,
           "review_wait_hours": null
@@ -11523,26 +11568,26 @@
           "issue": 165,
           "app": "feature",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-26T07:44:45Z",
           "approved_at": "2026-12-29T17:20:17Z",
           "first_pr_at": "2026-12-29T19:23:50Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T17:17:08Z",
           "estimate_hours_upfront": 16,
           "estimate_hours_final": 14,
-          "delivered_hours": 0,
+          "delivered_hours": 16,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 8,
+            "runs": 10,
             "errors": 0,
             "tokens": {
-              "input": 212,
-              "output": 83165,
-              "cache_write": 593104,
-              "cache_read": 9361787
+              "input": 238,
+              "output": 90447,
+              "cache_write": 747925,
+              "cache_read": 9910392
             },
-            "api_usd": 6.333186799999999,
-            "model_minutes": 16.097033333333336
+            "api_usd": 7.356759499999999,
+            "model_minutes": 17.936450000000004
           },
           "by_phase": {
             "build": {
@@ -11570,30 +11615,30 @@
               "model_minutes": 0.9869000000000001
             },
             "revision": {
-              "runs": 2,
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 32,
-                "output": 7000,
-                "cache_write": 139525,
-                "cache_read": 564515
+                "input": 58,
+                "output": 14282,
+                "cache_write": 294346,
+                "cache_read": 1113120
               },
-              "api_usd": 0.9329411000000002,
-              "model_minutes": 1.9452666666666665
+              "api_usd": 1.9565138000000002,
+              "model_minutes": 3.784683333333333
             }
           },
           "by_role": {
             "business-analyst": {
-              "runs": 4,
+              "runs": 5,
               "errors": 0,
               "tokens": {
-                "input": 38,
-                "output": 12097,
-                "cache_write": 295484,
-                "cache_read": 871836
+                "input": 44,
+                "output": 13995,
+                "cache_write": 403063,
+                "cache_read": 1083359
               },
-              "api_usd": 1.3901656000000002,
-              "model_minutes": 1.5086666666666666
+              "api_usd": 1.8606259000000003,
+              "model_minutes": 1.7289666666666665
             },
             "e2e-tester": {
               "runs": 1,
@@ -11608,26 +11653,26 @@
               "model_minutes": 2.0094
             },
             "engineer": {
-              "runs": 3,
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 140,
-                "output": 53619,
-                "cache_write": 225526,
-                "cache_read": 7539441
+                "input": 160,
+                "output": 59003,
+                "cache_write": 272768,
+                "cache_read": 7876523
               },
-              "api_usd": 4.3850362,
-              "model_minutes": 12.578966666666668
+              "api_usd": 4.9381486,
+              "model_minutes": 14.198083333333335
             }
           },
           "fix_rounds": 0,
-          "revisions": 1,
+          "revisions": 2,
           "first_pass": false,
-          "owner_touches": 4,
+          "owner_touches": 5,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 105.54,
           "approval_wait_hours": 13.27,
-          "review_wait_hours": null
+          "review_wait_hours": 1.97
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
@@ -11732,30 +11777,56 @@
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 167,
           "app": "feature",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-26T07:44:48Z",
           "approved_at": null,
           "first_pr_at": null,
           "merged_at": null,
-          "estimate_hours_upfront": null,
+          "estimate_hours_upfront": 14,
           "estimate_hours_final": null,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 0,
+            "runs": 1,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 20,
+              "output": 9956,
+              "cache_write": 88140,
+              "cache_read": 609313
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.5130913,
+            "model_minutes": 1.2225666666666666
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 20,
+                "output": 9956,
+                "cache_write": 88140,
+                "cache_read": 609313
+              },
+              "api_usd": 0.5130913,
+              "model_minutes": 1.2225666666666666
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 20,
+                "output": 9956,
+                "cache_write": 88140,
+                "cache_read": 609313
+              },
+              "api_usd": 0.5130913,
+              "model_minutes": 1.2225666666666666
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
@@ -11994,123 +12065,207 @@
           "kind": "feature",
           "status": "open",
           "created_at": "2026-12-26T07:45:31Z",
-          "approved_at": null,
-          "first_pr_at": null,
+          "approved_at": "2026-12-30T17:37:14Z",
+          "first_pr_at": "2026-12-30T20:41:09Z",
           "merged_at": null,
           "estimate_hours_upfront": 26,
-          "estimate_hours_final": null,
+          "estimate_hours_final": 28,
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 1,
+            "runs": 6,
             "errors": 0,
             "tokens": {
-              "input": 22,
-              "output": 15336,
-              "cache_write": 94406,
-              "cache_read": 561747
+              "input": 268,
+              "output": 161407,
+              "cache_write": 672006,
+              "cache_read": 20267667
             },
-            "api_usd": 0.5872027000000001,
-            "model_minutes": 1.7666333333333333
+            "api_usd": 10.564116199999999,
+            "model_minutes": 31.441533333333332
           },
           "by_phase": {
-            "requirements": {
-              "runs": 1,
+            "build": {
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 22,
-                "output": 15336,
-                "cache_write": 94406,
-                "cache_read": 561747
+                "input": 244,
+                "output": 140767,
+                "cache_write": 477916,
+                "cache_read": 19693373
               },
-              "api_usd": 0.5872027000000001,
-              "model_minutes": 1.7666333333333333
+              "api_usd": 9.5238788,
+              "model_minutes": 29.241716666666665
+            },
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 24,
+                "output": 20640,
+                "cache_write": 194090,
+                "cache_read": 574294
+              },
+              "api_usd": 1.0402374,
+              "model_minutes": 2.1998166666666665
             }
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 38,
+                "output": 24106,
+                "cache_write": 313963,
+                "cache_read": 1193952
+              },
+              "api_usd": 1.6163832000000005,
+              "model_minutes": 2.7079
+            },
+            "e2e-tester": {
               "runs": 1,
               "errors": 0,
               "tokens": {
                 "input": 22,
-                "output": 15336,
-                "cache_write": 94406,
-                "cache_read": 561747
+                "output": 16966,
+                "cache_write": 63395,
+                "cache_read": 550100
               },
-              "api_usd": 0.5872027000000001,
-              "model_minutes": 1.7666333333333333
+              "api_usd": 0.478294,
+              "model_minutes": 1.8182666666666667
+            },
+            "engineer": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 208,
+                "output": 120335,
+                "cache_write": 294648,
+                "cache_read": 18523615
+              },
+              "api_usd": 8.469439,
+              "model_minutes": 26.915366666666667
             }
           },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 3,
+          "owner_touches": 5,
           "retries": 1,
           "lead_hours": null,
-          "approval_wait_hours": null,
+          "approval_wait_hours": 7.89,
           "review_wait_hours": null
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 171,
           "app": "feature",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-26T07:45:32Z",
-          "approved_at": null,
-          "first_pr_at": null,
+          "approved_at": "2026-12-30T17:37:41Z",
+          "first_pr_at": "2026-12-30T21:29:16Z",
           "merged_at": null,
-          "estimate_hours_upfront": null,
-          "estimate_hours_final": null,
+          "estimate_hours_upfront": 40,
+          "estimate_hours_final": 42,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 1,
+            "runs": 7,
             "errors": 0,
             "tokens": {
-              "input": 16,
-              "output": 4329,
-              "cache_write": 69493,
-              "cache_read": 346062
+              "input": 342,
+              "output": 200419,
+              "cache_write": 702507,
+              "cache_read": 28699035
             },
-            "api_usd": 0.3559002,
-            "model_minutes": 0.7238833333333333
+            "api_usd": 13.821885799999995,
+            "model_minutes": 41.43668333333333
           },
           "by_phase": {
-            "requirements": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 308,
+                "output": 187859,
+                "cache_write": 537544,
+                "cache_read": 27794768
+              },
+              "api_usd": 12.916142199999998,
+              "model_minutes": 39.56715
+            },
+            "fix": {
               "runs": 1,
               "errors": 0,
               "tokens": {
-                "input": 16,
-                "output": 4329,
-                "cache_write": 69493,
-                "cache_read": 346062
+                "input": 6,
+                "output": 785,
+                "cache_write": 2501,
+                "cache_read": 119309
               },
-              "api_usd": 0.3559002,
-              "model_minutes": 0.7238833333333333
+              "api_usd": 0.059593799999998254,
+              "model_minutes": 0.17286666666666667
+            },
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 28,
+                "output": 11775,
+                "cache_write": 162462,
+                "cache_read": 784958
+              },
+              "api_usd": 0.8461498000000001,
+              "model_minutes": 1.6966666666666668
             }
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 40,
+                "output": 14303,
+                "cache_write": 258003,
+                "cache_read": 1209271
+              },
+              "api_usd": 1.2960491,
+              "model_minutes": 2.0084666666666666
+            },
+            "e2e-tester": {
               "runs": 1,
               "errors": 0,
               "tokens": {
-                "input": 16,
-                "output": 4329,
-                "cache_write": 69493,
-                "cache_read": 346062
+                "input": 28,
+                "output": 13891,
+                "cache_write": 64969,
+                "cache_read": 749475
               },
-              "api_usd": 0.3559002,
-              "model_minutes": 0.7238833333333333
+              "api_usd": 0.4737895,
+              "model_minutes": 1.6600833333333334
+            },
+            "engineer": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 274,
+                "output": 172225,
+                "cache_write": 379535,
+                "cache_read": 26740289
+              },
+              "api_usd": 12.052047199999997,
+              "model_minutes": 37.76813333333333
             }
           },
-          "fix_rounds": 0,
+          "fix_rounds": 1,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 4,
+          "owner_touches": 6,
           "retries": 0,
           "lead_hours": null,
-          "approval_wait_hours": null,
+          "approval_wait_hours": 7.91,
           "review_wait_hours": null
         },
         {
@@ -12325,16 +12480,16 @@
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 8,
+            "runs": 15,
             "errors": 1,
             "tokens": {
-              "input": 362,
-              "output": 201666,
-              "cache_write": 845708,
-              "cache_read": 29497884
+              "input": 520,
+              "output": 230691,
+              "cache_write": 1155212,
+              "cache_read": 32823158
             },
-            "api_usd": 13.702293200000009,
-            "model_minutes": 40.38526666666667
+            "api_usd": 16.817296000000013,
+            "model_minutes": 65.58636666666666
           },
           "by_phase": {
             "build": {
@@ -12374,30 +12529,30 @@
               "model_minutes": 2.526133333333333
             },
             "revision": {
-              "runs": 2,
+              "runs": 9,
               "errors": 0,
               "tokens": {
-                "input": 30,
-                "output": 5874,
-                "cache_write": 166761,
-                "cache_read": 616414
+                "input": 188,
+                "output": 34899,
+                "cache_write": 476265,
+                "cache_read": 3941688
               },
-              "api_usd": 1.0094967999999997,
-              "model_minutes": 5.25985
+              "api_usd": 4.1244996,
+              "model_minutes": 30.46095
             }
           },
           "by_role": {
             "business-analyst": {
-              "runs": 3,
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 40,
-                "output": 25328,
-                "cache_write": 363008,
+                "input": 42,
+                "output": 26596,
+                "cache_write": 511641,
                 "cache_read": 1528859
               },
-              "api_usd": 1.8582778999999998,
-              "model_minutes": 3.1449499999999997
+              "api_usd": 2.4654939,
+              "model_minutes": 3.272083333333333
             },
             "e2e-tester": {
               "runs": 1,
@@ -12412,23 +12567,23 @@
               "model_minutes": 4.280216666666667
             },
             "engineer": {
-              "runs": 4,
+              "runs": 10,
               "errors": 1,
               "tokens": {
-                "input": 270,
-                "output": 137463,
-                "cache_write": 355694,
-                "cache_read": 25543428
+                "input": 426,
+                "output": 165220,
+                "cache_write": 516565,
+                "cache_read": 28868702
               },
-              "api_usd": 10.704577600000011,
-              "model_minutes": 32.9601
+              "api_usd": 13.212364400000013,
+              "model_minutes": 58.034066666666654
             }
           },
           "fix_rounds": 1,
-          "revisions": 1,
+          "revisions": 4,
           "first_pass": false,
-          "owner_touches": 4,
-          "retries": 0,
+          "owner_touches": 8,
+          "retries": 2,
           "lead_hours": null,
           "approval_wait_hours": 37.85,
           "review_wait_hours": null
@@ -13255,14 +13410,14 @@
           "issue": 197,
           "app": "factory",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-27T05:07:33Z",
           "approved_at": "2026-12-29T21:19:09Z",
           "first_pr_at": "2026-12-30T00:17:49Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T05:29:57Z",
           "estimate_hours_upfront": 18,
           "estimate_hours_final": 20,
-          "delivered_hours": 0,
+          "delivered_hours": 18,
           "estimate_source": "upfront",
           "spend": {
             "runs": 6,
@@ -13342,45 +13497,71 @@
           },
           "fix_rounds": 0,
           "revisions": 0,
-          "first_pass": false,
+          "first_pass": true,
           "owner_touches": 3,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 72.37,
           "approval_wait_hours": 3.28,
-          "review_wait_hours": null
+          "review_wait_hours": 5.2
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 198,
           "app": "factory",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-27T05:07:35Z",
           "approved_at": null,
           "first_pr_at": null,
           "merged_at": null,
-          "estimate_hours_upfront": null,
+          "estimate_hours_upfront": 24,
           "estimate_hours_final": null,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 0,
+            "runs": 2,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 12,
+              "output": 6262,
+              "cache_write": 116120,
+              "cache_read": 222269
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.5493509000000001,
+            "model_minutes": 0.8363166666666667
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 12,
+                "output": 6262,
+                "cache_write": 116120,
+                "cache_read": 222269
+              },
+              "api_usd": 0.5493509000000001,
+              "model_minutes": 0.8363166666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 12,
+                "output": 6262,
+                "cache_write": 116120,
+                "cache_read": 222269
+              },
+              "api_usd": 0.5493509000000001,
+              "model_minutes": 0.8363166666666667
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 2,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": null,
@@ -13541,7 +13722,7 @@
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 2,
+          "owner_touches": 3,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": 13.23,
@@ -15445,16 +15626,16 @@
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 10,
+            "runs": 16,
             "errors": 1,
             "tokens": {
-              "input": 306,
-              "output": 205778,
-              "cache_write": 1308653,
-              "cache_read": 22453233
+              "input": 442,
+              "output": 230244,
+              "cache_write": 1443518,
+              "cache_read": 25332126
             },
-            "api_usd": 15.2340392,
-            "model_minutes": 39.42603333333333
+            "api_usd": 17.3786018,
+            "model_minutes": 48.116099999999996
           },
           "by_phase": {
             "build": {
@@ -15494,16 +15675,16 @@
               "model_minutes": 4.714783333333333
             },
             "revision": {
-              "runs": 2,
+              "runs": 8,
               "errors": 0,
               "tokens": {
-                "input": 22,
-                "output": 4954,
-                "cache_write": 197403,
-                "cache_read": 439130
+                "input": 158,
+                "output": 29420,
+                "cache_write": 332268,
+                "cache_read": 3318023
               },
-              "api_usd": 1.0593053000000001,
-              "model_minutes": 6.76605
+              "api_usd": 3.2038679000000005,
+              "model_minutes": 15.456116666666667
             }
           },
           "by_role": {
@@ -15520,23 +15701,23 @@
               "model_minutes": 5.46445
             },
             "engineer": {
-              "runs": 5,
+              "runs": 11,
               "errors": 1,
               "tokens": {
-                "input": 252,
-                "output": 158397,
-                "cache_write": 523999,
-                "cache_read": 20152419
+                "input": 388,
+                "output": 182863,
+                "cache_write": 658864,
+                "cache_read": 23031312
               },
-              "api_usd": 11.3914238,
-              "model_minutes": 33.96158333333334
+              "api_usd": 13.535986399999999,
+              "model_minutes": 42.651650000000004
             }
           },
           "fix_rounds": 3,
-          "revisions": 1,
+          "revisions": 4,
           "first_pass": false,
-          "owner_touches": 8,
-          "retries": 2,
+          "owner_touches": 12,
+          "retries": 4,
           "lead_hours": null,
           "approval_wait_hours": 0.28,
           "review_wait_hours": null
@@ -15785,48 +15966,48 @@
           "status": "open",
           "created_at": "2026-12-28T16:35:34Z",
           "approved_at": "2026-12-29T21:18:44Z",
-          "first_pr_at": null,
+          "first_pr_at": "2026-12-30T19:50:28Z",
           "merged_at": null,
           "estimate_hours_upfront": 5,
-          "estimate_hours_final": null,
+          "estimate_hours_final": 5,
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 6,
+            "runs": 8,
             "errors": 1,
             "tokens": {
-              "input": 68,
-              "output": 32627,
-              "cache_write": 256637,
-              "cache_read": 1485162
+              "input": 84,
+              "output": 35668,
+              "cache_write": 357595,
+              "cache_read": 1841871
             },
-            "api_usd": 2.1568902999999997,
-            "model_minutes": 5.2382
+            "api_usd": 2.7397026,
+            "model_minutes": 5.722799999999999
           },
           "by_phase": {
             "build": {
-              "runs": 2,
+              "runs": 3,
               "errors": 1,
               "tokens": {
-                "input": 8,
-                "output": 896,
-                "cache_write": 71579,
-                "cache_read": 141892
+                "input": 16,
+                "output": 2981,
+                "cache_write": 149291,
+                "cache_read": 395527
               },
-              "api_usd": 0.3094812,
-              "model_minutes": 0.12040000000000001
+              "api_usd": 0.6665587000000002,
+              "model_minutes": 0.3799166666666667
             },
             "fix": {
-              "runs": 2,
+              "runs": 3,
               "errors": 0,
               "tokens": {
-                "input": 42,
-                "output": 24261,
-                "cache_write": 78575,
-                "cache_read": 984261
+                "input": 50,
+                "output": 25217,
+                "cache_write": 101821,
+                "cache_read": 1087335
               },
-              "api_usd": 1.3108402,
-              "model_minutes": 4.219766666666667
+              "api_usd": 1.5365749999999998,
+              "model_minutes": 4.44485
             },
             "requirements": {
               "runs": 2,
@@ -15843,35 +16024,35 @@
           },
           "by_role": {
             "business-analyst": {
-              "runs": 3,
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 26,
-                "output": 8366,
-                "cache_write": 178062,
-                "cache_read": 500901
+                "input": 34,
+                "output": 10451,
+                "cache_write": 255774,
+                "cache_read": 754536
               },
-              "api_usd": 0.8460501,
-              "model_minutes": 1.01345
+              "api_usd": 1.2031276000000002,
+              "model_minutes": 1.2729666666666666
             },
             "engineer": {
-              "runs": 3,
+              "runs": 4,
               "errors": 1,
               "tokens": {
-                "input": 42,
-                "output": 24261,
-                "cache_write": 78575,
-                "cache_read": 984261
+                "input": 50,
+                "output": 25217,
+                "cache_write": 101821,
+                "cache_read": 1087335
               },
-              "api_usd": 1.3108402,
-              "model_minutes": 4.22475
+              "api_usd": 1.5365749999999998,
+              "model_minutes": 4.449833333333333
             }
           },
-          "fix_rounds": 2,
+          "fix_rounds": 3,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 4,
-          "retries": 0,
+          "owner_touches": 6,
+          "retries": 1,
           "lead_hours": null,
           "approval_wait_hours": 3.27,
           "review_wait_hours": null
@@ -16406,14 +16587,14 @@
           "issue": 262,
           "app": "feature",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-28T19:54:06Z",
           "approved_at": "2026-12-29T21:17:06Z",
           "first_pr_at": "2026-12-29T22:03:37Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T05:25:42Z",
           "estimate_hours_upfront": 27,
           "estimate_hours_final": 30,
-          "delivered_hours": 0,
+          "delivered_hours": 27,
           "estimate_source": "upfront",
           "spend": {
             "runs": 9,
@@ -16508,9 +16689,9 @@
           "first_pass": false,
           "owner_touches": 4,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 33.53,
           "approval_wait_hours": 3.23,
-          "review_wait_hours": null
+          "review_wait_hours": 7.37
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
@@ -16616,28 +16797,40 @@
           "issue": 276,
           "app": "factory",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-29T16:44:28Z",
           "approved_at": "2026-12-30T04:55:36Z",
-          "first_pr_at": null,
-          "merged_at": null,
+          "first_pr_at": "2026-12-30T07:08:02Z",
+          "merged_at": "2026-12-30T17:14:49Z",
           "estimate_hours_upfront": 16,
-          "estimate_hours_final": null,
-          "delivered_hours": 0,
+          "estimate_hours_final": 18,
+          "delivered_hours": 16,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 2,
+            "runs": 6,
             "errors": 0,
             "tokens": {
-              "input": 18,
-              "output": 7564,
-              "cache_write": 131297,
-              "cache_read": 293277
+              "input": 266,
+              "output": 144967,
+              "cache_write": 614474,
+              "cache_read": 18734120
             },
-            "api_usd": 0.6301916999999999,
-            "model_minutes": 0.95295
+            "api_usd": 9.300848499999999,
+            "model_minutes": 32.47110000000001
           },
           "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 248,
+                "output": 137403,
+                "cache_write": 483177,
+                "cache_read": 18440843
+              },
+              "api_usd": 8.6706568,
+              "model_minutes": 31.518150000000006
+            },
             "requirements": {
               "runs": 2,
               "errors": 0,
@@ -16653,26 +16846,50 @@
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 28,
+                "output": 9994,
+                "cache_write": 227860,
+                "cache_read": 637722
+              },
+              "api_usd": 1.0752082,
+              "model_minutes": 1.2642166666666665
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 72,
+                "output": 37504,
+                "cache_write": 125353,
+                "cache_read": 3103673
+              },
+              "api_usd": 1.1869633,
+              "model_minutes": 5.560316666666667
+            },
+            "engineer": {
               "runs": 2,
               "errors": 0,
               "tokens": {
-                "input": 18,
-                "output": 7564,
-                "cache_write": 131297,
-                "cache_read": 293277
+                "input": 166,
+                "output": 97469,
+                "cache_write": 261261,
+                "cache_read": 14992725
               },
-              "api_usd": 0.6301916999999999,
-              "model_minutes": 0.95295
+              "api_usd": 7.038677,
+              "model_minutes": 25.64656666666667
             }
           },
           "fix_rounds": 0,
           "revisions": 0,
-          "first_pass": false,
+          "first_pass": true,
           "owner_touches": 3,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 24.51,
           "approval_wait_hours": 7.28,
-          "review_wait_hours": null
+          "review_wait_hours": 10.11
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
@@ -16689,19 +16906,45 @@
           "delivered_hours": 0,
           "estimate_source": null,
           "spend": {
-            "runs": 0,
+            "runs": 1,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 14,
+              "output": 3413,
+              "cache_write": 54114,
+              "cache_read": 295932
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.2802072,
+            "model_minutes": 0.4575166666666667
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 14,
+                "output": 3413,
+                "cache_write": 54114,
+                "cache_read": 295932
+              },
+              "api_usd": 0.2802072,
+              "model_minutes": 0.4575166666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 14,
+                "output": 3413,
+                "cache_write": 54114,
+                "cache_read": 295932
+              },
+              "api_usd": 0.2802072,
+              "model_minutes": 0.4575166666666667
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
@@ -16726,19 +16969,45 @@
           "delivered_hours": 0,
           "estimate_source": null,
           "spend": {
-            "runs": 0,
+            "runs": 1,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 18,
+              "output": 5183,
+              "cache_write": 64031,
+              "cache_read": 434266
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.35141659999999997,
+            "model_minutes": 0.6416666666666667
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 5183,
+                "cache_write": 64031,
+                "cache_read": 434266
+              },
+              "api_usd": 0.35141659999999997,
+              "model_minutes": 0.6416666666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 5183,
+                "cache_write": 64031,
+                "cache_read": 434266
+              },
+              "api_usd": 0.35141659999999997,
+              "model_minutes": 0.6416666666666667
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
@@ -16753,28 +17022,40 @@
           "issue": 281,
           "app": "feature",
           "kind": "fix",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-29T17:14:00Z",
           "approved_at": "2026-12-30T04:51:54Z",
-          "first_pr_at": null,
-          "merged_at": null,
+          "first_pr_at": "2026-12-30T06:31:20Z",
+          "merged_at": "2026-12-30T17:22:08Z",
           "estimate_hours_upfront": 9,
-          "estimate_hours_final": null,
-          "delivered_hours": 0,
+          "estimate_hours_final": 9,
+          "delivered_hours": 9,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 2,
+            "runs": 6,
             "errors": 0,
             "tokens": {
-              "input": 16,
-              "output": 6406,
-              "cache_write": 81211,
-              "cache_read": 190531
+              "input": 84,
+              "output": 53604,
+              "cache_write": 295365,
+              "cache_read": 2270059
             },
-            "api_usd": 0.4079891,
-            "model_minutes": 0.79355
+            "api_usd": 2.7732165,
+            "model_minutes": 8.926883333333333
           },
           "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 68,
+                "output": 47198,
+                "cache_write": 214154,
+                "cache_read": 2079528
+              },
+              "api_usd": 2.3652274,
+              "model_minutes": 8.133333333333333
+            },
             "requirements": {
               "runs": 2,
               "errors": 0,
@@ -16790,40 +17071,64 @@
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 24,
+                "output": 8646,
+                "cache_write": 141370,
+                "cache_read": 386935
+              },
+              "api_usd": 0.6906815,
+              "model_minutes": 1.1364833333333333
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 12,
+                "output": 17612,
+                "cache_write": 56305,
+                "cache_read": 240858
+              },
+              "api_usd": 0.4254498,
+              "model_minutes": 1.6646166666666666
+            },
+            "engineer": {
               "runs": 2,
               "errors": 0,
               "tokens": {
-                "input": 16,
-                "output": 6406,
-                "cache_write": 81211,
-                "cache_read": 190531
+                "input": 48,
+                "output": 27346,
+                "cache_write": 97690,
+                "cache_read": 1642266
               },
-              "api_usd": 0.4079891,
-              "model_minutes": 0.79355
+              "api_usd": 1.6570852000000005,
+              "model_minutes": 6.125783333333334
             }
           },
           "fix_rounds": 0,
           "revisions": 0,
-          "first_pass": false,
+          "first_pass": true,
           "owner_touches": 3,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 24.14,
           "approval_wait_hours": 7.21,
-          "review_wait_hours": null
+          "review_wait_hours": 10.85
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 282,
           "app": "feature",
           "kind": "fix",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-29T17:14:02Z",
           "approved_at": "2026-12-29T21:17:59Z",
           "first_pr_at": "2026-12-29T22:14:41Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T05:29:00Z",
           "estimate_hours_upfront": 3,
           "estimate_hours_final": 3.5,
-          "delivered_hours": 0,
+          "delivered_hours": 3,
           "estimate_source": "upfront",
           "spend": {
             "runs": 5,
@@ -16903,26 +17208,26 @@
           },
           "fix_rounds": 0,
           "revisions": 0,
-          "first_pass": false,
+          "first_pass": true,
           "owner_touches": 2,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 12.25,
           "approval_wait_hours": 3.01,
-          "review_wait_hours": null
+          "review_wait_hours": 7.24
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 283,
           "app": "feature",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-29T17:14:52Z",
           "approved_at": "2026-12-29T21:17:25Z",
           "first_pr_at": "2026-12-29T22:09:27Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T05:29:28Z",
           "estimate_hours_upfront": 2.5,
           "estimate_hours_final": 2.5,
-          "delivered_hours": 0,
+          "delivered_hours": 2.5,
           "estimate_source": "upfront",
           "spend": {
             "runs": 6,
@@ -17017,9 +17322,9 @@
           "first_pass": false,
           "owner_touches": 2,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 12.24,
           "approval_wait_hours": 2.99,
-          "review_wait_hours": null
+          "review_wait_hours": 7.33
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
@@ -17066,25 +17371,37 @@
           "status": "open",
           "created_at": "2026-12-29T21:06:37Z",
           "approved_at": "2026-12-30T04:52:11Z",
-          "first_pr_at": null,
+          "first_pr_at": "2026-12-30T05:39:39Z",
           "merged_at": null,
           "estimate_hours_upfront": 42,
-          "estimate_hours_final": null,
+          "estimate_hours_final": 40,
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 1,
-            "errors": 0,
+            "runs": 12,
+            "errors": 1,
             "tokens": {
-              "input": 12,
-              "output": 16877,
-              "cache_write": 83479,
-              "cache_read": 247801
+              "input": 326,
+              "output": 205956,
+              "cache_write": 835398,
+              "cache_read": 20790040
             },
-            "api_usd": 0.5274901000000001,
-            "model_minutes": 1.7586166666666667
+            "api_usd": 12.5085217,
+            "model_minutes": 34.98695000000001
           },
           "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 210,
+                "output": 166892,
+                "cache_write": 515814,
+                "cache_read": 18390754
+              },
+              "api_usd": 9.763336800000001,
+              "model_minutes": 28.89078333333333
+            },
             "requirements": {
               "runs": 1,
               "errors": 0,
@@ -17096,26 +17413,62 @@
               },
               "api_usd": 0.5274901000000001,
               "model_minutes": 1.7586166666666667
+            },
+            "revision": {
+              "runs": 7,
+              "errors": 1,
+              "tokens": {
+                "input": 104,
+                "output": 22187,
+                "cache_write": 236105,
+                "cache_read": 2151485
+              },
+              "api_usd": 2.2176948000000003,
+              "model_minutes": 4.33755
             }
           },
           "by_role": {
             "business-analyst": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 36,
+                "output": 23177,
+                "cache_write": 310251,
+                "cache_read": 1142002
+              },
+              "api_usd": 1.5870461999999999,
+              "model_minutes": 2.5849666666666664
+            },
+            "e2e-tester": {
               "runs": 1,
               "errors": 0,
               "tokens": {
-                "input": 12,
-                "output": 16877,
-                "cache_write": 83479,
-                "cache_read": 247801
+                "input": 30,
+                "output": 34589,
+                "cache_write": 103596,
+                "cache_read": 1057141
               },
-              "api_usd": 0.5274901000000001,
-              "model_minutes": 1.7586166666666667
+              "api_usd": 0.8660481000000001,
+              "model_minutes": 3.8143666666666665
+            },
+            "engineer": {
+              "runs": 7,
+              "errors": 1,
+              "tokens": {
+                "input": 260,
+                "output": 148190,
+                "cache_write": 421551,
+                "cache_read": 18590897
+              },
+              "api_usd": 10.055427400000001,
+              "model_minutes": 28.58761666666667
             }
           },
           "fix_rounds": 0,
-          "revisions": 0,
+          "revisions": 2,
           "first_pass": false,
-          "owner_touches": 2,
+          "owner_touches": 3,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": 7.73,
@@ -17163,28 +17516,40 @@
           "issue": 291,
           "app": "feature",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-29T21:11:12Z",
           "approved_at": "2026-12-30T04:56:13Z",
-          "first_pr_at": null,
-          "merged_at": null,
+          "first_pr_at": "2026-12-30T09:42:03Z",
+          "merged_at": "2026-12-30T17:21:34Z",
           "estimate_hours_upfront": 5,
-          "estimate_hours_final": null,
-          "delivered_hours": 0,
+          "estimate_hours_final": 5,
+          "delivered_hours": 5,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 1,
-            "errors": 0,
+            "runs": 6,
+            "errors": 1,
             "tokens": {
-              "input": 10,
-              "output": 4282,
-              "cache_write": 49549,
-              "cache_read": 126157
+              "input": 78,
+              "output": 33819,
+              "cache_write": 295273,
+              "cache_read": 1770554
             },
-            "api_usd": 0.25365170000000004,
-            "model_minutes": 0.59935
+            "api_usd": 2.3810409999999993,
+            "model_minutes": 5.128566666666667
           },
           "by_phase": {
+            "build": {
+              "runs": 5,
+              "errors": 1,
+              "tokens": {
+                "input": 68,
+                "output": 29537,
+                "cache_write": 245724,
+                "cache_read": 1644397
+              },
+              "api_usd": 2.1273892999999995,
+              "model_minutes": 4.529216666666667
+            },
             "requirements": {
               "runs": 1,
               "errors": 0,
@@ -17200,88 +17565,148 @@
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 1,
+              "tokens": {
+                "input": 20,
+                "output": 5889,
+                "cache_write": 179837,
+                "cache_read": 278059
+              },
+              "api_usd": 0.8060839000000001,
+              "model_minutes": 0.86275
+            },
+            "e2e-tester": {
               "runs": 1,
               "errors": 0,
               "tokens": {
                 "input": 10,
-                "output": 4282,
-                "cache_write": 49549,
-                "cache_read": 126157
+                "output": 5254,
+                "cache_write": 34355,
+                "cache_read": 158819
               },
-              "api_usd": 0.25365170000000004,
-              "model_minutes": 0.59935
+              "api_usd": 0.2058619,
+              "model_minutes": 0.5881
+            },
+            "engineer": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 48,
+                "output": 22676,
+                "cache_write": 81081,
+                "cache_read": 1333676
+              },
+              "api_usd": 1.3690951999999996,
+              "model_minutes": 3.677716666666667
             }
           },
           "fix_rounds": 0,
           "revisions": 0,
-          "first_pass": false,
+          "first_pass": true,
           "owner_touches": 2,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 20.17,
           "approval_wait_hours": 7.48,
-          "review_wait_hours": null
+          "review_wait_hours": 7.66
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 292,
           "app": "feature",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-29T21:11:14Z",
-          "approved_at": null,
-          "first_pr_at": null,
+          "approved_at": "2026-12-30T17:35:46Z",
+          "first_pr_at": "2026-12-30T20:03:55Z",
           "merged_at": null,
-          "estimate_hours_upfront": null,
-          "estimate_hours_final": null,
+          "estimate_hours_upfront": 5,
+          "estimate_hours_final": 5,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 1,
+            "runs": 6,
             "errors": 0,
             "tokens": {
-              "input": 16,
-              "output": 3149,
-              "cache_write": 41280,
-              "cache_read": 224480
+              "input": 92,
+              "output": 35357,
+              "cache_write": 284766,
+              "cache_read": 2206337
             },
-            "api_usd": 0.21909,
-            "model_minutes": 0.37783333333333335
+            "api_usd": 2.3984313999999998,
+            "model_minutes": 9.0532
           },
           "by_phase": {
-            "requirements": {
-              "runs": 1,
+            "build": {
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 16,
-                "output": 3149,
-                "cache_write": 41280,
-                "cache_read": 224480
+                "input": 74,
+                "output": 29572,
+                "cache_write": 201399,
+                "cache_read": 1969310
               },
-              "api_usd": 0.21909,
-              "model_minutes": 0.37783333333333335
+              "api_usd": 1.9833747,
+              "model_minutes": 8.341650000000001
+            },
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 5785,
+                "cache_write": 83367,
+                "cache_read": 237027
+              },
+              "api_usd": 0.4150567,
+              "model_minutes": 0.71155
             }
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 24,
+                "output": 7081,
+                "cache_write": 142083,
+                "cache_read": 307978
+              },
+              "api_usd": 0.6699878,
+              "model_minutes": 0.8842
+            },
+            "e2e-tester": {
               "runs": 1,
               "errors": 0,
               "tokens": {
-                "input": 16,
-                "output": 3149,
-                "cache_write": 41280,
-                "cache_read": 224480
+                "input": 14,
+                "output": 9531,
+                "cache_write": 59272,
+                "cache_read": 260582
               },
-              "api_usd": 0.21909,
-              "model_minutes": 0.37783333333333335
+              "api_usd": 0.3584842,
+              "model_minutes": 1.15465
+            },
+            "engineer": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 54,
+                "output": 18745,
+                "cache_write": 83411,
+                "cache_read": 1637777
+              },
+              "api_usd": 1.3699594,
+              "model_minutes": 7.014349999999999
             }
           },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 2,
+          "owner_touches": 3,
           "retries": 0,
           "lead_hours": null,
-          "approval_wait_hours": null,
+          "approval_wait_hours": 7.87,
           "review_wait_hours": null
         },
         {
@@ -17326,14 +17751,14 @@
           "issue": 299,
           "app": "feature",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-30T01:49:24Z",
           "approved_at": "2026-12-30T01:53:32Z",
           "first_pr_at": "2026-12-30T02:35:56Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T05:21:32Z",
           "estimate_hours_upfront": 30,
           "estimate_hours_final": 34,
-          "delivered_hours": 0,
+          "delivered_hours": 30,
           "estimate_source": "upfront",
           "spend": {
             "runs": 7,
@@ -17428,37 +17853,49 @@
           "first_pass": false,
           "owner_touches": 3,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 3.54,
           "approval_wait_hours": 0.01,
-          "review_wait_hours": null
+          "review_wait_hours": 2.75
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 300,
           "app": "feature",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-30T01:49:25Z",
           "approved_at": "2026-12-30T04:52:26Z",
-          "first_pr_at": null,
-          "merged_at": null,
+          "first_pr_at": "2026-12-30T06:17:32Z",
+          "merged_at": "2026-12-30T17:20:01Z",
           "estimate_hours_upfront": 22,
-          "estimate_hours_final": null,
-          "delivered_hours": 0,
+          "estimate_hours_final": 24,
+          "delivered_hours": 22,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 2,
+            "runs": 6,
             "errors": 0,
             "tokens": {
-              "input": 30,
-              "output": 15717,
-              "cache_write": 99769,
-              "cache_read": 893091
+              "input": 238,
+              "output": 133360,
+              "cache_write": 610520,
+              "cache_read": 16866575
             },
-            "api_usd": 0.6456151,
-            "model_minutes": 1.9616166666666666
+            "api_usd": 8.8841773,
+            "model_minutes": 30.692383333333332
           },
           "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 208,
+                "output": 117643,
+                "cache_write": 510751,
+                "cache_read": 15973484
+              },
+              "api_usd": 8.2385622,
+              "model_minutes": 28.730766666666664
+            },
             "requirements": {
               "runs": 2,
               "errors": 0,
@@ -17474,59 +17911,109 @@
           },
           "by_role": {
             "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 44,
+                "output": 19116,
+                "cache_write": 243194,
+                "cache_read": 1705438
+              },
+              "api_usd": 1.3345678000000003,
+              "model_minutes": 2.37715
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 42,
+                "output": 24458,
+                "cache_write": 82984,
+                "cache_read": 1302819
+              },
+              "api_usd": 0.7068819,
+              "model_minutes": 2.8895166666666667
+            },
+            "engineer": {
               "runs": 2,
               "errors": 0,
               "tokens": {
-                "input": 30,
-                "output": 15717,
-                "cache_write": 99769,
-                "cache_read": 893091
+                "input": 152,
+                "output": 89786,
+                "cache_write": 284342,
+                "cache_read": 13858318
               },
-              "api_usd": 0.6456151,
-              "model_minutes": 1.9616166666666666
+              "api_usd": 6.842727600000001,
+              "model_minutes": 25.425716666666666
             }
           },
           "fix_rounds": 0,
           "revisions": 0,
-          "first_pass": false,
+          "first_pass": true,
           "owner_touches": 3,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 15.51,
           "approval_wait_hours": 2.25,
-          "review_wait_hours": null
+          "review_wait_hours": 11.04
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 301,
           "app": "feature",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-30T01:49:27Z",
           "approved_at": null,
           "first_pr_at": null,
           "merged_at": null,
-          "estimate_hours_upfront": null,
+          "estimate_hours_upfront": 28,
           "estimate_hours_final": null,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 0,
+            "runs": 2,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 36,
+              "output": 17596,
+              "cache_write": 170047,
+              "cache_read": 1125376
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.9687576,
+            "model_minutes": 2.1245833333333333
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 36,
+                "output": 17596,
+                "cache_write": 170047,
+                "cache_read": 1125376
+              },
+              "api_usd": 0.9687576,
+              "model_minutes": 2.1245833333333333
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 36,
+                "output": 17596,
+                "cache_write": 170047,
+                "cache_read": 1125376
+              },
+              "api_usd": 0.9687576,
+              "model_minutes": 2.1245833333333333
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 2,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": null,
@@ -17536,34 +18023,60 @@
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 302,
           "app": "feature",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-30T01:49:29Z",
           "approved_at": null,
           "first_pr_at": null,
           "merged_at": null,
-          "estimate_hours_upfront": null,
+          "estimate_hours_upfront": 30,
           "estimate_hours_final": null,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 0,
+            "runs": 2,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 24,
+              "output": 10017,
+              "cache_write": 146470,
+              "cache_read": 541379
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.7402359000000001,
+            "model_minutes": 1.2947833333333332
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 24,
+                "output": 10017,
+                "cache_write": 146470,
+                "cache_read": 541379
+              },
+              "api_usd": 0.7402359000000001,
+              "model_minutes": 1.2947833333333332
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 24,
+                "output": 10017,
+                "cache_write": 146470,
+                "cache_read": 541379
+              },
+              "api_usd": 0.7402359000000001,
+              "model_minutes": 1.2947833333333332
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 2,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": null,
@@ -17613,26 +18126,50 @@
           "kind": "feature",
           "status": "open",
           "created_at": "2026-12-30T03:38:56Z",
-          "approved_at": null,
-          "first_pr_at": null,
+          "approved_at": "2026-12-30T17:36:41Z",
+          "first_pr_at": "2026-12-30T18:20:01Z",
           "merged_at": null,
           "estimate_hours_upfront": 30,
-          "estimate_hours_final": null,
+          "estimate_hours_final": 32,
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 2,
+            "runs": 7,
             "errors": 0,
             "tokens": {
-              "input": 20,
-              "output": 21352,
-              "cache_write": 181154,
-              "cache_read": 454532
+              "input": 226,
+              "output": 162407,
+              "cache_write": 659194,
+              "cache_read": 15805978
             },
-            "api_usd": 0.9836292,
-            "model_minutes": 2.619366666666667
+            "api_usd": 9.462036600000001,
+            "model_minutes": 28.300133333333335
           },
           "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 202,
+                "output": 140639,
+                "cache_write": 475417,
+                "cache_read": 14778211
+              },
+              "api_usd": 8.3344404,
+              "model_minutes": 25.472900000000003
+            },
+            "fix": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 4,
+                "output": 416,
+                "cache_write": 2623,
+                "cache_read": 573235
+              },
+              "api_usd": 0.14396699999999996,
+              "model_minutes": 0.20786666666666667
+            },
             "requirements": {
               "runs": 2,
               "errors": 0,
@@ -17648,25 +18185,49 @@
           },
           "by_role": {
             "business-analyst": {
-              "runs": 2,
+              "runs": 3,
               "errors": 0,
               "tokens": {
-                "input": 20,
-                "output": 21352,
-                "cache_write": 181154,
-                "cache_read": 454532
+                "input": 30,
+                "output": 23841,
+                "cache_write": 284422,
+                "cache_read": 793614
               },
-              "api_usd": 0.9836292,
-              "model_minutes": 2.619366666666667
+              "api_usd": 1.4555194,
+              "model_minutes": 2.878616666666667
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 38,
+                "output": 25500,
+                "cache_write": 95998,
+                "cache_read": 1271676
+              },
+              "api_usd": 0.7662356000000001,
+              "model_minutes": 3.4442333333333335
+            },
+            "engineer": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 158,
+                "output": 113066,
+                "cache_write": 278774,
+                "cache_read": 13740688
+              },
+              "api_usd": 7.2402816,
+              "model_minutes": 21.977283333333336
             }
           },
-          "fix_rounds": 0,
+          "fix_rounds": 1,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 2,
+          "owner_touches": 3,
           "retries": 0,
           "lead_hours": null,
-          "approval_wait_hours": null,
+          "approval_wait_hours": 12.53,
           "review_wait_hours": null
         },
         {
@@ -17748,26 +18309,26 @@
           "issue": 308,
           "app": "feature",
           "kind": "fix",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-30T04:10:39Z",
           "approved_at": "2026-12-30T04:49:17Z",
           "first_pr_at": "2026-12-30T04:58:37Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T15:19:36Z",
           "estimate_hours_upfront": 3.5,
           "estimate_hours_final": 4,
-          "delivered_hours": 0,
+          "delivered_hours": 3.5,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 6,
+            "runs": 7,
             "errors": 0,
             "tokens": {
-              "input": 130,
-              "output": 49987,
-              "cache_write": 307528,
+              "input": 132,
+              "output": 50151,
+              "cache_write": 313311,
               "cache_read": 4145876
             },
-            "api_usd": 3.3077515000000006,
-            "model_minutes": 9.466483333333334
+            "api_usd": 3.3325275000000008,
+            "model_minutes": 9.4976
           },
           "by_phase": {
             "build": {
@@ -17805,6 +18366,18 @@
               },
               "api_usd": 0.30260580000000004,
               "model_minutes": 0.8680333333333333
+            },
+            "revision": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 2,
+                "output": 164,
+                "cache_write": 5783,
+                "cache_read": 0
+              },
+              "api_usd": 0.024776,
+              "model_minutes": 0.031116666666666667
             }
           },
           "by_role": {
@@ -17843,6 +18416,18 @@
               },
               "api_usd": 2.3258438000000003,
               "model_minutes": 7.632983333333333
+            },
+            "reader": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 2,
+                "output": 164,
+                "cache_write": 5783,
+                "cache_read": 0
+              },
+              "api_usd": 0.024776,
+              "model_minutes": 0.031116666666666667
             }
           },
           "fix_rounds": 1,
@@ -17850,16 +18435,16 @@
           "first_pass": false,
           "owner_touches": 2,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 11.15,
           "approval_wait_hours": 0.62,
-          "review_wait_hours": null
+          "review_wait_hours": 10.35
         },
         {
           "issue_repo": "FG-CollectLabs/collectibles-hq",
           "issue": 309,
           "app": "feature",
           "kind": null,
-          "status": "open",
+          "status": "split",
           "created_at": "2026-12-30T04:10:42Z",
           "approved_at": null,
           "first_pr_at": null,
@@ -17869,23 +18454,49 @@
           "delivered_hours": 0,
           "estimate_source": null,
           "spend": {
-            "runs": 0,
+            "runs": 1,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 18,
+              "output": 4504,
+              "cache_write": 69407,
+              "cache_read": 454891
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.3681931,
+            "model_minutes": 0.5544666666666667
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 4504,
+                "cache_write": 69407,
+                "cache_read": 454891
+              },
+              "api_usd": 0.3681931,
+              "model_minutes": 0.5544666666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 4504,
+                "cache_write": 69407,
+                "cache_read": 454891
+              },
+              "api_usd": 0.3681931,
+              "model_minutes": 0.5544666666666667
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 2,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": null,
@@ -17927,6 +18538,755 @@
           "lead_hours": null,
           "approval_wait_hours": null,
           "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 313,
+          "app": "feature",
+          "kind": "feature",
+          "status": "open",
+          "created_at": "2026-12-30T05:41:04Z",
+          "approved_at": "2026-12-30T17:38:09Z",
+          "first_pr_at": "2026-12-30T21:37:11Z",
+          "merged_at": null,
+          "estimate_hours_upfront": 3.5,
+          "estimate_hours_final": 3.5,
+          "delivered_hours": 0,
+          "estimate_source": "upfront",
+          "spend": {
+            "runs": 6,
+            "errors": 0,
+            "tokens": {
+              "input": 78,
+              "output": 27984,
+              "cache_write": 200244,
+              "cache_read": 1792648
+            },
+            "api_usd": 1.7930845,
+            "model_minutes": 5.609733333333333
+          },
+          "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 62,
+                "output": 23464,
+                "cache_write": 160097,
+                "cache_read": 1473504
+              },
+              "api_usd": 1.5299354000000003,
+              "model_minutes": 5.028416666666666
+            },
+            "fix": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 4,
+                "output": 440,
+                "cache_write": 1464,
+                "cache_read": 151507
+              },
+              "api_usd": 0.050829400000000025,
+              "model_minutes": 0.09143333333333334
+            },
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 12,
+                "output": 4080,
+                "cache_write": 38683,
+                "cache_read": 167637
+              },
+              "api_usd": 0.2123197,
+              "model_minutes": 0.48988333333333334
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 20,
+                "output": 5369,
+                "cache_write": 90531,
+                "cache_read": 291797
+              },
+              "api_usd": 0.44503370000000003,
+              "model_minutes": 0.6631666666666667
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 16,
+                "output": 8203,
+                "cache_write": 42524,
+                "cache_read": 301974
+              },
+              "api_usd": 0.2823554,
+              "model_minutes": 1.0128833333333334
+            },
+            "engineer": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 42,
+                "output": 14412,
+                "cache_write": 67189,
+                "cache_read": 1198877
+              },
+              "api_usd": 1.0656954,
+              "model_minutes": 3.933683333333333
+            }
+          },
+          "fix_rounds": 1,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": 7.72,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 318,
+          "app": "factory",
+          "kind": null,
+          "status": "split",
+          "created_at": "2026-12-30T15:17:41Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 1,
+            "errors": 0,
+            "tokens": {
+              "input": 4,
+              "output": 4522,
+              "cache_write": 38911,
+              "cache_read": 34803
+            },
+            "api_usd": 0.2043523,
+            "model_minutes": 0.3944166666666667
+          },
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 4,
+                "output": 4522,
+                "cache_write": 38911,
+                "cache_read": 34803
+              },
+              "api_usd": 0.2043523,
+              "model_minutes": 0.3944166666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 4,
+                "output": 4522,
+                "cache_write": 38911,
+                "cache_read": 34803
+              },
+              "api_usd": 0.2043523,
+              "model_minutes": 0.3944166666666667
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 319,
+          "app": "feature",
+          "kind": "rework",
+          "status": "open",
+          "created_at": "2026-12-30T15:22:05Z",
+          "approved_at": "2026-12-30T17:36:13Z",
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": 6,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": "upfront",
+          "spend": {
+            "runs": 2,
+            "errors": 0,
+            "tokens": {
+              "input": 56,
+              "output": 26147,
+              "cache_write": 150888,
+              "cache_read": 1608759
+            },
+            "api_usd": 1.7670804,
+            "model_minutes": 4.235416666666667
+          },
+          "by_phase": {
+            "build": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 42,
+                "output": 21615,
+                "cache_write": 97145,
+                "cache_read": 1362565
+              },
+              "api_usd": 1.482141,
+              "model_minutes": 3.62435
+            },
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 14,
+                "output": 4532,
+                "cache_write": 53743,
+                "cache_read": 246194
+              },
+              "api_usd": 0.2849394,
+              "model_minutes": 0.6110666666666666
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 14,
+                "output": 4532,
+                "cache_write": 53743,
+                "cache_read": 246194
+              },
+              "api_usd": 0.2849394,
+              "model_minutes": 0.6110666666666666
+            },
+            "engineer": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 42,
+                "output": 21615,
+                "cache_write": 97145,
+                "cache_read": 1362565
+              },
+              "api_usd": 1.482141,
+              "model_minutes": 3.62435
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": 2.04,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 320,
+          "app": "factory",
+          "kind": "feature",
+          "status": "merged",
+          "created_at": "2026-12-30T15:42:35Z",
+          "approved_at": "2026-12-30T15:56:12Z",
+          "first_pr_at": "2026-12-30T16:16:40Z",
+          "merged_at": "2026-12-30T17:12:04Z",
+          "estimate_hours_upfront": 11,
+          "estimate_hours_final": 14,
+          "delivered_hours": 11,
+          "estimate_source": "upfront",
+          "spend": {
+            "runs": 5,
+            "errors": 0,
+            "tokens": {
+              "input": 156,
+              "output": 91740,
+              "cache_write": 419892,
+              "cache_read": 6765739
+            },
+            "api_usd": 4.7087231,
+            "model_minutes": 17.372849999999996
+          },
+          "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 140,
+                "output": 80505,
+                "cache_write": 356292,
+                "cache_read": 6363105
+              },
+              "api_usd": 4.301677700000001,
+              "model_minutes": 16.083666666666666
+            },
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 16,
+                "output": 11235,
+                "cache_write": 63600,
+                "cache_read": 402634
+              },
+              "api_usd": 0.4070454,
+              "model_minutes": 1.2891833333333333
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 28,
+                "output": 13300,
+                "cache_write": 158832,
+                "cache_read": 774579
+              },
+              "api_usd": 0.8458419,
+              "model_minutes": 1.54075
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 46,
+                "output": 37386,
+                "cache_write": 115237,
+                "cache_read": 1582428
+              },
+              "api_usd": 0.9931428,
+              "model_minutes": 4.47705
+            },
+            "engineer": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 82,
+                "output": 41054,
+                "cache_write": 145823,
+                "cache_read": 4408732
+              },
+              "api_usd": 2.8697384,
+              "model_minutes": 11.355049999999999
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": true,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": 1.49,
+          "approval_wait_hours": 0.2,
+          "review_wait_hours": 0.92
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 321,
+          "app": "factory",
+          "kind": "feature",
+          "status": "open",
+          "created_at": "2026-12-30T15:42:37Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": 40,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": "upfront",
+          "spend": {
+            "runs": 1,
+            "errors": 0,
+            "tokens": {
+              "input": 14,
+              "output": 23142,
+              "cache_write": 57430,
+              "cache_read": 310521
+            },
+            "api_usd": 0.4922201,
+            "model_minutes": 3.1416666666666666
+          },
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 14,
+                "output": 23142,
+                "cache_write": 57430,
+                "cache_read": 310521
+              },
+              "api_usd": 0.4922201,
+              "model_minutes": 3.1416666666666666
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 14,
+                "output": 23142,
+                "cache_write": 57430,
+                "cache_read": 310521
+              },
+              "api_usd": 0.4922201,
+              "model_minutes": 3.1416666666666666
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 322,
+          "app": "factory",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-30T15:42:39Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 1,
+            "errors": 0,
+            "tokens": {
+              "input": 18,
+              "output": 3188,
+              "cache_write": 50288,
+              "cache_read": 386990
+            },
+            "api_usd": 0.271767,
+            "model_minutes": 0.44335
+          },
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 3188,
+                "cache_write": 50288,
+                "cache_read": 386990
+              },
+              "api_usd": 0.271767,
+              "model_minutes": 0.44335
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 3188,
+                "cache_write": 50288,
+                "cache_read": 386990
+              },
+              "api_usd": 0.271767,
+              "model_minutes": 0.44335
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 323,
+          "app": "factory",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-30T15:42:41Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 0,
+            "errors": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "cache_write": 0,
+              "cache_read": 0
+            },
+            "api_usd": 0,
+            "model_minutes": 0
+          },
+          "by_phase": {},
+          "by_role": {},
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 324,
+          "app": "factory",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-30T15:42:42Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 0,
+            "errors": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "cache_write": 0,
+              "cache_read": 0
+            },
+            "api_usd": 0,
+            "model_minutes": 0
+          },
+          "by_phase": {},
+          "by_role": {},
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 326,
+          "app": "feature",
+          "kind": "feature",
+          "status": "open",
+          "created_at": "2026-12-30T16:38:24Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": 42,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": "upfront",
+          "spend": {
+            "runs": 2,
+            "errors": 0,
+            "tokens": {
+              "input": 26,
+              "output": 13148,
+              "cache_write": 141657,
+              "cache_read": 515499
+            },
+            "api_usd": 0.7497099,
+            "model_minutes": 1.6840166666666665
+          },
+          "by_phase": {
+            "requirements": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 26,
+                "output": 13148,
+                "cache_write": 141657,
+                "cache_read": 515499
+              },
+              "api_usd": 0.7497099,
+              "model_minutes": 1.6840166666666665
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 26,
+                "output": 13148,
+                "cache_write": 141657,
+                "cache_read": 515499
+              },
+              "api_usd": 0.7497099,
+              "model_minutes": 1.6840166666666665
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 2,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 327,
+          "app": "feature",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-30T17:30:07Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 1,
+            "errors": 0,
+            "tokens": {
+              "input": 28,
+              "output": 8465,
+              "cache_write": 70604,
+              "cache_read": 633597
+            },
+            "api_usd": 0.4304816999999999,
+            "model_minutes": 1.0291833333333333
+          },
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 28,
+                "output": 8465,
+                "cache_write": 70604,
+                "cache_read": 633597
+              },
+              "api_usd": 0.4304816999999999,
+              "model_minutes": 1.0291833333333333
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 28,
+                "output": 8465,
+                "cache_write": 70604,
+                "cache_read": 633597
+              },
+              "api_usd": 0.4304816999999999,
+              "model_minutes": 1.0291833333333333
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-CollectLabs/collectibles-hq",
+          "issue": 328,
+          "app": "feature",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-30T17:30:10Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 1,
+            "errors": 0,
+            "tokens": {
+              "input": 26,
+              "output": 10275,
+              "cache_write": 97486,
+              "cache_read": 872829
+            },
+            "api_usd": 0.5800289,
+            "model_minutes": 1.2331166666666666
+          },
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 26,
+                "output": 10275,
+                "cache_write": 97486,
+                "cache_read": 872829
+              },
+              "api_usd": 0.5800289,
+              "model_minutes": 1.2331166666666666
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 26,
+                "output": 10275,
+                "cache_write": 97486,
+                "cache_read": 872829
+              },
+              "api_usd": 0.5800289,
+              "model_minutes": 1.2331166666666666
+            }
+          },
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
         }
       ]
     },
@@ -17935,31 +19295,31 @@
       "titles": false,
       "status": "ok",
       "error": null,
-      "generated_at": "2026-12-30T05:11:51Z",
-      "engine": "ffaac66",
+      "generated_at": "2026-12-31T05:06:51Z",
+      "engine": "ae57a52",
       "months": [
         {
           "month": "2026-12",
-          "merged": 11,
-          "delivered_hours": 104,
+          "merged": 12,
+          "delivered_hours": 118,
           "spend": {
-            "runs": 117,
-            "errors": 52,
+            "runs": 121,
+            "errors": 53,
             "tokens": {
-              "input": 1030,
-              "output": 741982,
-              "cache_write": 3404731,
-              "cache_read": 38748897
+              "input": 1202,
+              "output": 832597,
+              "cache_write": 3858725,
+              "cache_read": 46787272
             },
-            "api_usd": 38.7097383,
-            "model_minutes": 131.41558333333333
+            "api_usd": 44.4665746,
+            "model_minutes": 150.77861666666666
           },
-          "rework_api_usd": 8.074975000000002,
-          "rework_share": 0.21,
-          "api_usd_per_delivered_hour": 0.37,
-          "first_pass_rate": 0.36,
-          "median_lead_hours": 13.72,
-          "owner_touches": 32
+          "rework_api_usd": 11.263972800000003,
+          "rework_share": 0.25,
+          "api_usd_per_delivered_hour": 0.38,
+          "first_pass_rate": 0.33,
+          "median_lead_hours": 14.81,
+          "owner_touches": 34
         }
       ],
       "days": [
@@ -18292,6 +19652,51 @@
           },
           "api_usd": 5.9252259999999985,
           "model_minutes": 20.58331666666667
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature-desk",
+          "role": "business-analyst",
+          "runs": 1,
+          "errors": 0,
+          "tokens": {
+            "input": 12,
+            "output": 3051,
+            "cache_write": 109205,
+            "cache_read": 560638
+          },
+          "api_usd": 0.5234177999999999,
+          "model_minutes": 0.34378333333333333
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature-desk",
+          "role": "e2e-tester",
+          "runs": 1,
+          "errors": 1,
+          "tokens": {
+            "input": 34,
+            "output": 27087,
+            "cache_write": 98512,
+            "cache_read": 1073749
+          },
+          "api_usd": 0.7723609,
+          "model_minutes": 3.1905833333333335
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature-desk",
+          "role": "engineer",
+          "runs": 2,
+          "errors": 0,
+          "tokens": {
+            "input": 126,
+            "output": 60477,
+            "cache_write": 246277,
+            "cache_read": 6403988
+          },
+          "api_usd": 4.461057600000001,
+          "model_minutes": 15.828666666666667
         }
       ],
       "requests": [
@@ -19474,28 +20879,52 @@
           "issue": 12,
           "app": "feature-desk",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-25T07:38:05Z",
-          "approved_at": null,
-          "first_pr_at": null,
-          "merged_at": null,
+          "approved_at": "2026-12-30T05:14:39Z",
+          "first_pr_at": "2026-12-30T06:59:25Z",
+          "merged_at": "2026-12-30T17:26:01Z",
           "estimate_hours_upfront": 14,
-          "estimate_hours_final": null,
-          "delivered_hours": 0,
+          "estimate_hours_final": 14,
+          "delivered_hours": 14,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 2,
-            "errors": 1,
+            "runs": 6,
+            "errors": 2,
             "tokens": {
-              "input": 10,
-              "output": 8317,
-              "cache_write": 90163,
-              "cache_read": 216276
+              "input": 182,
+              "output": 98932,
+              "cache_write": 544157,
+              "cache_read": 8254651
             },
-            "api_usd": 0.46546959999999993,
-            "model_minutes": 1.0363833333333334
+            "api_usd": 6.2223059,
+            "model_minutes": 20.399416666666667
           },
           "by_phase": {
+            "build": {
+              "runs": 3,
+              "errors": 1,
+              "tokens": {
+                "input": 70,
+                "output": 48219,
+                "cache_write": 304766,
+                "cache_read": 2304146
+              },
+              "api_usd": 2.5678384999999997,
+              "model_minutes": 6.794333333333333
+            },
+            "fix": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 102,
+                "output": 42396,
+                "cache_write": 149228,
+                "cache_read": 5734229
+              },
+              "api_usd": 3.188997800000001,
+              "model_minutes": 12.5687
+            },
             "requirements": {
               "runs": 2,
               "errors": 1,
@@ -19511,26 +20940,50 @@
           },
           "by_role": {
             "business-analyst": {
-              "runs": 2,
+              "runs": 3,
               "errors": 1,
               "tokens": {
-                "input": 10,
-                "output": 8317,
-                "cache_write": 90163,
-                "cache_read": 216276
+                "input": 22,
+                "output": 11368,
+                "cache_write": 199368,
+                "cache_read": 776914
               },
-              "api_usd": 0.46546959999999993,
-              "model_minutes": 1.0363833333333334
+              "api_usd": 0.9888873999999999,
+              "model_minutes": 1.3801666666666668
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 1,
+              "tokens": {
+                "input": 34,
+                "output": 27087,
+                "cache_write": 98512,
+                "cache_read": 1073749
+              },
+              "api_usd": 0.7723609,
+              "model_minutes": 3.1905833333333335
+            },
+            "engineer": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 126,
+                "output": 60477,
+                "cache_write": 246277,
+                "cache_read": 6403988
+              },
+              "api_usd": 4.461057600000001,
+              "model_minutes": 15.828666666666667
             }
           },
-          "fix_rounds": 0,
+          "fix_rounds": 1,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 2,
           "retries": 0,
-          "lead_hours": null,
-          "approval_wait_hours": null,
-          "review_wait_hours": null
+          "lead_hours": 129.8,
+          "approval_wait_hours": 8.88,
+          "review_wait_hours": 10.44
         },
         {
           "issue_repo": "FG-GameJam/prototypes",
@@ -19638,31 +21091,31 @@
       "titles": false,
       "status": "ok",
       "error": null,
-      "generated_at": "2026-12-29T05:11:27Z",
-      "engine": "c664016",
+      "generated_at": "2026-12-31T05:08:27Z",
+      "engine": "ae57a52",
       "months": [
         {
           "month": "2026-12",
-          "merged": 29,
-          "delivered_hours": 469,
+          "merged": 32,
+          "delivered_hours": 520,
           "spend": {
-            "runs": 286,
-            "errors": 53,
+            "runs": 318,
+            "errors": 55,
             "tokens": {
-              "input": 6534,
-              "output": 3950052,
-              "cache_write": 17859490,
-              "cache_read": 358518280
+              "input": 7604,
+              "output": 4476643,
+              "cache_write": 20770929,
+              "cache_read": 421353252
             },
-            "api_usd": 235.81852655000003,
-            "model_minutes": 725.5218999999998
+            "api_usd": 273.9956695500001,
+            "model_minutes": 885.1455833333332
           },
-          "rework_api_usd": 69.52793240000001,
-          "rework_share": 0.29,
-          "api_usd_per_delivered_hour": 0.5,
-          "first_pass_rate": 0.66,
-          "median_lead_hours": 3.59,
-          "owner_touches": 98
+          "rework_api_usd": 84.81802719999999,
+          "rework_share": 0.31,
+          "api_usd_per_delivered_hour": 0.53,
+          "first_pass_rate": 0.59,
+          "median_lead_hours": 4.48,
+          "owner_touches": 109
         }
       ],
       "days": [
@@ -20075,46 +21528,91 @@
           "date": "2026-12-29",
           "app": "feature-desk",
           "role": "business-analyst",
-          "runs": 4,
+          "runs": 9,
           "errors": 0,
           "tokens": {
-            "input": 30,
-            "output": 16104,
-            "cache_write": 532875,
-            "cache_read": 1245797
+            "input": 94,
+            "output": 52734,
+            "cache_write": 973085,
+            "cache_read": 2922437
           },
-          "api_usd": 2.4171796999999997,
-          "model_minutes": 1.6915666666666667
+          "api_usd": 4.7121116999999995,
+          "model_minutes": 5.933616666666667
         },
         {
           "date": "2026-12-29",
           "app": "feature-desk",
           "role": "e2e-tester",
-          "runs": 2,
+          "runs": 3,
           "errors": 0,
           "tokens": {
-            "input": 72,
-            "output": 69801,
-            "cache_write": 209007,
-            "cache_read": 2996852
+            "input": 110,
+            "output": 97346,
+            "cache_write": 317762,
+            "cache_read": 4293963
           },
-          "api_usd": 1.8338671999999998,
-          "model_minutes": 8.8515
+          "api_usd": 2.6741243,
+          "model_minutes": 12.910266666666667
         },
         {
           "date": "2026-12-29",
           "app": "feature-desk",
           "role": "engineer",
-          "runs": 6,
+          "runs": 12,
+          "errors": 1,
+          "tokens": {
+            "input": 704,
+            "output": 421835,
+            "cache_write": 1124967,
+            "cache_read": 57068780
+          },
+          "api_usd": 29.044759,
+          "model_minutes": 124.4307
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature-desk",
+          "role": "business-analyst",
+          "runs": 7,
           "errors": 0,
           "tokens": {
-            "input": 306,
-            "output": 189861,
-            "cache_write": 529868,
-            "cache_read": 23035889
+            "input": 42,
+            "output": 16420,
+            "cache_write": 990449,
+            "cache_read": 1798368
           },
-          "api_usd": 12.644565800000002,
-          "model_minutes": 36.65601666666667
+          "api_usd": 4.3059168,
+          "model_minutes": 1.8707166666666666
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature-desk",
+          "role": "e2e-tester",
+          "runs": 1,
+          "errors": 0,
+          "tokens": {
+            "input": 46,
+            "output": 34395,
+            "cache_write": 110723,
+            "cache_read": 1811745
+          },
+          "api_usd": 0.9681084999999999,
+          "model_minutes": 3.490483333333333
+        },
+        {
+          "date": "2026-12-30",
+          "app": "feature-desk",
+          "role": "engineer",
+          "runs": 12,
+          "errors": 1,
+          "tokens": {
+            "input": 482,
+            "output": 179627,
+            "cache_write": 666203,
+            "cache_read": 22218217
+          },
+          "api_usd": 13.367735399999999,
+          "model_minutes": 58.18698333333332
         }
       ],
       "requests": [
@@ -22848,14 +24346,14 @@
           "issue": 65,
           "app": "feature-desk",
           "kind": "fix",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-24T22:34:06Z",
           "approved_at": "2026-12-25T17:23:50Z",
           "first_pr_at": "2026-12-28T14:33:17Z",
-          "merged_at": null,
+          "merged_at": "2026-12-29T17:15:45Z",
           "estimate_hours_upfront": 28,
           "estimate_hours_final": 28,
-          "delivered_hours": 0,
+          "delivered_hours": 28,
           "estimate_source": "upfront",
           "spend": {
             "runs": 48,
@@ -22950,9 +24448,9 @@
           "first_pass": false,
           "owner_touches": 4,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 114.69,
           "approval_wait_hours": 10.06,
-          "review_wait_hours": null
+          "review_wait_hours": 12.83
         },
         {
           "issue_repo": "FG-PolyLabs/polylabs-hq",
@@ -23391,26 +24889,26 @@
           "issue": 70,
           "app": "feature-desk",
           "kind": "feature",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-24T22:34:20Z",
           "approved_at": "2026-12-28T17:51:22Z",
           "first_pr_at": "2026-12-28T19:45:52Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T17:24:25Z",
           "estimate_hours_upfront": 14,
           "estimate_hours_final": 16,
-          "delivered_hours": 0,
+          "delivered_hours": 14,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 7,
-            "errors": 0,
+            "runs": 10,
+            "errors": 1,
             "tokens": {
-              "input": 202,
-              "output": 119773,
-              "cache_write": 507942,
-              "cache_read": 13069311
+              "input": 272,
+              "output": 132373,
+              "cache_write": 688682,
+              "cache_read": 14550920
             },
-            "api_usd": 7.515010999999998,
-            "model_minutes": 22.943099999999998
+            "api_usd": 9.138265499999997,
+            "model_minutes": 30.905783333333332
           },
           "by_phase": {
             "build": {
@@ -23448,20 +24946,32 @@
               },
               "api_usd": 0.4877624,
               "model_minutes": 0.92205
+            },
+            "revision": {
+              "runs": 3,
+              "errors": 1,
+              "tokens": {
+                "input": 70,
+                "output": 12600,
+                "cache_write": 180740,
+                "cache_read": 1481609
+              },
+              "api_usd": 1.6232544999999998,
+              "model_minutes": 7.962683333333334
             }
           },
           "by_role": {
             "business-analyst": {
-              "runs": 3,
+              "runs": 4,
               "errors": 0,
               "tokens": {
-                "input": 28,
-                "output": 9358,
-                "cache_write": 165741,
-                "cache_read": 555998
+                "input": 32,
+                "output": 10689,
+                "cache_write": 253147,
+                "cache_read": 639251
               },
-              "api_usd": 0.8121997999999999,
-              "model_minutes": 1.1663833333333333
+              "api_usd": 1.1834670999999999,
+              "model_minutes": 1.3107
             },
             "e2e-tester": {
               "runs": 1,
@@ -23476,26 +24986,26 @@
               "model_minutes": 4.981333333333334
             },
             "engineer": {
-              "runs": 3,
-              "errors": 0,
+              "runs": 5,
+              "errors": 1,
               "tokens": {
-                "input": 138,
-                "output": 84279,
-                "cache_write": 250405,
-                "cache_read": 11334919
+                "input": 204,
+                "output": 95548,
+                "cache_write": 343739,
+                "cache_read": 12733275
               },
-              "api_usd": 5.956355799999998,
-              "model_minutes": 16.795383333333334
+              "api_usd": 7.208342999999998,
+              "model_minutes": 24.613750000000003
             }
           },
           "fix_rounds": 1,
-          "revisions": 0,
+          "revisions": 2,
           "first_pass": false,
-          "owner_touches": 3,
+          "owner_touches": 4,
           "retries": 0,
-          "lead_hours": null,
+          "lead_hours": 138.83,
           "approval_wait_hours": 0.97,
-          "review_wait_hours": null
+          "review_wait_hours": 10.63
         },
         {
           "issue_repo": "FG-PolyLabs/polylabs-hq",
@@ -23512,16 +25022,16 @@
           "delivered_hours": 0,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 9,
+            "runs": 15,
             "errors": 0,
             "tokens": {
-              "input": 260,
-              "output": 215991,
-              "cache_write": 913059,
-              "cache_read": 20518295
+              "input": 458,
+              "output": 257829,
+              "cache_write": 1647287,
+              "cache_read": 26096262
             },
-            "api_usd": 12.051578600000001,
-            "model_minutes": 33.86943333333333
+            "api_usd": 17.513227999999998,
+            "model_minutes": 51.547333333333334
           },
           "by_phase": {
             "build": {
@@ -23559,20 +25069,32 @@
               },
               "api_usd": 1.5932238,
               "model_minutes": 3.1004333333333336
+            },
+            "revision": {
+              "runs": 6,
+              "errors": 0,
+              "tokens": {
+                "input": 198,
+                "output": 41838,
+                "cache_write": 734228,
+                "cache_read": 5577967
+              },
+              "api_usd": 5.461649400000001,
+              "model_minutes": 17.6779
             }
           },
           "by_role": {
             "business-analyst": {
-              "runs": 5,
+              "runs": 8,
               "errors": 0,
               "tokens": {
-                "input": 40,
-                "output": 33862,
-                "cache_write": 469153,
-                "cache_read": 1324917
+                "input": 58,
+                "output": 40903,
+                "cache_write": 1015538,
+                "cache_read": 2418257
               },
-              "api_usd": 2.3478037,
-              "model_minutes": 3.6385000000000005
+              "api_usd": 4.713123700000001,
+              "model_minutes": 4.461783333333334
             },
             "e2e-tester": {
               "runs": 1,
@@ -23587,22 +25109,22 @@
               "model_minutes": 7.168983333333333
             },
             "engineer": {
-              "runs": 3,
+              "runs": 6,
               "errors": 0,
               "tokens": {
-                "input": 170,
-                "output": 126956,
-                "cache_write": 310575,
-                "cache_read": 16748831
+                "input": 350,
+                "output": 161753,
+                "cache_write": 498418,
+                "cache_read": 21233458
               },
-              "api_usd": 8.374166200000001,
-              "model_minutes": 23.061949999999996
+              "api_usd": 11.470495600000001,
+              "model_minutes": 39.91656666666667
             }
           },
           "fix_rounds": 1,
-          "revisions": 0,
+          "revisions": 3,
           "first_pass": false,
-          "owner_touches": 6,
+          "owner_touches": 9,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": 0.01,
@@ -23612,37 +25134,123 @@
           "issue_repo": "FG-PolyLabs/polylabs-hq",
           "issue": 72,
           "app": "feature-desk",
-          "kind": null,
+          "kind": "feature",
           "status": "open",
           "created_at": "2026-12-24T22:34:25Z",
-          "approved_at": null,
-          "first_pr_at": null,
+          "approved_at": "2026-12-29T21:19:36Z",
+          "first_pr_at": "2026-12-29T22:39:36Z",
           "merged_at": null,
-          "estimate_hours_upfront": null,
-          "estimate_hours_final": null,
+          "estimate_hours_upfront": 30,
+          "estimate_hours_final": 45,
           "delivered_hours": 0,
-          "estimate_source": null,
+          "estimate_source": "upfront",
           "spend": {
-            "runs": 0,
+            "runs": 9,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 332,
+              "output": 231903,
+              "cache_write": 851898,
+              "cache_read": 30412259
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 15.300699000000002,
+            "model_minutes": 84.75108333333336
           },
-          "by_phase": {},
-          "by_role": {},
-          "fix_rounds": 0,
-          "revisions": 0,
+          "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 270,
+                "output": 203188,
+                "cache_write": 576691,
+                "cache_read": 28150677
+              },
+              "api_usd": 12.939432900000002,
+              "model_minutes": 74.88765000000001
+            },
+            "fix": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 8,
+                "output": 1372,
+                "cache_write": 23919,
+                "cache_read": 1107482
+              },
+              "api_usd": 0.6320713999999992,
+              "model_minutes": 1.0707166666666668
+            },
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 18,
+                "output": 18188,
+                "cache_write": 83768,
+                "cache_read": 450353
+              },
+              "api_usd": 0.5620233,
+              "model_minutes": 1.9805
+            },
+            "revision": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 36,
+                "output": 9155,
+                "cache_write": 167520,
+                "cache_read": 703747
+              },
+              "api_usd": 1.1671714,
+              "model_minutes": 6.812216666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 32,
+                "output": 22523,
+                "cache_write": 319810,
+                "cache_read": 832847
+              },
+              "api_usd": 1.5878187000000001,
+              "model_minutes": 2.4932499999999997
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 38,
+                "output": 27545,
+                "cache_write": 108755,
+                "cache_read": 1297111
+              },
+              "api_usd": 0.8402571000000002,
+              "model_minutes": 4.058766666666667
+            },
+            "engineer": {
+              "runs": 5,
+              "errors": 0,
+              "tokens": {
+                "input": 262,
+                "output": 181835,
+                "cache_write": 423333,
+                "cache_read": 28282301
+              },
+              "api_usd": 12.8726232,
+              "model_minutes": 78.19906666666667
+            }
+          },
+          "fix_rounds": 2,
+          "revisions": 1,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 3,
           "retries": 0,
           "lead_hours": null,
-          "approval_wait_hours": null,
+          "approval_wait_hours": 4.01,
           "review_wait_hours": null
         },
         {
@@ -23650,7 +25258,7 @@
           "issue": 73,
           "app": "feature-desk",
           "kind": null,
-          "status": "open",
+          "status": "split",
           "created_at": "2026-12-24T22:34:28Z",
           "approved_at": null,
           "first_pr_at": null,
@@ -23660,23 +25268,49 @@
           "delivered_hours": 0,
           "estimate_source": null,
           "spend": {
-            "runs": 0,
+            "runs": 1,
             "errors": 0,
             "tokens": {
-              "input": 0,
-              "output": 0,
-              "cache_write": 0,
-              "cache_read": 0
+              "input": 16,
+              "output": 4575,
+              "cache_write": 68932,
+              "cache_read": 413025
             },
-            "api_usd": 0,
-            "model_minutes": 0
+            "api_usd": 0.3628125,
+            "model_minutes": 0.5136666666666667
           },
-          "by_phase": {},
-          "by_role": {},
+          "by_phase": {
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 16,
+                "output": 4575,
+                "cache_write": 68932,
+                "cache_read": 413025
+              },
+              "api_usd": 0.3628125,
+              "model_minutes": 0.5136666666666667
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 16,
+                "output": 4575,
+                "cache_write": 68932,
+                "cache_read": 413025
+              },
+              "api_usd": 0.3628125,
+              "model_minutes": 0.5136666666666667
+            }
+          },
           "fix_rounds": 0,
           "revisions": 0,
           "first_pass": false,
-          "owner_touches": 1,
+          "owner_touches": 2,
           "retries": 0,
           "lead_hours": null,
           "approval_wait_hours": null,
@@ -24082,26 +25716,26 @@
           "issue": 89,
           "app": "feature-desk",
           "kind": "rework",
-          "status": "open",
+          "status": "merged",
           "created_at": "2026-12-28T17:04:39Z",
           "approved_at": "2026-12-29T03:34:26Z",
           "first_pr_at": "2026-12-29T03:47:13Z",
-          "merged_at": null,
+          "merged_at": "2026-12-30T05:31:08Z",
           "estimate_hours_upfront": 9,
-          "estimate_hours_final": 9,
-          "delivered_hours": 0,
+          "estimate_hours_final": 9.5,
+          "delivered_hours": 9,
           "estimate_source": "upfront",
           "spend": {
-            "runs": 5,
-            "errors": 0,
+            "runs": 8,
+            "errors": 1,
             "tokens": {
-              "input": 124,
-              "output": 75192,
-              "cache_write": 383881,
-              "cache_read": 5826939
+              "input": 300,
+              "output": 134541,
+              "cache_write": 706332,
+              "cache_read": 12478400
             },
-            "api_usd": 4.538317900000001,
-            "model_minutes": 12.178933333333333
+            "api_usd": 9.185989700000002,
+            "model_minutes": 28.616716666666665
           },
           "by_phase": {
             "build": {
@@ -24127,20 +25761,32 @@
               },
               "api_usd": 0.2912393,
               "model_minutes": 0.7057
+            },
+            "revision": {
+              "runs": 3,
+              "errors": 1,
+              "tokens": {
+                "input": 176,
+                "output": 59349,
+                "cache_write": 322451,
+                "cache_read": 6651461
+              },
+              "api_usd": 4.6476718,
+              "model_minutes": 16.437783333333332
             }
           },
           "by_role": {
             "business-analyst": {
-              "runs": 2,
+              "runs": 3,
               "errors": 0,
               "tokens": {
-                "input": 14,
-                "output": 7268,
-                "cache_write": 150005,
-                "cache_read": 254674
+                "input": 20,
+                "output": 9070,
+                "cache_write": 253047,
+                "cache_read": 451798
               },
-              "api_usd": 0.6981954,
-              "model_minutes": 0.9653333333333334
+              "api_usd": 1.1481078,
+              "model_minutes": 1.1794333333333333
             },
             "e2e-tester": {
               "runs": 1,
@@ -24155,25 +25801,222 @@
               "model_minutes": 1.6825166666666667
             },
             "engineer": {
-              "runs": 2,
-              "errors": 0,
+              "runs": 4,
+              "errors": 1,
               "tokens": {
-                "input": 88,
-                "output": 53296,
-                "cache_write": 158200,
-                "cache_read": 5019960
+                "input": 258,
+                "output": 110843,
+                "cache_write": 377609,
+                "cache_read": 11474297
               },
-              "api_usd": 3.335864000000001,
-              "model_minutes": 9.531083333333333
+              "api_usd": 7.5336234000000015,
+              "model_minutes": 25.754766666666665
             }
           },
           "fix_rounds": 0,
-          "revisions": 0,
+          "revisions": 2,
           "first_pass": false,
-          "owner_touches": 2,
+          "owner_touches": 3,
+          "retries": 0,
+          "lead_hours": 36.44,
+          "approval_wait_hours": 8.22,
+          "review_wait_hours": 8.94
+        },
+        {
+          "issue_repo": "FG-PolyLabs/polylabs-hq",
+          "issue": 93,
+          "app": "feature-desk",
+          "kind": "feature",
+          "status": "open",
+          "created_at": "2026-12-29T21:20:11Z",
+          "approved_at": "2026-12-30T05:10:39Z",
+          "first_pr_at": "2026-12-30T07:17:28Z",
+          "merged_at": null,
+          "estimate_hours_upfront": 14,
+          "estimate_hours_final": 16,
+          "delivered_hours": 0,
+          "estimate_source": "upfront",
+          "spend": {
+            "runs": 10,
+            "errors": 0,
+            "tokens": {
+              "input": 278,
+              "output": 176326,
+              "cache_write": 753190,
+              "cache_read": 18298651
+            },
+            "api_usd": 10.781055800000004,
+            "model_minutes": 32.280566666666665
+          },
+          "by_phase": {
+            "build": {
+              "runs": 4,
+              "errors": 0,
+              "tokens": {
+                "input": 208,
+                "output": 154859,
+                "cache_write": 494734,
+                "cache_read": 15233998
+              },
+              "api_usd": 8.6314091,
+              "model_minutes": 25.816183333333335
+            },
+            "fix": {
+              "runs": 2,
+              "errors": 0,
+              "tokens": {
+                "input": 12,
+                "output": 1886,
+                "cache_write": 14030,
+                "cache_read": 1748995
+              },
+              "api_usd": 0.49980699999999967,
+              "model_minutes": 1.4167833333333335
+            },
+            "requirements": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 12,
+                "output": 9477,
+                "cache_write": 68303,
+                "cache_read": 233644
+              },
+              "api_usd": 0.3913704,
+              "model_minutes": 1.1851833333333333
+            },
+            "revision": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 46,
+                "output": 10104,
+                "cache_write": 176123,
+                "cache_read": 1082014
+              },
+              "api_usd": 1.2584693000000002,
+              "model_minutes": 3.8624166666666664
+            }
+          },
+          "by_role": {
+            "business-analyst": {
+              "runs": 3,
+              "errors": 0,
+              "tokens": {
+                "input": 30,
+                "output": 15778,
+                "cache_write": 305084,
+                "cache_read": 855419
+              },
+              "api_usd": 1.4637179,
+              "model_minutes": 1.92415
+            },
+            "e2e-tester": {
+              "runs": 1,
+              "errors": 0,
+              "tokens": {
+                "input": 46,
+                "output": 34395,
+                "cache_write": 110723,
+                "cache_read": 1811745
+              },
+              "api_usd": 0.9681084999999999,
+              "model_minutes": 3.490483333333333
+            },
+            "engineer": {
+              "runs": 6,
+              "errors": 0,
+              "tokens": {
+                "input": 202,
+                "output": 126153,
+                "cache_write": 337383,
+                "cache_read": 15631487
+              },
+              "api_usd": 8.3492294,
+              "model_minutes": 26.865933333333334
+            }
+          },
+          "fix_rounds": 2,
+          "revisions": 1,
+          "first_pass": false,
+          "owner_touches": 3,
           "retries": 0,
           "lead_hours": null,
-          "approval_wait_hours": 8.22,
+          "approval_wait_hours": 6.49,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-PolyLabs/polylabs-hq",
+          "issue": 94,
+          "app": "feature-desk",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-29T21:20:16Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 0,
+            "errors": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "cache_write": 0,
+              "cache_read": 0
+            },
+            "api_usd": 0,
+            "model_minutes": 0
+          },
+          "by_phase": {},
+          "by_role": {},
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
+          "review_wait_hours": null
+        },
+        {
+          "issue_repo": "FG-PolyLabs/polylabs-hq",
+          "issue": 95,
+          "app": "feature-desk",
+          "kind": null,
+          "status": "open",
+          "created_at": "2026-12-29T21:20:21Z",
+          "approved_at": null,
+          "first_pr_at": null,
+          "merged_at": null,
+          "estimate_hours_upfront": null,
+          "estimate_hours_final": null,
+          "delivered_hours": 0,
+          "estimate_source": null,
+          "spend": {
+            "runs": 0,
+            "errors": 0,
+            "tokens": {
+              "input": 0,
+              "output": 0,
+              "cache_write": 0,
+              "cache_read": 0
+            },
+            "api_usd": 0,
+            "model_minutes": 0
+          },
+          "by_phase": {},
+          "by_role": {},
+          "fix_rounds": 0,
+          "revisions": 0,
+          "first_pass": false,
+          "owner_touches": 1,
+          "retries": 0,
+          "lead_hours": null,
+          "approval_wait_hours": null,
           "review_wait_hours": null
         }
       ]
